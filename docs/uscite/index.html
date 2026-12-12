@@ -33,6 +33,7 @@ nav a[aria-current=page]{opacity:1;border-color:var(--acc)}
 <header><div class="wrap">
 <h1 id="h1">Uscite cinema e DVD</h1>
 <p id="intro">I film in uscita del mese scorso, di questo e del prossimo secondo MYmovies. Tocca un titolo per aprire la scheda con locandina e trama.</p>
+<p id="ultimo" style="margin:6px 0 0;font-size:14px"></p>
 <div class="stats" id="stats"></div>
 <nav><a href="#cinema">Al cinema</a><a href="#dvd">DVD e Blu-ray</a></nav>
 </div></header>
@@ -126,11 +127,16 @@ addEventListener('hashchange',route);
 
 fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
   D=d;M=d.mesi;
+  {const v=d.controllato||d.aggiornato;const [dd,t]=v.split('T');const [y,m,g]=dd.split('-');
+   $('#ultimo').textContent=`Ultimo aggiornamento: ${g}/${m}/${y}${t?' alle '+t:''}`;}
   $('#h1').textContent='Uscite di '+M.map(x=>x.nome.split(' ')[0].toLowerCase()).join(', ');
   $('#foot').innerHTML=`Fonte: calendari delle uscite al cinema e in DVD e Blu-ray di <a href="https://www.mymovies.it/">MYmovies.it</a>, aggiornati ogni settimana (ultimo aggiornamento ${esc(d.aggiornato.split('-').reverse().join('/'))}). Mostra il mese precedente, quello in corso e il successivo; i mesi futuri si riempiono man mano. Al cinema c'è il giorno di uscita, per i DVD MYmovies indica solo il mese. "Novità" sono i film degli ultimi due anni.`;
   route();
 }).catch(()=>{$('#list').innerHTML='<p class="empty">Non riesco a caricare l\'elenco. Riprova tra poco.</p>'});
 }
 </script>
+<script src="../aggiorna.js"></script>
+<script>window.Aggiorna&&Aggiorna.init({workflows:['uscite-cinema-dvd.yml'],etichetta:"Aggiorna ora"});</script>
+<style>body{padding-bottom:84px}</style>
 </body>
 </html>

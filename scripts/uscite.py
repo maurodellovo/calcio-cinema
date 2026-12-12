@@ -9,7 +9,7 @@ import time
 
 from bs4 import BeautifulSoup
 
-from comune import DOCS, chiudi, leggi_json, oggi, problema, scarica, scrivi_json
+from comune import DOCS, adesso, chiudi, leggi_json, oggi, problema, scarica, scrivi_json
 
 FILE = DOCS / "uscite" / "data.json"
 BASE = "https://www.mymovies.it"
@@ -133,7 +133,7 @@ def main():
     prova = "--prova" in sys.argv
     vecchi = leggi_json(FILE)
     mesi = [{"id": f"{m}-{y}", "nome": f"{m.capitalize()} {y}", "url": f"{BASE}/dvd/{m}/{y}/"} for m, y, _ in finestra()]
-    nuovo = {"aggiornato": oggi().isoformat(), "mesi": mesi, "films": [], "cinema": [], "dichiaratiCinema": {}}
+    nuovo = {"aggiornato": oggi().isoformat(), "controllato": adesso(), "mesi": mesi, "films": [], "cinema": [], "dichiaratiCinema": {}}
     for m, y, num in finestra():
         mid = f"{m}-{y}"
         for tipo, chiave in (("dvd", "films"), ("cinema", "cinema")):

@@ -2191,5 +2191,7 @@
    "col": "#3b82f6"
   }
  ],
- "nomiCompleti": false
+ "nomiCompleti": false,
+ "controlloCU": "2026-12-12T23:00",
+ "controlloProvv": "2026-12-12T23:01"
 }

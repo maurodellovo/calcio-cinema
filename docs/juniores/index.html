@@ -34,6 +34,7 @@ nav a[aria-current=page]{border-color:var(--acc);opacity:1}
   <div class="wrap">
     <div class="sub" id="sub">Juniores Under 19 Provinciale Ferrara · Girone A · 2026/27</div>
     <h1 id="title">Juniores Girone A</h1>
+    <div class="sub" id="ultimo" style="margin:-8px 0 10px"></div>
     <nav id="nav">
       <a href="#squadra">Reno Centese</a>
       <a href="#classifica">Classifica</a>
@@ -261,11 +262,18 @@ addEventListener('hashchange',route);
 fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{
   D=j;N=j.squadre;ME=j.mia;
   $('#title').textContent=N[ME];
+  const dt=v=>{if(!v)return'';const [d,t]=v.split('T');const [y,m,g]=d.split('-');return `${g}/${m}${t?' alle '+t:''}`};
+  const cu=j.controlloCU||j.aggiornato, pv=j.controlloProvv||j.aggiornatoProvv;
+  const ul=[cu&&'comunicati '+dt(cu), pv&&'risultati provvisori '+dt(pv)].filter(Boolean);
+  $('#ultimo').textContent='Ultimo controllo: '+ul.join(' · ');
   document.querySelector('nav a').textContent=N[ME];
   $('#foot').innerHTML=`Dati dai comunicati ufficiali della Delegazione FIGC-LND di Ferrara, aggiornati al ${esc(fd(j.aggiornato))} (${esc(j.ultimoCU)}). Fonte: <a href="${esc(j.fonte)}">figcferrara.it/comunicati</a>. I risultati segnati come provvisori vengono da <a href="${esc(j.fonteProvv)}">emiliaromagnasport.com</a> (ultimo controllo ${esc(fd(j.aggiornatoProvv||j.aggiornato))}) e non sono ufficiali finché non li pubblica il comunicato. In caso di dubbio fa fede il comunicato.`;
   route();
 }).catch(()=>{$('#squadra').innerHTML='<div class="card"><h2>Dati non disponibili</h2><p class="muted">Non riesco a caricare i dati. Riprova tra poco.</p></div>'});
 }
 </script>
+<script src="../aggiorna.js"></script>
+<script>window.Aggiorna&&Aggiorna.init({workflows:['juniores-comunicati.yml','juniores-provvisori.yml'],etichetta:"Aggiorna ora"});</script>
+<style>body{padding-bottom:84px}</style>
 </body>
 </html>

@@ -16,7 +16,7 @@ from collections import Counter
 
 import pdfplumber
 
-from comune import DOCS, PROBLEMI, SNAP, chiudi, leggi_json, norm, oggi, problema, scarica, scrivi_json
+from comune import DOCS, PROBLEMI, SNAP, adesso, chiudi, leggi_json, norm, oggi, problema, scarica, scrivi_json
 
 FILE = DOCS / "juniores" / "data.json"
 ELENCO = "https://www.figcferrara.it/comunicati"
@@ -343,6 +343,7 @@ def main():
         if ("UNDER 19" in testo.upper() or "JUNIORES" in testo.upper()) and not (ris or prog or giud):
             problema(f"Il C.U. {n} parla della Juniores ma non ho estratto nulla: forse è cambiato il formato. Vedi snapshot/cu{n}.txt")
         tutto += [f"C.U. {n} – {x}" for x in applica(dati, n, ris, prog, giud)]
+    dati["controlloCU"] = adesso()
     if nuovi:
         dati["aggiornato"] = oggi().isoformat()
         dati["ultimoCU"] = f"C.U. n. {nuovi[-1]}"

@@ -12,7 +12,7 @@ import sys
 
 from bs4 import BeautifulSoup
 
-from comune import DOCS, chiudi, leggi_json, oggi, problema, scarica, scrivi_json
+from comune import DOCS, adesso, chiudi, leggi_json, oggi, problema, scarica, scrivi_json
 from juniores import sigla
 
 FILE = DOCS / "juniores" / "data.json"
@@ -97,8 +97,10 @@ def main():
         problema("Sulla pagina dei provvisori non ho riconosciuto nessuna partita: forse il sito è cambiato. Vedi snapshot/provvisori.html")
     log = applica(dati, trovati)
     print("\n".join(log) or "Nessun risultato nuovo.")
-    if log and not prova:
-        dati["aggiornatoProvv"] = oggi().isoformat()
+    if not prova:
+        dati["controlloProvv"] = adesso()
+        if log:
+            dati["aggiornatoProvv"] = oggi().isoformat()
         scrivi_json(FILE, dati)
     # file letto dal workflow per la notifica sulla Reno Centese
     mia = dati.get("mia", "REN")

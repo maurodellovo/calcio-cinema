@@ -19,6 +19,11 @@ UA = {"User-Agent": "Mozilla/5.0 (aggiornamento personale calcio-cinema; uso non
 PROBLEMI: list[str] = []  # messaggi raccolti durante l'esecuzione
 
 
+def adesso() -> str:
+    """Data e ora italiane, es. '2026-12-12T23:05'."""
+    return dt.datetime.now(TZ).strftime("%Y-%m-%dT%H:%M")
+
+
 def oggi() -> dt.date:
     return dt.datetime.now(TZ).date()
 
