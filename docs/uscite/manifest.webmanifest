@@ -1,6 +1,6 @@
 {
- "name": "Uscite cinema e DVD",
- "short_name": "Uscite",
+ "name": "Film",
+ "short_name": "Film",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
