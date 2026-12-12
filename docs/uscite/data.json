@@ -1,0 +1,1035 @@
+{
+ "aggiornato": "2026-12-12",
+ "mesi": [
+  {
+   "id": "novembre-2026",
+   "nome": "Novembre 2026",
+   "url": "https://www.mymovies.it/dvd/novembre/2026/"
+  },
+  {
+   "id": "dicembre-2026",
+   "nome": "Dicembre 2026",
+   "url": "https://www.mymovies.it/dvd/dicembre/2026/"
+  },
+  {
+   "id": "gennaio-2027",
+   "nome": "Gennaio 2027",
+   "url": "https://www.mymovies.it/dvd/gennaio/2027/"
+  }
+ ],
+ "films": [
+  {
+   "m": "novembre-2026",
+   "t": "Blue",
+   "u": "https://www.mymovies.it/film/2026/blue/",
+   "g": "Drammatico",
+   "c": "Polonia, Italia",
+   "y": 2026
+  },
+  {
+   "m": "novembre-2026",
+   "t": "Deep Water - Incubo dagli abissi",
+   "u": "https://www.mymovies.it/film/2026/deep-water/",
+   "g": "Azione, Drammatico, Horror",
+   "c": "Spagna, Nuova Zelanda, USA",
+   "y": 2026
+  },
+  {
+   "m": "novembre-2026",
+   "t": "Un Topolino sotto l'albero",
+   "u": "https://www.mymovies.it/film/2025/un-topolino-sotto-lalbero/",
+   "g": "Animazione, Commedia, Family",
+   "c": "Norvegia, Germania",
+   "y": 2025
+  },
+  {
+   "m": "novembre-2026",
+   "t": "Terapia di famiglia",
+   "u": "https://www.mymovies.it/film/2025/terapia-di-famiglia/",
+   "g": "Commedia",
+   "c": "Francia, Belgio",
+   "y": 2025
+  },
+  {
+   "m": "novembre-2026",
+   "t": "Sacrifice",
+   "u": "https://www.mymovies.it/film/2025/sacrifice/",
+   "g": "Azione, Avventura, Commedia",
+   "c": "Gran Bretagna, Grecia, USA",
+   "y": 2025
+  },
+  {
+   "m": "novembre-2026",
+   "t": "La Famiglia Halloween",
+   "u": "https://www.mymovies.it/film/2024/la-famiglia-halloween/",
+   "g": "Animazione, Avventura, Family",
+   "c": "Germania, Irlanda, Australia",
+   "y": 2024
+  },
+  {
+   "m": "novembre-2026",
+   "t": "100 Yards",
+   "u": "https://www.mymovies.it/film/2023/100-yards/",
+   "g": "Drammatico",
+   "c": "Cina",
+   "y": 2023
+  },
+  {
+   "m": "novembre-2026",
+   "t": "The Social Network",
+   "u": "https://www.mymovies.it/film/2010/thesocialnetwork/",
+   "g": "Biografico",
+   "c": "USA",
+   "y": 2010
+  },
+  {
+   "m": "novembre-2026",
+   "t": "La tigre e il dragone",
+   "u": "https://www.mymovies.it/film/2000/latigreeildragone/",
+   "g": "Avventura",
+   "c": "Taiwan, USA",
+   "y": 2000
+  },
+  {
+   "m": "dicembre-2026",
+   "t": "SpongeBob - Un'avventura da Pirati",
+   "u": "https://www.mymovies.it/film/2025/spongebob-unavventura-da-pirati/",
+   "g": "Animazione",
+   "c": "USA",
+   "y": 2025
+  },
+  {
+   "m": "dicembre-2026",
+   "t": "Ben - Rabbia animale",
+   "u": "https://www.mymovies.it/film/2025/ben-rabbia-animale/",
+   "g": "Horror",
+   "c": "USA",
+   "y": 2025
+  }
+ ],
+ "cinema": [
+  {
+   "m": "novembre-2026",
+   "d": "2026-11-04",
+   "t": "Rammstein - Live in Mexico City",
+   "u": "https://www.mymovies.it/film/2026/rammstein-live-in-mexico-city/",
+   "g": "Musicale",
+   "c": "",
+   "y": 2026
+  },
+  {
+   "m": "novembre-2026",
+   "d": "2026-11-05",
+   "t": "Ferine",
+   "u": "https://www.mymovies.it/film/2025/ferine/",
+   "g": "Drammatico",
+   "c": "Italia",
+   "y": 2025
+  },
+  {
+   "m": "novembre-2026",
+   "d": "2026-11-05",
+   "t": "La guerra dei prezzi",
+   "u": "https://www.mymovies.it/film/2026/la-guerra-dei-prezzi/",
+   "g": "Drammatico, Thriller",
+   "c": "Francia",
+   "y": 2026
+  },
+  {
+   "m": "novembre-2026",
+   "d": "2026-11-05",
+   "t": "La mia storia con te",
+   "u": "https://www.mymovies.it/film/2026/la-mia-storia-con-te/",
+   "g": "Commedia",
+   "c": "Italia",
+   "y": 2026
+  },
+  {
+   "m": "novembre-2026",
+   "d": "2026-11-05",
+   "t": "Se domani non torno",
+   "u": "https://www.mymovies.it/film/2026/se-domani-non-torno/",
+   "g": "Drammatico",
+   "c": "Italia",
+   "y": 2026
+  },
+  {
+   "m": "novembre-2026",
+   "d": "2026-11-05",
+   "t": "Storia di una Mistress",
+   "u": "https://www.mymovies.it/film/2026/storia-di-una-mistress/",
+   "g": "Drammatico",
+   "c": "Italia",
+   "y": 2026
+  },
+  {
+   "m": "novembre-2026",
+   "d": "2026-11-05",
+   "t": "Un'altra me",
+   "u": "https://www.mymovies.it/film/2026/unaltra-me/",
+   "g": "Commedia",
+   "c": "Italia",
+   "y": 2026
+  },
+  {
+   "m": "novembre-2026",
+   "d": "2026-11-05",
+   "t": "Wild Horse Nine",
+   "u": "https://www.mymovies.it/film/2026/wild-horse-nine/",
+   "g": "Commedia, Drammatico",
+   "c": "Regno Unito, USA",
+   "y": 2026
+  },
+  {
+   "m": "novembre-2026",
+   "d": "2026-11-06",
+   "t": "George Michael - The Faith Tour",
+   "u": "https://www.mymovies.it/film/2026/george-michael-the-faith-tour/",
+   "g": "Documentario",
+   "c": "Regno Unito",
+   "y": 2026
+  },
+  {
+   "m": "novembre-2026",
+   "d": "2026-11-07",
+   "t": "Stray Kids - World Tour - Run It - Live Viewing",
+   "u": "https://www.mymovies.it/film/2026/stray-kids-world-tour-run-it-live-viewing/",
+   "g": "Concerto",
+   "c": "USA",
+   "y": 2026
+  },
+  {
+   "m": "novembre-2026",
+   "d": "2026-11-08",
+   "t": "Anguane, le Voci dell'Acqua",
+   "u": "https://www.mymovies.it/film/2026/anguane-le-voci-dellacqua/",
+   "g": "Documentario",
+   "c": "Italia",
+   "y": 2026
+  },
+  {
+   "m": "novembre-2026",
+   "d": "2026-11-09",
+   "t": "L'Impero dei Sensi",
+   "u": "https://www.mymovies.it/film/1976/limpero-dei-sensi/",
+   "g": "Drammatico",
+   "c": "Giappone, Francia",
+   "y": 1976
+  },
+  {
+   "m": "novembre-2026",
+   "d": "2026-11-09",
+   "t": "Minnie e Moskowitz",
+   "u": "https://www.mymovies.it/film/1971/minnie-e-moskowitz/",
+   "g": "Commedia",
+   "c": "USA",
+   "y": 1971
+  },
+  {
+   "m": "novembre-2026",
+   "d": "2026-11-11",
+   "t": "Dal nulla",
+   "u": "https://www.mymovies.it/film/2026/dal-nulla/",
+   "g": "Thriller",
+   "c": "Italia",
+   "y": 2026
+  },
+  {
+   "m": "novembre-2026",
+   "d": "2026-11-11",
+   "t": "Manna Man",
+   "u": "https://www.mymovies.it/film/2025/manna-man/",
+   "g": "Documentario",
+   "c": "Italia",
+   "y": 2025
+  },
+  {
+   "m": "novembre-2026",
+   "d": "2026-11-12",
+   "t": "Il canto della foresta",
+   "u": "https://www.mymovies.it/film/2025/il-canto-della-foresta/",
+   "g": "Documentario",
+   "c": "Francia",
+   "y": 2025
+  },
+  {
+   "m": "novembre-2026",
+   "d": "2026-11-12",
+   "t": "Il rumore delle cose nuove",
+   "u": "https://www.mymovies.it/film/2026/il-rumore-delle-cose-nuove/",
+   "g": "Commedia",
+   "c": "Italia",
+   "y": 2026
+  },
+  {
+   "m": "novembre-2026",
+   "d": "2026-11-12",
+   "t": "L'essere amato",
+   "u": "https://www.mymovies.it/film/2026/lessere-amato/",
+   "g": "Drammatico",
+   "c": "Spagna",
+   "y": 2026
+  },
+  {
+   "m": "novembre-2026",
+   "d": "2026-11-12",
+   "t": "La Gradiva",
+   "u": "https://www.mymovies.it/film/2026/gradiva/",
+   "g": "Drammatico",
+   "c": "Francia, Italia",
+   "y": 2026
+  },
+  {
+   "m": "novembre-2026",
+   "d": "2026-11-12",
+   "t": "Look Back",
+   "u": "https://www.mymovies.it/film/2026/look-back/",
+   "g": "Drammatico",
+   "c": "Giappone",
+   "y": 2026
+  },
+  {
+   "m": "novembre-2026",
+   "d": "2026-11-12",
+   "t": "Scrooge e gli Spiriti del Natale",
+   "u": "https://www.mymovies.it/film/2026/scrooge-e-gli-spiriti-del-natale/",
+   "g": "Drammatico, Fantasy",
+   "c": "USA",
+   "y": 2026
+  },
+  {
+   "m": "novembre-2026",
+   "d": "2026-11-12",
+   "t": "Un weekend artificiale",
+   "u": "https://www.mymovies.it/film/2026/un-weekend-artificiale/",
+   "g": "Commedia",
+   "c": "Italia",
+   "y": 2026
+  },
+  {
+   "m": "novembre-2026",
+   "d": "2026-11-15",
+   "t": "Ingeborg Bachmann - Qui non c'è nessuna donna",
+   "u": "https://www.mymovies.it/film/2026/ingeborg-bachmann-qui-non-ce-nessuna-donna/",
+   "g": "Documentario",
+   "c": "Germania, Austria",
+   "y": 2026
+  },
+  {
+   "m": "novembre-2026",
+   "d": "2026-11-16",
+   "t": "In un Battito",
+   "u": "https://www.mymovies.it/film/2026/in-un-battito/",
+   "g": "Documentario",
+   "c": "Italia",
+   "y": 2026
+  },
+  {
+   "m": "novembre-2026",
+   "d": "2026-11-16",
+   "t": "La storia infinita",
+   "u": "https://www.mymovies.it/film/1984/lastoriainfinita/",
+   "g": "Fantastico",
+   "c": "Germania",
+   "y": 1984
+  },
+  {
+   "m": "novembre-2026",
+   "d": "2026-11-19",
+   "t": "Fjord",
+   "u": "https://www.mymovies.it/film/2026/fjord/",
+   "g": "Drammatico",
+   "c": "Norvegia, Romania, Svezia, Finlandia, Danimarca, Francia",
+   "y": 2026
+  },
+  {
+   "m": "novembre-2026",
+   "d": "2026-11-19",
+   "t": "Hunger Games - L'alba sulla mietitura",
+   "u": "https://www.mymovies.it/film/2026/hunger-games-lalba-sulla-mietitura/",
+   "g": "Azione, Avventura, Fantasy",
+   "c": "USA",
+   "y": 2026
+  },
+  {
+   "m": "novembre-2026",
+   "d": "2026-11-19",
+   "t": "Il destino dell'ape",
+   "u": "https://www.mymovies.it/film/2026/il-destino-dellape/",
+   "g": "Avventura, Drammatico",
+   "c": "Italia",
+   "y": 2026
+  },
+  {
+   "m": "novembre-2026",
+   "d": "2026-11-19",
+   "t": "Il fuoco che ti porti dentro",
+   "u": "https://www.mymovies.it/film/2026/il-fuoco-che-ti-porti-dentro/",
+   "g": "Drammatico",
+   "c": "Italia",
+   "y": 2026
+  },
+  {
+   "m": "novembre-2026",
+   "d": "2026-11-19",
+   "t": "La ballata del Re delle api",
+   "u": "https://www.mymovies.it/film/2025/la-ballata-del-re-delle-api/",
+   "g": "Drammatico, Thriller",
+   "c": "USA, Regno Unito",
+   "y": 2025
+  },
+  {
+   "m": "novembre-2026",
+   "d": "2026-11-19",
+   "t": "Ramayana - La Nascita di una Leggenda",
+   "u": "https://www.mymovies.it/film/2026/ramayana-la-nascita-di-una-leggenda/",
+   "g": "Azione, Avventura, Drammatico",
+   "c": "India",
+   "y": 2026
+  },
+  {
+   "m": "novembre-2026",
+   "d": "2026-11-21",
+   "t": "Pesciolino e Superverme",
+   "u": "https://www.mymovies.it/film/2026/pesciolino-e-superverme/",
+   "g": "Animazione",
+   "c": "Gran Bretagna",
+   "y": 2026
+  },
+  {
+   "m": "novembre-2026",
+   "d": "2026-11-23",
+   "t": "Holy Wood Dust",
+   "u": "https://www.mymovies.it/film/2026/holy-wood-dust/",
+   "g": "Documentario",
+   "c": "Italia, Spagna, Germania",
+   "y": 2026
+  },
+  {
+   "m": "novembre-2026",
+   "d": "2026-11-23",
+   "t": "Mustang",
+   "u": "https://www.mymovies.it/film/2026/mustang/",
+   "g": "Documentario",
+   "c": "Italia",
+   "y": 2026
+  },
+  {
+   "m": "novembre-2026",
+   "d": "2026-11-23",
+   "t": "Your Name.",
+   "u": "https://www.mymovies.it/film/2016/yourname/",
+   "g": "Animazione",
+   "c": "Giappone",
+   "y": 2016
+  },
+  {
+   "m": "novembre-2026",
+   "d": "2026-11-24",
+   "t": "Le Cose che Posso Cambiare",
+   "u": "https://www.mymovies.it/film/2026/le-cose-che-posso-cambiare/",
+   "g": "Documentario",
+   "c": "Italia",
+   "y": 2026
+  },
+  {
+   "m": "novembre-2026",
+   "d": "2026-11-25",
+   "t": "La Furia",
+   "u": "https://www.mymovies.it/film/2025/la-furia/",
+   "g": "Drammatico",
+   "c": "Spagna",
+   "y": 2025
+  },
+  {
+   "m": "novembre-2026",
+   "d": "2026-11-26",
+   "t": "Hexe - Il regno delle streghe",
+   "u": "https://www.mymovies.it/film/2026/hexe-il-regno-delle-streghe/",
+   "g": "Animazione",
+   "c": "USA",
+   "y": 2026
+  },
+  {
+   "m": "novembre-2026",
+   "d": "2026-11-26",
+   "t": "Il Risveglio di Boiúna",
+   "u": "https://www.mymovies.it/film/2026/il-risveglio-di-boiuna/",
+   "g": "Horror",
+   "c": "USA, Germania",
+   "y": 2026
+  },
+  {
+   "m": "novembre-2026",
+   "d": "2026-11-26",
+   "t": "La notte delle fragole",
+   "u": "https://www.mymovies.it/film/2026/la-notte-delle-fragole/",
+   "g": "Commedia",
+   "c": "Italia",
+   "y": 2026
+  },
+  {
+   "m": "novembre-2026",
+   "d": "2026-11-26",
+   "t": "Le nuove disavventure di Cliff Booth",
+   "u": "https://www.mymovies.it/film/2026/le-nuove-disavventure-di-cliff-booth/",
+   "g": "Drammatico",
+   "c": "USA",
+   "y": 2026
+  },
+  {
+   "m": "novembre-2026",
+   "d": "2026-11-26",
+   "t": "Lorenzo - L'incredibile avventura di Jovanotti",
+   "u": "https://www.mymovies.it/film/2026/lorenzo-lincredibile-avventura-di-jovanotti/",
+   "g": "Documentario",
+   "c": "Italia",
+   "y": 2026
+  },
+  {
+   "m": "novembre-2026",
+   "d": "2026-11-26",
+   "t": "Radio Praga - Le Onde della Libertà",
+   "u": "https://www.mymovies.it/film/2026/radio-praga-le-onde-della-liberta/",
+   "g": "Drammatico",
+   "c": "Repubblica Ceca, Slovacchia",
+   "y": 2026
+  },
+  {
+   "m": "novembre-2026",
+   "d": "2026-11-26",
+   "t": "Storie Parallele",
+   "u": "https://www.mymovies.it/film/2026/storie-parallele/",
+   "g": "Drammatico, Thriller",
+   "c": "Francia, Italia, Belgio",
+   "y": 2026
+  },
+  {
+   "m": "novembre-2026",
+   "d": "2026-11-26",
+   "t": "Ti presento i Fotter",
+   "u": "https://www.mymovies.it/film/2026/ti-presento-i-fotter/",
+   "g": "Commedia",
+   "c": "USA",
+   "y": 2026
+  },
+  {
+   "m": "novembre-2026",
+   "d": "2026-11-26",
+   "t": "È andata così",
+   "u": "https://www.mymovies.it/film/2026/e-andata-cosi/",
+   "g": "Commedia",
+   "c": "Italia",
+   "y": 2026
+  },
+  {
+   "m": "novembre-2026",
+   "d": "2026-11-27",
+   "t": "You Can See Everything",
+   "u": "https://www.mymovies.it/film/2026/you-can-see-everything/",
+   "g": "Documentario",
+   "c": "USA",
+   "y": 2026
+  },
+  {
+   "m": "novembre-2026",
+   "d": "2026-11-29",
+   "t": "Werner Herzog - Radical Dreamer",
+   "u": "https://www.mymovies.it/film/2022/werner-herzog-radical-dreamer/",
+   "g": "Documentario",
+   "c": "Germania, Gran Bretagna",
+   "y": 2022
+  },
+  {
+   "m": "novembre-2026",
+   "d": "2026-11-30",
+   "t": "Bellissima",
+   "u": "https://www.mymovies.it/film/1951/bellissima/",
+   "g": "Drammatico",
+   "c": "Italia",
+   "y": 1951
+  },
+  {
+   "m": "novembre-2026",
+   "d": "2026-11-30",
+   "t": "Ken il Guerriero - Il Film",
+   "u": "https://www.mymovies.it/film/1986/ken-il-guerriero-il-film/",
+   "g": "Animazione, Azione, Drammatico",
+   "c": "Giappone",
+   "y": 1986
+  },
+  {
+   "m": "dicembre-2026",
+   "d": "2026-12-02",
+   "t": "Buddy",
+   "u": "https://www.mymovies.it/film/2026/buddy/",
+   "g": "Horror",
+   "c": "USA",
+   "y": 2026
+  },
+  {
+   "m": "dicembre-2026",
+   "d": "2026-12-03",
+   "t": "Behemoth! Una vita. Da ricomporre.",
+   "u": "https://www.mymovies.it/film/2026/behemoth/",
+   "g": "Drammatico",
+   "c": "USA",
+   "y": 2026
+  },
+  {
+   "m": "dicembre-2026",
+   "d": "2026-12-03",
+   "t": "Butterfly Jam",
+   "u": "https://www.mymovies.it/film/2026/butterfly-jam/",
+   "g": "Drammatico",
+   "c": "Francia, USA",
+   "y": 2026
+  },
+  {
+   "m": "dicembre-2026",
+   "d": "2026-12-03",
+   "t": "Club Kid",
+   "u": "https://www.mymovies.it/film/2026/club-kid/",
+   "g": "Drammatico",
+   "c": "USA",
+   "y": 2026
+  },
+  {
+   "m": "dicembre-2026",
+   "d": "2026-12-03",
+   "t": "Fuksas - Da tutta la Vita",
+   "u": "https://www.mymovies.it/film/2026/fuksas-da-tutta-la-vita/",
+   "g": "Documentario",
+   "c": "Italia",
+   "y": 2026
+  },
+  {
+   "m": "dicembre-2026",
+   "d": "2026-12-03",
+   "t": "Il Re dei Re - La più grande storia mai raccontata",
+   "u": "https://www.mymovies.it/film/2025/il-re-dei-re-la-piu-grande-storia-mai-raccontata/",
+   "g": "Animazione",
+   "c": "Corea del Sud",
+   "y": 2025
+  },
+  {
+   "m": "dicembre-2026",
+   "d": "2026-12-03",
+   "t": "Lei che brilla nella battaglia",
+   "u": "https://www.mymovies.it/film/2025/lei-che-brilla-nella-battaglia/",
+   "g": "Drammatico",
+   "c": "Francia",
+   "y": 2025
+  },
+  {
+   "m": "dicembre-2026",
+   "d": "2026-12-03",
+   "t": "Novembre 1963 - L'assassinio di J. F. Kennedy",
+   "u": "https://www.mymovies.it/film/2026/novembre-1963/",
+   "g": "Biografico, Storico",
+   "c": "USA, Canada, Germania",
+   "y": 2026
+  },
+  {
+   "m": "dicembre-2026",
+   "d": "2026-12-03",
+   "t": "Shrek",
+   "u": "https://www.mymovies.it/film/2001/shrek/",
+   "g": "Animazione",
+   "c": "USA",
+   "y": 2001
+  },
+  {
+   "m": "dicembre-2026",
+   "d": "2026-12-03",
+   "t": "Succederà questa notte",
+   "u": "https://www.mymovies.it/film/2026/succedera-questa-notte/",
+   "g": "Drammatico",
+   "c": "Italia",
+   "y": 2026
+  },
+  {
+   "m": "dicembre-2026",
+   "d": "2026-12-03",
+   "t": "Un'altra notte violenta e silenziosa",
+   "u": "https://www.mymovies.it/film/2026/unaltra-notte-violenta-e-silenziosa/",
+   "g": "Azione, Commedia",
+   "c": "USA",
+   "y": 2026
+  },
+  {
+   "m": "dicembre-2026",
+   "d": "2026-12-04",
+   "t": "Hans Clemer - Biografia non autorizzata",
+   "u": "https://www.mymovies.it/film/2026/hans-clemer-biografia-non-autorizzata/",
+   "g": "Documentario",
+   "c": "Italia",
+   "y": 2026
+  },
+  {
+   "m": "dicembre-2026",
+   "d": "2026-12-07",
+   "t": "Detective Conan - L'angelo ribelle dell'autostrada",
+   "u": "https://www.mymovies.it/film/2026/detective-conan-langelo-ribelle-dellautostrada/",
+   "g": "Animazione",
+   "c": "Giappone",
+   "y": 2026
+  },
+  {
+   "m": "dicembre-2026",
+   "d": "2026-12-09",
+   "t": "I Swear - È più forte di me",
+   "u": "https://www.mymovies.it/film/2025/i-swear/",
+   "g": "Drammatico",
+   "c": "Gran Bretagna",
+   "y": 2025
+  },
+  {
+   "m": "dicembre-2026",
+   "d": "2026-12-10",
+   "t": "Exit 8",
+   "u": "https://www.mymovies.it/film/2025/exit-8/",
+   "g": "Thriller",
+   "c": "Giappone",
+   "y": 2025
+  },
+  {
+   "m": "dicembre-2026",
+   "d": "2026-12-10",
+   "t": "Il caso Marie-Claire",
+   "u": "https://www.mymovies.it/film/2026/il-caso-marieclaire/",
+   "g": "Drammatico",
+   "c": "Francia",
+   "y": 2026
+  },
+  {
+   "m": "dicembre-2026",
+   "d": "2026-12-10",
+   "t": "Il corsetto",
+   "u": "https://www.mymovies.it/film/2026/il-corsetto/",
+   "g": "Animazione",
+   "c": "Francia, Belgio",
+   "y": 2026
+  },
+  {
+   "m": "dicembre-2026",
+   "d": "2026-12-10",
+   "t": "Il grande Giaffa",
+   "u": "https://www.mymovies.it/film/2026/il-grande-giaffa/",
+   "g": "Drammatico",
+   "c": "Italia",
+   "y": 2026
+  },
+  {
+   "m": "dicembre-2026",
+   "d": "2026-12-10",
+   "t": "Il mio nemico immaginario",
+   "u": "https://www.mymovies.it/film/2026/il-mio-nemico-immaginario/",
+   "g": "Commedia",
+   "c": "Italia",
+   "y": 2026
+  },
+  {
+   "m": "dicembre-2026",
+   "d": "2026-12-10",
+   "t": "Puella Magi Madoka Magica the Movie - Il Risveglio di Walpurgisnacht",
+   "u": "https://www.mymovies.it/film/2026/puella-magi-madoka-magica-the-movie-il-risveglio-di-walpurgisnacht/",
+   "g": "Animazione",
+   "c": "Giappone",
+   "y": 2026
+  },
+  {
+   "m": "dicembre-2026",
+   "d": "2026-12-15",
+   "t": "L'Incontro",
+   "u": "https://www.mymovies.it/film/2026/lincontro/",
+   "g": "Documentario",
+   "c": "Italia",
+   "y": 2026
+  },
+  {
+   "m": "dicembre-2026",
+   "d": "2026-12-15",
+   "t": "L'ultimo Tiziano",
+   "u": "https://www.mymovies.it/film/2026/lultimo-tiziano/",
+   "g": "Documentario",
+   "c": "Italia",
+   "y": 2026
+  },
+  {
+   "m": "dicembre-2026",
+   "d": "2026-12-16",
+   "t": "Dune - Parte Tre",
+   "u": "https://www.mymovies.it/film/2026/dune-parte-tre/",
+   "g": "Azione, Drammatico, Fantascienza",
+   "c": "USA",
+   "y": 2026
+  },
+  {
+   "m": "dicembre-2026",
+   "d": "2026-12-17",
+   "t": "Mary Anning - Cacciatrice di Fossili",
+   "u": "https://www.mymovies.it/film/2025/mary-anning-cacciatrice-di-fossili/",
+   "g": "Animazione",
+   "c": "Svizzera, Belgio",
+   "y": 2025
+  },
+  {
+   "m": "dicembre-2026",
+   "d": "2026-12-17",
+   "t": "The Housewife",
+   "u": "https://www.mymovies.it/film/2026/the-housewife/",
+   "g": "Drammatico",
+   "c": "Regno Unito, USA",
+   "y": 2026
+  },
+  {
+   "m": "dicembre-2026",
+   "d": "2026-12-17",
+   "t": "Un Talento per il Crimine",
+   "u": "https://www.mymovies.it/film/2026/un-talento-per-il-crimine/",
+   "g": "Drammatico",
+   "c": "Australia",
+   "y": 2026
+  },
+  {
+   "m": "dicembre-2026",
+   "d": "2026-12-23",
+   "t": "Angry Birds 3 - Terremoto in Famiglia",
+   "u": "https://www.mymovies.it/film/2026/angry-birds-3-terremoto-in-famiglia/",
+   "g": "Animazione",
+   "c": "USA, Finlandia, Hong Kong, Regno Unito, Giappone, Russia",
+   "y": 2026
+  },
+  {
+   "m": "dicembre-2026",
+   "d": "2026-12-25",
+   "t": "Jumanji - Open World",
+   "u": "https://www.mymovies.it/film/2026/jumanji-open-world/",
+   "g": "Azione, Avventura, Commedia",
+   "c": "USA",
+   "y": 2026
+  },
+  {
+   "m": "dicembre-2026",
+   "d": "2026-12-25",
+   "t": "Salute!",
+   "u": "https://www.mymovies.it/film/2026/salute/",
+   "g": "Commedia",
+   "c": "Italia",
+   "y": 2026
+  },
+  {
+   "m": "dicembre-2026",
+   "d": "2026-12-29",
+   "t": "La venere elettrica",
+   "u": "https://www.mymovies.it/film/2026/la-venere-elettrica/",
+   "g": "Commedia",
+   "c": "Francia",
+   "y": 2026
+  },
+  {
+   "m": "dicembre-2026",
+   "d": "2026-12-31",
+   "t": "Rocky sono Io",
+   "u": "https://www.mymovies.it/film/2026/rocky-sono-io/",
+   "g": "Biografico, Drammatico",
+   "c": "USA",
+   "y": 2026
+  },
+  {
+   "m": "gennaio-2027",
+   "d": "2027-01-01",
+   "t": "The Debut - La grande occasione",
+   "u": "https://www.mymovies.it/film/2026/the-debut/",
+   "g": "Drammatico",
+   "c": "USA",
+   "y": 2026
+  },
+  {
+   "m": "gennaio-2027",
+   "d": "2027-01-05",
+   "t": "Cambiare l'acqua ai fiori",
+   "u": "https://www.mymovies.it/film/2026/cambiare-lacqua-ai-fiori/",
+   "g": "Drammatico",
+   "c": "Francia, Italia",
+   "y": 2026
+  },
+  {
+   "m": "gennaio-2027",
+   "d": "2027-01-05",
+   "t": "Coward",
+   "u": "https://www.mymovies.it/film/2026/coward/",
+   "g": "Drammatico, Guerra",
+   "c": "",
+   "y": 2026
+  },
+  {
+   "m": "gennaio-2027",
+   "d": "2027-01-06",
+   "t": "Vietato ai minorati",
+   "u": "https://www.mymovies.it/film/2027/vietato-ai-minorati/",
+   "g": "Commedia",
+   "c": "Italia",
+   "y": 2027
+  },
+  {
+   "m": "gennaio-2027",
+   "d": "2027-01-11",
+   "t": "Blue Lock",
+   "u": "https://www.mymovies.it/film/2026/blue-lock/",
+   "g": "Azione, Drammatico, Sport",
+   "c": "Giappone",
+   "y": 2026
+  },
+  {
+   "m": "gennaio-2027",
+   "d": "2027-01-14",
+   "t": "Everest: The Other Side",
+   "u": "https://www.mymovies.it/film/2026/everest-the-other-side/",
+   "g": "Documentario",
+   "c": "USA, Cina, Nepal",
+   "y": 2026
+  },
+  {
+   "m": "gennaio-2027",
+   "d": "2027-01-14",
+   "t": "Gintama the Movie - Yoshiwara in fiamme",
+   "u": "https://www.mymovies.it/film/2026/gintama-the-movie-yoshiwara-in-fiamme/",
+   "g": "Animazione",
+   "c": "Giappone",
+   "y": 2026
+  },
+  {
+   "m": "gennaio-2027",
+   "d": "2027-01-14",
+   "t": "Just An Illusion - La mia Famiglia quasi Perfetta",
+   "u": "https://www.mymovies.it/film/2026/just-an-illusion-la-mia-famiglia-quasi-perfetta/",
+   "g": "Drammatico",
+   "c": "Francia",
+   "y": 2026
+  },
+  {
+   "m": "gennaio-2027",
+   "d": "2027-01-14",
+   "t": "La bola negra",
+   "u": "https://www.mymovies.it/film/2026/la-bola-negra/",
+   "g": "Drammatico, Musical",
+   "c": "Spagna, Francia",
+   "y": 2026
+  },
+  {
+   "m": "gennaio-2027",
+   "d": "2027-01-14",
+   "t": "Millennium Mambo",
+   "u": "https://www.mymovies.it/film/2001/millenniummambo/",
+   "g": "Drammatico",
+   "c": "Taiwan, Francia",
+   "y": 2001
+  },
+  {
+   "m": "gennaio-2027",
+   "d": "2027-01-18",
+   "t": "Fargo",
+   "u": "https://www.mymovies.it/film/1996/fargo/",
+   "g": "Drammatico",
+   "c": "USA",
+   "y": 1996
+  },
+  {
+   "m": "gennaio-2027",
+   "d": "2027-01-18",
+   "t": "Lucio",
+   "u": "https://www.mymovies.it/film/2027/lucio/",
+   "g": "Biografico",
+   "c": "Italia",
+   "y": 2027
+  },
+  {
+   "m": "gennaio-2027",
+   "d": "2027-01-21",
+   "t": "Bianco",
+   "u": "https://www.mymovies.it/film/2027/bianco/",
+   "g": "Drammatico",
+   "c": "Italia",
+   "y": 2027
+  },
+  {
+   "m": "gennaio-2027",
+   "d": "2027-01-21",
+   "t": "Maserati",
+   "u": "https://www.mymovies.it/film/2026/maserati/",
+   "g": "Biografico",
+   "c": "USA",
+   "y": 2026
+  },
+  {
+   "m": "gennaio-2027",
+   "d": "2027-01-21",
+   "t": "North - La regina delle nevi",
+   "u": "https://www.mymovies.it/film/2025/north-la-regina-delle-nevi/",
+   "g": "Animazione, Avventura, Family",
+   "c": "Norvegia",
+   "y": 2025
+  },
+  {
+   "m": "gennaio-2027",
+   "d": "2027-01-22",
+   "t": "Animal Friends",
+   "u": "https://www.mymovies.it/film/2027/animal-friends/",
+   "g": "Animazione, Avventura, Azione",
+   "c": "USA",
+   "y": 2027
+  },
+  {
+   "m": "gennaio-2027",
+   "d": "2027-01-27",
+   "t": "Il pianista",
+   "u": "https://www.mymovies.it/film/2002/ilpianista/",
+   "g": "Drammatico",
+   "c": "Polonia",
+   "y": 2002
+  },
+  {
+   "m": "gennaio-2027",
+   "d": "2027-01-28",
+   "t": "Scherzetto",
+   "u": "https://www.mymovies.it/film/2026/scherzetto/",
+   "g": "Drammatico",
+   "c": "Italia",
+   "y": 2026
+  },
+  {
+   "m": "gennaio-2027",
+   "d": "2027-01-28",
+   "t": "Sindone C14",
+   "u": "https://www.mymovies.it/film/2027/sindone-c14/",
+   "g": "Drammatico",
+   "c": "Italia",
+   "y": 2027
+  },
+  {
+   "m": "gennaio-2027",
+   "d": "2027-01-28",
+   "t": "Un mondo fragile e bellissimo",
+   "u": "https://www.mymovies.it/film/2025/a-sad-and-beautiful-world/",
+   "g": "Drammatico",
+   "c": "Libano, USA, Germania, Arabia Saudita, Qatar",
+   "y": 2025
+  },
+  {
+   "m": "gennaio-2027",
+   "d": "2027-01-28",
+   "t": "Witch on the Holy Night",
+   "u": "https://www.mymovies.it/film/2026/witch-on-the-holy-night/",
+   "g": "Animazione",
+   "c": "Giappone",
+   "y": 2026
+  }
+ ],
+ "dichiaratiCinema": {
+  "novembre-2026": 58,
+  "dicembre-2026": 37,
+  "gennaio-2027": 32
+ }
+}

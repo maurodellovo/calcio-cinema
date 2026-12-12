@@ -1,0 +1,73 @@
+name: Juniores - comunicati ufficiali
+
+on:
+  schedule:
+    # orari in UTC (Italia = UTC+1 d'inverno, UTC+2 d'estate)
+    - cron: "41 12-17 * * 4"   # giovedì 13:41-18:41 ora italiana (inverno), ogni ora
+    - cron: "43 17 * * 5"      # venerdì 18:43 (programma gare e spostamenti)
+  workflow_dispatch: {}   # pulsante "Run workflow" per aggiornare subito
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: dati
+  cancel-in-progress: false
+
+jobs:
+  aggiorna:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      - name: Aggiorna i dati
+        id: agg
+        working-directory: scripts
+        run: python juniores.py
+
+      - name: Salva i dati aggiornati
+        run: |
+          git config user.name "aggiornamento-automatico"
+          git config user.email "actions@users.noreply.github.com"
+          git add docs
+          if git diff --cached --quiet; then echo "Nessuna modifica"; exit 0; fi
+          git commit -m "Comunicati FIGC $(date -u +%Y-%m-%d)"
+          git pull --rebase
+          git push
+
+      - name: Avviso se qualcosa non torna
+        if: steps.agg.outputs.problemi == 'si'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TESTO: ${{ steps.agg.outputs.testo }}
+        run: |
+          titolo="Problema nell'aggiornamento: Juniores - comunicati ufficiali"
+          n=$(gh issue list --state open --search "in:title \"$titolo\"" --json number -q '.[0].number')
+          corpo=$(printf "%s\n\nEsecuzione: %s/%s/actions/runs/%s (le pagine scaricate sono negli Artifacts)" "$TESTO" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID")
+          if [ -n "$n" ]; then gh issue comment "$n" --body "$corpo"; else gh issue create --title "$titolo" --body "$corpo"; fi
+
+      - name: Notifica novità Reno Centese
+        if: hashFiles('snapshot/novita_reno.txt') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          titolo="Notizie Reno Centese"
+          n=$(gh issue list --state open --search "in:title \"$titolo\"" --json number -q '.[0].number')
+          if [ -z "$n" ]; then n=$(gh issue create --title "$titolo" --body "Qui arrivano i nuovi risultati, squalifiche e multe della Reno Centese. Attiva le notifiche (Subscribe) per riceverle sul telefono." | grep -o '[0-9]*$'); fi
+          gh issue comment "$n" --body-file snapshot/novita_reno.txt
+
+      - name: Conserva le pagine scaricate (per il debug)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: snapshot-${{ github.run_id }}
+          path: snapshot/
+          retention-days: 7
+          if-no-files-found: ignore

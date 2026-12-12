@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Juniores Girone A</title>
+<meta name="claude:search" content="App per seguire il campionato Juniores Under 19 provinciale di Ferrara, girone A: classifica calcolata dai risultati, calendario e risultati per giornata, squalifiche, diffidati, ammonizioni e multe del Giudice Sportivo. Schede a tab su fondo verde campo, pensata per il telefono, con un riepilogo dedicato a una squadra.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f2,#0c1712);--card:light-dark(#fff,#13231b);--ink:light-dark(#10201a,#e8f0eb);--mut:light-dark(#5b6b63,#93a69c);--line:light-dark(#dfe6e1,#22362c);--pitch:#0f5132;--pitch2:#0a3a24;--acc:#ffcf3a;--red:light-dark(#c62828,#ff6b6b);--grn:light-dark(#1b7a45,#5fd68e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:700;line-height:1.05;margin:0}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+.scroll{overflow-x:auto}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:linear-gradient(180deg,var(--pitch),var(--pitch2));color:#fff;padding:20px 0 0}
+header .sub{font-size:14px;opacity:.85}
+header h1{font-size:clamp(34px,8vw,48px);margin:4px 0 14px}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;color:#fff;text-decoration:none;padding:12px 14px;min-height:44px;font-weight:600;font-size:15px;border-bottom:4px solid transparent;opacity:.8}
+nav a[aria-current=page]{border-color:var(--acc);opacity:1}
+</style>
+<header>
+  <div class="wrap">
+    <div class="sub" id="sub">Juniores Under 19 Provinciale Ferrara · Girone A · 2026/27</div>
+    <h1 id="title">Juniores Girone A</h1>
+    <nav id="nav">
+      <a href="#squadra">Reno Centese</a>
+      <a href="#classifica">Classifica</a>
+      <a href="#partite">Partite</a>
+      <a href="#sanzioni">Sanzioni</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+main{padding:18px 0 40px}
+section[hidden]{display:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.card h2{font-size:26px;margin-bottom:10px}
+.card h3{font-size:20px;margin:14px 0 6px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:var(--pitch);color:#fff;border-radius:14px;padding:14px 12px}
+.kpi .big{font-size:clamp(30px,9vw,40px);white-space:nowrap}
+.kpi small{display:block;font-size:13px;opacity:.85}
+.next{border-left:6px solid var(--acc)}
+.muted{color:var(--mut);font-size:14px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line);align-items:center}
+.row:first-of-type{border-top:0}
+.tag{display:inline-block;flex:none;white-space:nowrap;font-size:13px;font-weight:600;border-radius:999px;padding:2px 10px;background:var(--line)}
+.tag.r{background:var(--red);color:#fff}.tag.y{background:var(--acc);color:#222}.tag.g{background:var(--grn);color:#fff}
+.form{display:flex;gap:4px}
+.form b{width:26px;height:26px;border-radius:6px;display:grid;place-items:center;font-size:13px;color:#fff}
+.form .V{background:var(--grn)}.form .N{background:#8a8f8c}.form .P{background:var(--red)}
+</style>
+<main class="wrap">
+  <section id="squadra"></section>
+
+<style>
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:9px 6px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:13px;color:var(--mut);font-weight:600}
+td.t,th.t{text-align:left;white-space:normal}
+tr.me td{background:color-mix(in srgb,var(--acc) 22%,transparent);font-weight:600}
+td.pt{font-weight:700;font-size:17px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 0;font-size:14px}
+.legend span{display:flex;align-items:center;gap:6px}.legend b{width:12px;height:12px;border-radius:3px;display:inline-block}
+</style>
+  <section id="classifica" hidden></section>
+
+<style>
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.tools select,.tools input[type=search]{min-height:44px;font-size:16px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:0 12px}
+.tools input[type=search]{flex:1 1 200px}
+.tools label{display:flex;gap:8px;align-items:center;min-height:44px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.chips button{flex:none;min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600}
+.chips button[aria-pressed=true]{background:var(--pitch);color:#fff;border-color:var(--pitch)}
+.match{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.match:first-child{border-top:0}
+.match .h{text-align:right}.match .sc{font-family:"Barlow Condensed",Inter,sans-serif;font-size:24px;font-weight:700;min-width:64px;text-align:center}
+.pv{display:block;font:600 11px Inter,sans-serif;color:var(--mut);text-transform:none}
+.match .sc.pend{font-size:15px;color:var(--mut);font-family:Inter}
+.match .meta{grid-column:1/-1;text-align:center;font-size:13px;color:var(--mut)}
+.match.me .h,.match.me .a{font-weight:600}
+.hi{color:var(--pitch);font-weight:700}
+:root[data-theme=dark] .hi{color:var(--acc)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hi{color:var(--acc)}}
+</style>
+  <section id="partite" hidden></section>
+  <section id="sanzioni" hidden></section>
+
+<style>
+footer{color:var(--mut);font-size:13px;padding:0 0 30px}
+footer a{color:inherit}
+</style>
+  <footer id="foot"></footer>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const now=new Date();const today=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
+const fd=s=>{const [y,m,d]=s.split('-');return `${d}/${m}`};
+const days=['dom','lun','mar','mer','gio','ven','sab'];
+const fdl=s=>{const [y,m,d]=s.split('-').map(Number);return `${days[new Date(y,m-1,d).getDay()]} ${pad(d)}/${pad(m)}`};
+const eur=n=>n.toLocaleString('it-IT',{style:'currency',currency:'EUR'});
+let D,N,ME;
+let gSel=null,onlyMe=false,q='';
+let prov=true;try{prov=localStorage.getItem('prov')!=='0'}catch(e){}
+const has=p=>p.r&&(prov||!p.p);
+const pv=p=>p.p?' <span class="pv">provv.</span>':'';
+
+function standings(){
+  const s={};for(const k in N)s[k]={k,G:0,V:0,N:0,P:0,GF:0,GS:0,PT:0,form:[]};
+  const played=D.partite.filter(has).sort((a,b)=>a.d.localeCompare(b.d));
+  for(const p of played){const [a,b]=p.r;
+    for(const [t,gf,gs] of [[p.h,a,b],[p.a,b,a]]){const r=s[t];r.G++;r.GF+=gf;r.GS+=gs;
+      const x=gf>gs?'V':gf===gs?'N':'P';r[x]++;r.PT+=x==='V'?3:x==='N'?1:0;r.form.push(x)}}
+  return Object.values(s).sort((a,b)=>b.PT-a.PT||(b.GF-b.GS)-(a.GF-a.GS)||b.GF-a.GF||N[a.k].localeCompare(N[b.k]));
+}
+const ZONE=()=>D.zone||[{da:1,a:1,nome:'Vincitrice del girone',col:'#22c55e'},{da:2,a:5,nome:'Play-off',col:'#3b82f6'}];
+function zona(p){return ZONE().find(z=>p>=z.da&&p<=z.a)}
+function served(t,d){return D.partite.filter(p=>(p.h===t||p.a===t)&&p.d>d&&p.d<today).length}
+function squalifiche(){
+  return D.sanzioni.filter(s=>s.q).map(s=>{const done=Math.min(s.q,served(s.t,s.d));return {...s,left:s.q-done}});
+}
+function players(){
+  const m={};
+  for(const s of D.sanzioni){if(s.k!=='amm'&&s.k!=='squ'&&s.k!=='esp')continue;
+    const id=s.t+'|'+s.p;const r=m[id]??={t:s.t,p:s.p,amm:0,last:'',reset:''};
+    if(s.k==='amm'&&s.i>=r.amm){r.amm=s.i;r.last=s.d}
+    if(s.k==='squ')r.reset=s.d}
+  return Object.values(m);
+}
+function diffidati(){return players().filter(r=>r.amm===4&&!(r.reset&&r.reset>=r.last))}
+
+function renderSquadra(){
+  const st=standings();const pos=st.findIndex(r=>r.k===ME)+1;const me=st[pos-1];
+  const mine=D.partite.filter(p=>p.h===ME||p.a===ME).sort((a,b)=>a.d.localeCompare(b.d));
+  const next=mine.filter(p=>!has(p)&&p.d>=today);
+  const pending=mine.filter(p=>!has(p)&&p.d<today);
+  const last=mine.filter(has).slice(-5);
+  const sq=squalifiche().filter(s=>s.t===ME&&s.left>0);
+  const df=diffidati().filter(r=>r.t===ME);
+  const amm=players().filter(r=>r.t===ME&&r.amm>0).sort((a,b)=>b.amm-a.amm);
+  const soc=D.sanzioni.filter(s=>s.t===ME&&(s.k==='soc'||s.k==='all'||s.k==='dir'));
+  const fines=soc.filter(s=>s.e);const tot=fines.reduce((a,s)=>a+s.e,0);
+  const vs=p=>p.h===ME?`<span class="hi">${esc(N[p.h])}</span> – ${esc(N[p.a])}`:`${esc(N[p.h])} – <span class="hi">${esc(N[p.a])}</span>`;
+  const res=p=>{const [a,b]=p.r;const m=p.h===ME?a-b:b-a;return `<span class="tag ${m>0?'g':m<0?'r':''}">${a}-${b}${p.p?' provv.':''}</span>`};
+  $('#squadra').innerHTML=`
+  <div class="kpis">
+    <div class="kpi"><span class="big">${pos}°</span><small>${zona(pos)?esc(zona(pos).nome.toLowerCase()):'posizione · play-off a '+Math.max(0,st[ZONE().reduce((a,z)=>Math.max(a,z.a),0)-1].PT-me.PT)+' pt'}</small></div>
+    <div class="kpi"><span class="big">${me.PT}</span><small>punti in ${me.G} gare</small></div>
+    <div class="kpi"><span class="big">${me.GF}-${me.GS}</span><small>gol fatti-subiti</small></div>
+  </div>
+  <div class="card next"><h2>Prossime partite</h2>
+    ${next.length?next.slice(0,3).map(p=>`<div class="row"><div>${vs(p)}<div class="muted">${p.g}ª giornata${p.n?' · '+esc(p.n):''}</div></div><div class="tag y">${fdl(p.d)}${p.o?' '+esc(p.o):''}</div></div>`).join(''):'<p class="muted">Nessuna partita in programma nei comunicati pubblicati.</p>'}
+    ${pending.length?`<h3>In attesa di risultato</h3>${pending.map(p=>`<div class="row"><div>${vs(p)}<div class="muted">${p.g}ª giornata · giocata ${fdl(p.d)}</div></div><span class="tag">da pubblicare</span></div>`).join('')}`:''}
+  </div>
+  <div class="card"><h2>Squalificati</h2>
+    ${sq.length?sq.map(s=>`<div class="row"><div><b>${esc(s.p)}</b><div class="muted">${esc(s.s)} · gara del ${fd(s.d)}${s.m?' · '+esc(s.m):''}</div></div><span class="tag r">${s.left} da scontare</span></div>`).join(''):'<p class="muted">Nessun giocatore squalificato.</p>'}
+    <h3>Diffidati</h3>
+    ${df.length?df.map(r=>`<div class="row"><b>${esc(r.p)}</b><span class="tag y">IV ammonizione</span></div>`).join(''):'<p class="muted">Nessun diffidato: la diffida scatta alla quarta ammonizione.</p>'}
+  </div>
+  <div class="card"><h2>Ammonizioni</h2>
+    ${amm.map(r=>`<div class="row"><span>${esc(r.p)}</span><span class="tag ${r.amm>=3?'y':''}">${r.amm} amm.</span></div>`).join('')||'<p class="muted">Nessuna.</p>'}
+  </div>
+  <div class="card"><h2>Società, staff e multe</h2>
+    <p class="muted">Totale multe: <b>${eur(tot)}</b></p>
+    ${soc.map(s=>`<div class="row"><div><b>${s.k==='soc'?'Società':esc(s.p)}</b>${s.k!=='soc'?` <span class="muted">(${s.k==='all'?'allenatore':'dirigente'})</span>`:''}<div class="muted">${esc(s.s)}${s.m?' · '+esc(s.m):''} · gara del ${fd(s.d)} · C.U. ${s.cu}</div></div>${s.e?`<span class="tag r">${eur(s.e)}</span>`:''}</div>`).join('')}
+  </div>
+  <div class="card"><h2>Ultimi risultati</h2>
+    <div class="form" style="margin-bottom:8px">${me.form.slice(-5).map(x=>`<b class="${x}">${x}</b>`).join('')}</div>
+    ${last.slice().reverse().map(p=>`<div class="row"><div>${vs(p)}<div class="muted">${p.g}ª giornata · ${fdl(p.d)}</div></div>${res(p)}</div>`).join('')}
+  </div>`;
+}
+
+function renderClassifica(){
+  const st=standings();
+  $('#classifica').innerHTML=`<div class="tools"><label><input type="checkbox" id="pv" ${prov?'checked':''} style="width:22px;height:22px"> Includi risultati provvisori</label></div><div class="card"><h2>Classifica${prov?' provvisoria':' ufficiale'}</h2>
+  <div class="scroll"><table><thead><tr><th>#</th><th class="t">Squadra</th><th>Pt</th><th>G</th><th>V</th><th>N</th><th>P</th><th>GF</th><th>GS</th><th>DR</th></tr></thead><tbody>
+  ${st.map((r,i)=>{const z=zona(i+1);return `<tr class="${r.k===ME?'me':''}"><td style="box-shadow:inset 5px 0 0 ${z?z.col:'transparent'}">${i+1}</td><td class="t">${esc(N[r.k])}</td><td class="pt">${r.PT}</td><td>${r.G}</td><td>${r.V}</td><td>${r.N}</td><td>${r.P}</td><td>${r.GF}</td><td>${r.GS}</td><td>${r.GF-r.GS>0?'+':''}${r.GF-r.GS}</td></tr>`}).join('')}
+  </tbody></table></div>
+  <div class="legend">${ZONE().map(z=>`<span><b style="background:${esc(z.col)}"></b>${esc(z.nome)} (${z.da===z.a?z.da+'º':z.da+'º–'+z.a+'º'} posto)</span>`).join('')}</div>
+  <p class="muted">Calcolata dai risultati ufficiali pubblicati (3 punti vittoria, 1 pareggio). A parità: differenza reti, poi gol fatti. Le squadre con meno gare hanno recuperi ancora da giocare o risultati non ancora pubblicati.${prov?' Include i risultati provvisori del weekend, non ancora confermati dal comunicato.':''}</p></div>`;
+  $('#pv').onchange=e=>{prov=e.target.checked;try{localStorage.setItem('prov',prov?'1':'0')}catch(x){}renderClassifica()};
+}
+
+function renderPartite(){
+  const gs=[...new Set(D.partite.map(p=>p.g))].sort((a,b)=>a-b);
+  if(gSel===null){const open=D.partite.filter(p=>!has(p)&&p.d>=today).sort((a,b)=>a.d.localeCompare(b.d))[0];gSel=open?open.g:gs[gs.length-1]}
+  let list=D.partite.filter(p=>onlyMe?(p.h===ME||p.a===ME):p.g===gSel).sort((a,b)=>onlyMe?a.g-b.g:a.d.localeCompare(b.d));
+  $('#partite').innerHTML=`<div class="tools">
+    <label><input type="checkbox" id="me" ${onlyMe?'checked':''} style="width:22px;height:22px"> Solo ${esc(N[ME])}</label></div>
+  ${onlyMe?'':`<div class="chips" id="chips">${gs.map(g=>`<button aria-pressed="${g===gSel}" data-g="${g}">${g}ª</button>`).join('')}</div>`}
+  <div class="card"><h2>${onlyMe?'Calendario '+esc(N[ME]):gSel+'ª giornata di andata'}</h2>
+  ${list.map(p=>`<div class="match ${p.h===ME||p.a===ME?'me':''}"><div class="h">${esc(N[p.h])}</div>
+    <div class="sc ${has(p)?'':'pend'}">${has(p)?p.r.join(' - ')+(p.p?'<small class="pv">provvisorio</small>':''):(p.d<today?'in attesa':(p.o?esc(p.o):'–'))}</div>
+    <div class="a">${esc(N[p.a])}</div>
+    <div class="meta">${onlyMe?p.g+'ª · ':''}${fdl(p.d)}${p.n?' · '+esc(p.n):''}</div></div>`).join('')}
+  </div>
+  <p class="muted">Il girone di ritorno comparirà quando la Delegazione pubblicherà il calendario.</p>`;
+  $('#me').onchange=e=>{onlyMe=e.target.checked;renderPartite()};
+  const c=$('#chips');if(c){c.onclick=e=>{const b=e.target.closest('button');if(!b)return;gSel=+b.dataset.g;renderPartite()};
+    c.querySelector('[aria-pressed=true]')?.scrollIntoView({inline:'center',block:'nearest'})}
+}
+
+function renderSanzioni(){
+  const ql=q.trim().toLowerCase();
+  const m=s=>!ql||s.p.toLowerCase().includes(ql)||N[s.t].toLowerCase().includes(ql);
+  const sq=squalifiche().filter(m).sort((a,b)=>b.left-a.left||b.d.localeCompare(a.d));
+  const df=diffidati().filter(m);
+  const fines=D.sanzioni.filter(s=>s.k==='soc').filter(m).sort((a,b)=>b.d.localeCompare(a.d));
+  const staff=D.sanzioni.filter(s=>s.k==='all'||s.k==='dir').filter(m).sort((a,b)=>b.d.localeCompare(a.d));
+  const amm=players().filter(r=>r.amm>0).filter(m).sort((a,b)=>b.amm-a.amm||a.p.localeCompare(b.p));
+  const tag=s=>s.t===ME?' class="hi"':'';
+  $('#sanzioni').innerHTML=`<div class="tools"><input id="q" type="search" placeholder="Cerca giocatore o squadra" value="${esc(q)}" aria-label="Cerca"></div>
+  <div class="card"><h2>Squalifiche</h2>
+    ${sq.map(s=>`<div class="row"><div><b>${esc(s.p)}</b> <span${tag(s)}>${esc(N[s.t])}</span><div class="muted">${esc(s.s)} · gara del ${fd(s.d)}${s.m?' · '+esc(s.m):''}</div></div><span class="tag ${s.left?'r':''}">${s.left?s.left+' da scontare':'scontata'}</span></div>`).join('')||'<p class="muted">Nessuna.</p>'}
+    <p class="muted">"Da scontare" conta le gare in calendario della squadra già passate, anche se il risultato non è ancora pubblicato.</p>
+  </div>
+  <div class="card"><h2>Diffidati</h2>
+    ${df.map(r=>`<div class="row"><div><b>${esc(r.p)}</b> <span${tag(r)}>${esc(N[r.t])}</span></div><span class="tag y">IV amm.</span></div>`).join('')||'<p class="muted">Nessuno.</p>'}
+  </div>
+  <div class="card"><h2>Multe e provvedimenti alle società</h2>
+    ${fines.map(s=>`<div class="row"><div><b${tag(s)}>${esc(N[s.t])}</b><div class="muted">${esc(s.s)}${s.m?' · '+esc(s.m):''} · gara del ${fd(s.d)} · C.U. ${s.cu}</div></div>${s.e?`<span class="tag r">${eur(s.e)}</span>`:'<span class="tag">diffida</span>'}</div>`).join('')||'<p class="muted">Nessuna.</p>'}
+  </div>
+  <div class="card"><h2>Allenatori e dirigenti</h2>
+    ${staff.map(s=>`<div class="row"><div><b>${esc(s.p)}</b> <span${tag(s)}>${esc(N[s.t])}</span><div class="muted">${s.k==='all'?'Allenatore':'Dirigente'} · ${esc(s.s)}${s.m?' · '+esc(s.m):''} · ${fd(s.d)}</div></div></div>`).join('')||'<p class="muted">Nessuno.</p>'}
+  </div>
+  <div class="card"><h2>Ammonizioni per giocatore</h2>
+    <div class="scroll"><table><thead><tr><th class="t">Giocatore</th><th class="t">Squadra</th><th>Amm.</th></tr></thead><tbody>
+    ${amm.map(r=>`<tr class="${r.t===ME?'me':''}"><td class="t">${esc(r.p)}</td><td class="t">${esc(N[r.t])}</td><td>${r.amm}</td></tr>`).join('')}
+    </tbody></table></div>
+  </div>`;
+  const i=$('#q');i.oninput=e=>{q=e.target.value;const pos=e.target.selectionStart;renderSanzioni();const j=$('#q');j.focus();j.setSelectionRange(pos,pos)};
+}
+
+const views=['squadra','classifica','partite','sanzioni'];
+function route(){
+  const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'squadra';
+  for(const id of views)$('#'+id).hidden=id!==v;
+  for(const a of document.querySelectorAll('nav a')){if(a.hash==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+  ({squadra:renderSquadra,classifica:renderClassifica,partite:renderPartite,sanzioni:renderSanzioni})[v]();
+}
+addEventListener('hashchange',route);
+
+fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{
+  D=j;N=j.squadre;ME=j.mia;
+  $('#title').textContent=N[ME];
+  document.querySelector('nav a').textContent=N[ME];
+  $('#foot').innerHTML=`Dati dai comunicati ufficiali della Delegazione FIGC-LND di Ferrara, aggiornati al ${esc(fd(j.aggiornato))} (${esc(j.ultimoCU)}). Fonte: <a href="${esc(j.fonte)}">figcferrara.it/comunicati</a>. I risultati segnati come provvisori vengono da <a href="${esc(j.fonteProvv)}">emiliaromagnasport.com</a> (ultimo controllo ${esc(fd(j.aggiornatoProvv||j.aggiornato))}) e non sono ufficiali finché non li pubblica il comunicato. In caso di dubbio fa fede il comunicato.`;
+  route();
+}).catch(()=>{$('#squadra').innerHTML='<div class="card"><h2>Dati non disponibili</h2><p class="muted">Non riesco a caricare i dati. Riprova tra poco.</p></div>'});
+}
+</script>
+</body>
+</html>

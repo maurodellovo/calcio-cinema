@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Uscite cinema e DVD</title>
+<meta name="claude:search" content="Calendario dei film in uscita al cinema e in DVD e Blu-ray secondo MYmovies, per il mese precedente, quello in corso e il successivo, aggiornato ogni settimana. Si passa tra Cinema e DVD, si filtra per mese, tipo e genere e si cerca per titolo; ogni film apre la sua scheda su MYmovies con locandina e trama. Lista scura in stile sala cinematografica.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f4fb,#131120);--card:light-dark(#fff,#1d1a2e);--ink:light-dark(#18152a,#f2f0fa);--mut:light-dark(#625d78,#a29cbd);--line:light-dark(#e3dfef,#2c2843);--acc:#ff5d4d;--hero:#1b1730}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.n{font-family:"Archivo Narrow",Inter,sans-serif;font-weight:700;line-height:1.05;margin:0}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--hero);color:#fff;padding:22px 0 0;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 2px,transparent 2px 22px)}
+header h1{font-size:clamp(32px,8vw,48px)}
+header p{margin:8px 0 0;opacity:.85;font-size:15px}
+.stats{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.stats div{background:rgba(255,255,255,.08);border-radius:12px;padding:8px 12px;flex:1 1 60px}
+.stats .n{font-size:28px;color:var(--acc)}.stats small{display:block;font-size:12px;opacity:.8}
+nav{display:flex;margin-top:14px}
+nav a{flex:1;text-align:center;color:#fff;text-decoration:none;font:700 20px "Archivo Narrow",Inter,sans-serif;padding:12px 0;border-bottom:4px solid transparent;opacity:.7}
+nav a[aria-current=page]{opacity:1;border-color:var(--acc)}
+</style>
+<header><div class="wrap">
+<h1 id="h1">Uscite cinema e DVD</h1>
+<p id="intro">I film in uscita del mese scorso, di questo e del prossimo secondo MYmovies. Tocca un titolo per aprire la scheda con locandina e trama.</p>
+<div class="stats" id="stats"></div>
+<nav><a href="#cinema">Al cinema</a><a href="#dvd">DVD e Blu-ray</a></nav>
+</div></header>
+
+<style>
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);padding:12px 0 8px;border-bottom:1px solid var(--line)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.chips button{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Inter,sans-serif}
+.chips button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.row2{display:flex;gap:8px;margin-top:4px}
+.row2 input,.row2 select{min-height:44px;font:16px Inter,sans-serif;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:0 12px}
+.row2 input{flex:1 1 auto}.row2 select{flex:0 1 150px}
+</style>
+<div class="bar"><div class="wrap">
+<div class="chips" id="mesi"></div>
+<div class="chips" id="tipi"></div>
+<div class="row2"><input id="q" type="search" placeholder="Cerca un titolo" aria-label="Cerca un titolo"><select id="gen" aria-label="Genere"></select></div>
+</div></div>
+
+<style>
+main{padding:12px 0 30px}
+h2{font-size:26px;margin:18px 0 8px}
+h2 span{font:500 14px Inter,sans-serif;color:var(--mut);margin-left:6px}
+.film{display:flex;gap:12px;align-items:center;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px;min-height:44px}
+.film:hover{border-color:var(--acc)}
+.film b{display:block;font-weight:600;line-height:1.3}
+.film small{color:var(--mut);font-size:13px}
+.film .y{flex:none;font:700 20px/1.05 "Archivo Narrow",Inter,sans-serif;color:var(--acc);width:52px;text-align:center}
+.film .y i{display:block;font:600 11px Inter,sans-serif;font-style:normal;color:var(--mut);text-transform:uppercase}
+.film .tag{margin-left:auto;flex:none;font-size:12px;font-weight:600;border-radius:999px;padding:2px 9px;background:var(--line);color:var(--mut)}
+.film .tag.new{background:var(--acc);color:#fff}
+.note,.empty{color:var(--mut);font-size:14px}
+footer{color:var(--mut);font-size:13px;padding-bottom:30px}
+</style>
+<main class="wrap" id="list"></main>
+<footer class="wrap" id="foot"></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MN=['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];
+const isNew=f=>f.y>=new Date().getFullYear()-2;
+let D=null,M=[],view='cinema',mese='Tutti',tipo='Tutti',q='',gen='';
+try{const s=JSON.parse(localStorage.getItem('uscite')||'{}');tipo=s.tipo||tipo}catch(e){}
+const list=()=>view==='cinema'?(D.cinema||[]):D.films;
+const LAB=()=>view==='cinema'?['Novità','Ritorni in sala','Ritorno in sala']:['Novità','Riedizioni','Riedizione'];
+
+function head(){
+  const F=list(),nNew=F.filter(isNew).length;
+  const c=M.map(x=>[F.filter(f=>f.m===x.id).length,x.nome]).sort((a,b)=>b[0]-a[0])[0];
+  $('#stats').innerHTML=[[F.length,'titoli'],[nNew,'novità'],[F.length-nNew,LAB()[1].toLowerCase()],[c[0],'a '+c[1].split(' ')[0].toLowerCase()+', il mese più ricco']].map(([n,l])=>`<div><span class="n">${n}</span><small>${esc(l)}</small></div>`).join('');
+  for(const a of document.querySelectorAll('nav a')){if(a.hash==='#'+view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+  const gens=[...new Set(F.flatMap(f=>f.g?f.g.split(', '):[]))].sort((a,b)=>a.localeCompare(b));
+  if(gen&&!gens.includes(gen))gen='';
+  $('#gen').innerHTML='<option value="">Tutti i generi</option>'+gens.map(g=>`<option ${g===gen?'selected':''}>${esc(g)}</option>`).join('');
+}
+function chips(){
+  const F=list();
+  $('#mesi').innerHTML=['Tutti',...M.map(x=>x.id)].map(m=>`<button data-m="${m}" aria-pressed="${m===mese}">${m==='Tutti'?'Tutti':esc(M.find(x=>x.id===m).nome)+' · '+F.filter(f=>f.m===m).length}</button>`).join('');
+  $('#tipi').innerHTML=['Tutti',LAB()[0],LAB()[1]].map((t,i)=>`<button data-t="${['Tutti','Novità','Vecchi'][i]}" aria-pressed="${['Tutti','Novità','Vecchi'][i]===tipo}">${t}</button>`).join('');
+}
+function row(f){
+  const left=view==='cinema'&&f.d?(()=>{const [y,m,d]=f.d.split('-');return `${+d}<i>${MN[+m-1]}</i>`})():f.y;
+  const meta=[f.g,f.c,view==='cinema'?f.y:''].filter(Boolean).map(esc).join(' · ');
+  return `<a class="film" href="${esc(f.u)}"><span class="y">${left}</span><span><b>${esc(f.t)}</b><small>${meta}</small></span><span class="tag ${isNew(f)?'new':''}">${isNew(f)?'Novità':LAB()[2]}</span></a>`;
+}
+function render(){
+  try{localStorage.setItem('uscite',JSON.stringify({tipo}))}catch(e){}
+  const ql=q.trim().toLowerCase();
+  const ok=f=>(mese==='Tutti'||f.m===mese)&&(tipo==='Tutti'||(tipo==='Novità')===isNew(f))&&(!ql||f.t.toLowerCase().includes(ql))&&(!gen||(f.g||'').split(', ').includes(gen));
+  const dich=view==='cinema'?(D.dichiaratiCinema||{}):{};
+  const html=M.map(mm=>{if(mese!=='Tutti'&&mese!==mm.id)return'';
+    const l=list().filter(f=>f.m===mm.id&&ok(f));
+    if(view==='cinema')l.sort((a,b)=>(a.d||'').localeCompare(b.d||'')||a.t.localeCompare(b.t));
+    const tot=list().filter(f=>f.m===mm.id).length;
+    const part=dich[mm.id]&&dich[mm.id]>tot?`<p class="note">MYmovies ne annuncia ${dich[mm.id]}: qui ce ne sono ${tot}, gli altri arrivano con i prossimi aggiornamenti.</p>`:'';
+    if(!l.length)return !ql&&!gen&&tipo==='Tutti'?`<h2>${esc(mm.nome)}<span>nessun titolo annunciato per ora</span></h2>`:'';
+    return `<h2>${esc(mm.nome)}<span>${l.length} ${l.length===1?'titolo':'titoli'}</span></h2>`+(ql||gen||tipo!=='Tutti'?'':part)+l.map(row).join('')}).join('');
+  $('#list').innerHTML=html||'<p class="empty">Nessun titolo con questi filtri.</p>';
+}
+function route(){
+  view=location.hash==='#dvd'?'dvd':'cinema';
+  head();chips();render();
+}
+$('#mesi').onclick=e=>{const b=e.target.closest('button');if(!b)return;mese=b.dataset.m;chips();render()};
+$('#tipi').onclick=e=>{const b=e.target.closest('button');if(!b)return;tipo=b.dataset.t;chips();render()};
+$('#q').oninput=e=>{q=e.target.value;render()};
+$('#gen').onchange=e=>{gen=e.target.value;render()};
+addEventListener('hashchange',route);
+
+fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
+  D=d;M=d.mesi;
+  $('#h1').textContent='Uscite di '+M.map(x=>x.nome.split(' ')[0].toLowerCase()).join(', ');
+  $('#foot').innerHTML=`Fonte: calendari delle uscite al cinema e in DVD e Blu-ray di <a href="https://www.mymovies.it/">MYmovies.it</a>, aggiornati ogni settimana (ultimo aggiornamento ${esc(d.aggiornato.split('-').reverse().join('/'))}). Mostra il mese precedente, quello in corso e il successivo; i mesi futuri si riempiono man mano. Al cinema c'è il giorno di uscita, per i DVD MYmovies indica solo il mese. "Novità" sono i film degli ultimi due anni.`;
+  route();
+}).catch(()=>{$('#list').innerHTML='<p class="empty">Non riesco a caricare l\'elenco. Riprova tra poco.</p>'});
+}
+</script>
+</body>
+</html>

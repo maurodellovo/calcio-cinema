@@ -1,0 +1,2195 @@
+{
+ "aggiornato": "2026-12-12",
+ "ultimoCU": "C.U. n. 45 dell'11/12/2026",
+ "campionato": "Juniores Under 19 Provinciale Ferrara – Girone A",
+ "stagione": "2026/2027",
+ "mia": "REN",
+ "fonte": "https://www.figcferrara.it/comunicati",
+ "squadre": {
+  "ACL": "Acli S.Luca S.Giorgio",
+  "ATL": "Atletico Costa",
+  "BAL": "Balca Poggese",
+  "BON": "Bondeno Calcio",
+  "CAS": "Casumaro",
+  "COM": "Comacchiese 2015",
+  "CON": "Consandolo Calcio",
+  "COP": "Copparo 2015",
+  "LAG": "Laghese",
+  "OLI": "Olimpia Quartesana",
+  "OST": "Ostellatese",
+  "REN": "Reno Centese"
+ },
+ "partite": [
+  {
+   "g": 1,
+   "d": "2026-09-26",
+   "h": "ACL",
+   "a": "OST",
+   "r": [
+    1,
+    3
+   ]
+  },
+  {
+   "g": 1,
+   "d": "2026-09-26",
+   "h": "ATL",
+   "a": "BON",
+   "r": [
+    5,
+    0
+   ]
+  },
+  {
+   "g": 1,
+   "d": "2026-09-26",
+   "h": "BAL",
+   "a": "LAG",
+   "r": [
+    7,
+    0
+   ]
+  },
+  {
+   "g": 1,
+   "d": "2026-09-26",
+   "h": "CAS",
+   "a": "CON",
+   "r": [
+    1,
+    1
+   ]
+  },
+  {
+   "g": 1,
+   "d": "2026-09-28",
+   "h": "COM",
+   "a": "COP",
+   "r": [
+    3,
+    1
+   ]
+  },
+  {
+   "g": 1,
+   "d": "2026-09-26",
+   "h": "OLI",
+   "a": "REN",
+   "r": [
+    3,
+    4
+   ]
+  },
+  {
+   "g": 2,
+   "d": "2026-10-03",
+   "h": "BON",
+   "a": "OLI",
+   "r": [
+    1,
+    2
+   ]
+  },
+  {
+   "g": 2,
+   "d": "2026-10-03",
+   "h": "CON",
+   "a": "COM",
+   "r": [
+    1,
+    3
+   ]
+  },
+  {
+   "g": 2,
+   "d": "2026-10-05",
+   "h": "COP",
+   "a": "BAL",
+   "r": [
+    2,
+    1
+   ]
+  },
+  {
+   "g": 2,
+   "d": "2026-10-03",
+   "h": "LAG",
+   "a": "ATL",
+   "r": [
+    0,
+    3
+   ]
+  },
+  {
+   "g": 2,
+   "d": "2026-10-03",
+   "h": "OST",
+   "a": "CAS",
+   "r": [
+    3,
+    1
+   ]
+  },
+  {
+   "g": 2,
+   "d": "2026-10-05",
+   "h": "REN",
+   "a": "ACL",
+   "r": [
+    8,
+    5
+   ]
+  },
+  {
+   "g": 3,
+   "d": "2026-10-10",
+   "h": "ACL",
+   "a": "COP",
+   "r": [
+    0,
+    5
+   ]
+  },
+  {
+   "g": 3,
+   "d": "2026-10-10",
+   "h": "ATL",
+   "a": "OST",
+   "r": [
+    3,
+    2
+   ]
+  },
+  {
+   "g": 3,
+   "d": "2026-10-10",
+   "h": "BON",
+   "a": "REN",
+   "r": [
+    2,
+    2
+   ]
+  },
+  {
+   "g": 3,
+   "d": "2026-10-10",
+   "h": "CAS",
+   "a": "BAL",
+   "r": [
+    4,
+    1
+   ]
+  },
+  {
+   "g": 3,
+   "d": "2026-10-12",
+   "h": "COM",
+   "a": "LAG",
+   "r": [
+    4,
+    1
+   ]
+  },
+  {
+   "g": 3,
+   "d": "2026-10-10",
+   "h": "OLI",
+   "a": "CON",
+   "r": [
+    0,
+    2
+   ]
+  },
+  {
+   "g": 4,
+   "d": "2026-10-17",
+   "h": "BAL",
+   "a": "COM",
+   "r": [
+    0,
+    2
+   ]
+  },
+  {
+   "g": 4,
+   "d": "2026-10-17",
+   "h": "CON",
+   "a": "ACL",
+   "r": [
+    6,
+    1
+   ]
+  },
+  {
+   "g": 4,
+   "d": "2026-10-17",
+   "h": "COP",
+   "a": "CAS",
+   "r": [
+    3,
+    0
+   ]
+  },
+  {
+   "g": 4,
+   "d": "2026-10-17",
+   "h": "LAG",
+   "a": "BON",
+   "r": [
+    0,
+    4
+   ]
+  },
+  {
+   "g": 4,
+   "d": "2026-10-19",
+   "h": "OST",
+   "a": "OLI",
+   "r": [
+    2,
+    7
+   ]
+  },
+  {
+   "g": 4,
+   "d": "2026-10-17",
+   "h": "REN",
+   "a": "ATL",
+   "r": [
+    0,
+    0
+   ]
+  },
+  {
+   "g": 5,
+   "d": "2026-10-26",
+   "h": "ACL",
+   "a": "COM",
+   "r": [
+    0,
+    3
+   ]
+  },
+  {
+   "g": 5,
+   "d": "2026-10-24",
+   "h": "ATL",
+   "a": "COP",
+   "r": [
+    0,
+    3
+   ]
+  },
+  {
+   "g": 5,
+   "d": "2026-10-24",
+   "h": "BON",
+   "a": "CON",
+   "r": [
+    3,
+    1
+   ]
+  },
+  {
+   "g": 5,
+   "d": "2026-10-26",
+   "h": "CAS",
+   "a": "LAG",
+   "r": [
+    4,
+    2
+   ]
+  },
+  {
+   "g": 5,
+   "d": "2026-10-26",
+   "h": "OLI",
+   "a": "BAL",
+   "r": [
+    2,
+    0
+   ]
+  },
+  {
+   "g": 5,
+   "d": "2026-10-24",
+   "h": "REN",
+   "a": "OST",
+   "r": [
+    2,
+    1
+   ]
+  },
+  {
+   "g": 6,
+   "d": "2026-10-31",
+   "h": "CON",
+   "a": "ATL",
+   "r": [
+    9,
+    1
+   ]
+  },
+  {
+   "g": 6,
+   "d": "2026-11-02",
+   "h": "BAL",
+   "a": "ACL",
+   "r": [
+    6,
+    1
+   ]
+  },
+  {
+   "g": 6,
+   "d": "2026-11-02",
+   "h": "COM",
+   "a": "CAS",
+   "r": [
+    4,
+    2
+   ]
+  },
+  {
+   "g": 6,
+   "d": "2026-11-02",
+   "h": "COP",
+   "a": "OLI",
+   "r": [
+    1,
+    3
+   ]
+  },
+  {
+   "g": 6,
+   "d": "2026-11-02",
+   "h": "LAG",
+   "a": "REN",
+   "r": [
+    3,
+    2
+   ]
+  },
+  {
+   "g": 6,
+   "d": "2026-11-02",
+   "h": "OST",
+   "a": "BON",
+   "r": [
+    0,
+    2
+   ]
+  },
+  {
+   "g": 7,
+   "d": "2026-11-07",
+   "h": "ACL",
+   "a": "LAG",
+   "r": [
+    2,
+    6
+   ]
+  },
+  {
+   "g": 7,
+   "d": "2026-11-07",
+   "h": "ATL",
+   "a": "COM",
+   "r": [
+    2,
+    2
+   ]
+  },
+  {
+   "g": 7,
+   "d": "2026-11-07",
+   "h": "BON",
+   "a": "BAL",
+   "r": [
+    1,
+    0
+   ]
+  },
+  {
+   "g": 7,
+   "d": "2026-11-07",
+   "h": "OST",
+   "a": "CON",
+   "r": [
+    1,
+    5
+   ]
+  },
+  {
+   "g": 7,
+   "d": "2026-11-07",
+   "h": "REN",
+   "a": "COP",
+   "r": [
+    0,
+    5
+   ]
+  },
+  {
+   "g": 7,
+   "d": "2026-12-02",
+   "h": "OLI",
+   "a": "CAS",
+   "r": [
+    1,
+    2
+   ],
+   "n": "Sospesa il 7/11 (guasto illuminazione), completata il 2/12"
+  },
+  {
+   "g": 8,
+   "d": "2026-12-11",
+   "o": "20:00",
+   "h": "BAL",
+   "a": "ATL",
+   "n": "Recupero 8ª giornata",
+   "r": [
+    1,
+    0
+   ],
+   "p": true
+  },
+  {
+   "g": 8,
+   "d": "2026-12-12",
+   "o": "15:30",
+   "h": "CON",
+   "a": "REN",
+   "n": "Recupero 8ª giornata – campo Salvatori",
+   "r": [
+    6,
+    1
+   ],
+   "p": true
+  },
+  {
+   "g": 8,
+   "d": "2026-12-12",
+   "o": "16:00",
+   "h": "COP",
+   "a": "BON",
+   "n": "Sospesa (fonte non ufficiale) – in attesa del comunicato"
+  },
+  {
+   "g": 8,
+   "d": "2026-12-12",
+   "o": "16:00",
+   "h": "LAG",
+   "a": "OST",
+   "n": "Recupero 8ª giornata",
+   "r": [
+    2,
+    3
+   ],
+   "p": true
+  },
+  {
+   "g": 8,
+   "d": "2026-12-14",
+   "o": "20:00",
+   "h": "CAS",
+   "a": "ACL",
+   "n": "Recupero (rinviata il 14/11 per maltempo)"
+  },
+  {
+   "g": 8,
+   "d": "2026-12-14",
+   "o": "20:00",
+   "h": "COM",
+   "a": "OLI",
+   "n": "Recupero (rinviata il 16/11 per maltempo)"
+  },
+  {
+   "g": 9,
+   "d": "2026-11-23",
+   "h": "ATL",
+   "a": "CAS",
+   "r": [
+    3,
+    3
+   ]
+  },
+  {
+   "g": 9,
+   "d": "2026-11-21",
+   "h": "BON",
+   "a": "COM",
+   "r": [
+    0,
+    1
+   ]
+  },
+  {
+   "g": 9,
+   "d": "2026-11-23",
+   "h": "CON",
+   "a": "LAG",
+   "r": [
+    6,
+    0
+   ]
+  },
+  {
+   "g": 9,
+   "d": "2026-11-21",
+   "h": "OLI",
+   "a": "ACL",
+   "r": [
+    5,
+    1
+   ]
+  },
+  {
+   "g": 9,
+   "d": "2026-11-21",
+   "h": "OST",
+   "a": "COP",
+   "r": [
+    1,
+    7
+   ]
+  },
+  {
+   "g": 9,
+   "d": "2026-11-21",
+   "h": "REN",
+   "a": "BAL",
+   "r": [
+    0,
+    1
+   ]
+  },
+  {
+   "g": 10,
+   "d": "2026-11-28",
+   "h": "ACL",
+   "a": "BON",
+   "r": [
+    0,
+    6
+   ]
+  },
+  {
+   "g": 10,
+   "d": "2026-11-28",
+   "h": "BAL",
+   "a": "CON",
+   "r": [
+    1,
+    3
+   ]
+  },
+  {
+   "g": 10,
+   "d": "2026-11-28",
+   "h": "COP",
+   "a": "LAG",
+   "r": [
+    3,
+    0
+   ]
+  },
+  {
+   "g": 10,
+   "d": "2026-11-28",
+   "h": "OLI",
+   "a": "ATL",
+   "r": [
+    4,
+    3
+   ]
+  },
+  {
+   "g": 10,
+   "d": "2026-12-09",
+   "o": "20:00",
+   "h": "CAS",
+   "a": "REN",
+   "n": "Spostata dal 28/11 – risultato non ancora pubblicato"
+  },
+  {
+   "g": 10,
+   "d": "2026-12-17",
+   "o": "20:00",
+   "h": "COM",
+   "a": "OST",
+   "n": "Spostata – campo Raibosola"
+  },
+  {
+   "g": 11,
+   "d": "2026-12-05",
+   "h": "ATL",
+   "a": "ACL",
+   "r": [
+    8,
+    1
+   ]
+  },
+  {
+   "g": 11,
+   "d": "2026-12-05",
+   "h": "BON",
+   "a": "CAS",
+   "r": [
+    0,
+    3
+   ]
+  },
+  {
+   "g": 11,
+   "d": "2026-12-07",
+   "h": "CON",
+   "a": "COP",
+   "r": [
+    3,
+    3
+   ]
+  },
+  {
+   "g": 11,
+   "d": "2026-12-05",
+   "h": "LAG",
+   "a": "OLI",
+   "r": [
+    1,
+    3
+   ]
+  },
+  {
+   "g": 11,
+   "d": "2026-12-05",
+   "h": "REN",
+   "a": "COM",
+   "r": [
+    0,
+    7
+   ]
+  },
+  {
+   "g": 11,
+   "d": "2026-12-19",
+   "o": "17:30",
+   "h": "OST",
+   "a": "BAL",
+   "n": "Spostata a sabato 19/12 – campo Gulinelli-Polet"
+  }
+ ],
+ "sanzioni": [
+  {
+   "d": "2026-09-26",
+   "t": "REN",
+   "p": "Lagraini A.",
+   "k": "esp",
+   "s": "Squalifica 1 gara",
+   "q": 1,
+   "cu": 24
+  },
+  {
+   "d": "2026-09-26",
+   "t": "ACL",
+   "p": "Antolini M.",
+   "k": "amm",
+   "i": 1,
+   "cu": 24
+  },
+  {
+   "d": "2026-09-26",
+   "t": "ACL",
+   "p": "Bui T.",
+   "k": "amm",
+   "i": 1,
+   "cu": 24
+  },
+  {
+   "d": "2026-09-26",
+   "t": "ACL",
+   "p": "Cavallari M.",
+   "k": "amm",
+   "i": 1,
+   "cu": 24
+  },
+  {
+   "d": "2026-09-26",
+   "t": "ACL",
+   "p": "Fantin F.",
+   "k": "amm",
+   "i": 1,
+   "cu": 24
+  },
+  {
+   "d": "2026-09-26",
+   "t": "BAL",
+   "p": "El Manqari M.",
+   "k": "amm",
+   "i": 1,
+   "cu": 24
+  },
+  {
+   "d": "2026-09-26",
+   "t": "BON",
+   "p": "Costanzelli F.",
+   "k": "amm",
+   "i": 1,
+   "cu": 24
+  },
+  {
+   "d": "2026-09-26",
+   "t": "BON",
+   "p": "Vanzini F.",
+   "k": "amm",
+   "i": 1,
+   "cu": 24
+  },
+  {
+   "d": "2026-09-26",
+   "t": "CAS",
+   "p": "Zabardi C.",
+   "k": "amm",
+   "i": 1,
+   "cu": 24
+  },
+  {
+   "d": "2026-09-26",
+   "t": "CON",
+   "p": "Baldassari E.",
+   "k": "amm",
+   "i": 1,
+   "cu": 24
+  },
+  {
+   "d": "2026-09-26",
+   "t": "OLI",
+   "p": "Colombari S.",
+   "k": "amm",
+   "i": 1,
+   "cu": 24
+  },
+  {
+   "d": "2026-09-26",
+   "t": "OST",
+   "p": "Dalla Libera A.",
+   "k": "amm",
+   "i": 1,
+   "cu": 24
+  },
+  {
+   "d": "2026-09-26",
+   "t": "OST",
+   "p": "Talmelli F.",
+   "k": "amm",
+   "i": 1,
+   "cu": 24
+  },
+  {
+   "d": "2026-09-26",
+   "t": "REN",
+   "p": "Gottardi C.",
+   "k": "amm",
+   "i": 1,
+   "cu": 24
+  },
+  {
+   "d": "2026-09-26",
+   "t": "REN",
+   "p": "Kabbach B.",
+   "k": "amm",
+   "i": 1,
+   "cu": 24
+  },
+  {
+   "d": "2026-09-28",
+   "t": "COM",
+   "p": "Felletti G.",
+   "k": "amm",
+   "i": 1,
+   "cu": 24
+  },
+  {
+   "d": "2026-09-28",
+   "t": "COM",
+   "p": "Padovani T.",
+   "k": "amm",
+   "i": 1,
+   "cu": 24
+  },
+  {
+   "d": "2026-09-28",
+   "t": "COP",
+   "p": "Aznag S.",
+   "k": "amm",
+   "i": 1,
+   "cu": 24
+  },
+  {
+   "d": "2026-09-28",
+   "t": "COP",
+   "p": "Benetti F.",
+   "k": "amm",
+   "i": 1,
+   "cu": 24
+  },
+  {
+   "d": "2026-10-03",
+   "t": "CON",
+   "p": "Società",
+   "k": "soc",
+   "s": "Ammenda",
+   "e": 100,
+   "m": "Intemperanze dei propri sostenitori",
+   "cu": 25
+  },
+  {
+   "d": "2026-10-03",
+   "t": "BON",
+   "p": "Guidoboni A.",
+   "k": "dir",
+   "s": "Ammonizione (I infr.)",
+   "cu": 25
+  },
+  {
+   "d": "2026-10-03",
+   "t": "BON",
+   "p": "Vaccari M.",
+   "k": "all",
+   "s": "Ammonizione (I infr.)",
+   "cu": 25
+  },
+  {
+   "d": "2026-10-03",
+   "t": "OLI",
+   "p": "Cristofori M.",
+   "k": "all",
+   "s": "Ammonizione (I infr.)",
+   "cu": 25
+  },
+  {
+   "d": "2026-10-03",
+   "t": "OLI",
+   "p": "Paganelli A.",
+   "k": "esp",
+   "s": "Squalifica 1 gara",
+   "q": 1,
+   "cu": 25
+  },
+  {
+   "d": "2026-10-03",
+   "t": "BON",
+   "p": "Costanzelli F.",
+   "k": "amm",
+   "i": 2,
+   "cu": 25
+  },
+  {
+   "d": "2026-10-03",
+   "t": "CAS",
+   "p": "Zabardi C.",
+   "k": "amm",
+   "i": 2,
+   "cu": 25
+  },
+  {
+   "d": "2026-10-03",
+   "t": "OST",
+   "p": "Talmelli F.",
+   "k": "amm",
+   "i": 2,
+   "cu": 25
+  },
+  {
+   "d": "2026-10-03",
+   "t": "BON",
+   "p": "Begar R.",
+   "k": "amm",
+   "i": 1,
+   "cu": 25
+  },
+  {
+   "d": "2026-10-03",
+   "t": "CAS",
+   "p": "Guidoboni N.",
+   "k": "amm",
+   "i": 1,
+   "cu": 25
+  },
+  {
+   "d": "2026-10-03",
+   "t": "COM",
+   "p": "Fantinuoli D.",
+   "k": "amm",
+   "i": 1,
+   "cu": 25
+  },
+  {
+   "d": "2026-10-03",
+   "t": "CON",
+   "p": "Omodela D.",
+   "k": "amm",
+   "i": 1,
+   "cu": 25
+  },
+  {
+   "d": "2026-10-03",
+   "t": "OST",
+   "p": "Brina S.",
+   "k": "amm",
+   "i": 1,
+   "cu": 25
+  },
+  {
+   "d": "2026-10-05",
+   "t": "COP",
+   "p": "Pavani C.",
+   "k": "all",
+   "s": "Ammonizione (I infr.)",
+   "cu": 25
+  },
+  {
+   "d": "2026-10-05",
+   "t": "ACL",
+   "p": "Busoli M.",
+   "k": "amm",
+   "i": 1,
+   "cu": 25
+  },
+  {
+   "d": "2026-10-05",
+   "t": "REN",
+   "p": "Andronic Timotei E.",
+   "k": "amm",
+   "i": 1,
+   "cu": 25
+  },
+  {
+   "d": "2026-10-05",
+   "t": "REN",
+   "p": "Essamoud Z.",
+   "k": "amm",
+   "i": 1,
+   "cu": 25
+  },
+  {
+   "d": "2026-10-05",
+   "t": "REN",
+   "p": "Moutaoukil W.",
+   "k": "amm",
+   "i": 1,
+   "cu": 25
+  },
+  {
+   "d": "2026-10-10",
+   "t": "REN",
+   "p": "Ghelfi L.",
+   "k": "all",
+   "s": "Squalifica fino al 18/10/2026 (doppia ammonizione)",
+   "cu": 27
+  },
+  {
+   "d": "2026-10-10",
+   "t": "CON",
+   "p": "Gabban A.",
+   "k": "esp",
+   "s": "Squalifica 3 gare",
+   "q": 3,
+   "m": "Gravi frasi irriguardose all'arbitro",
+   "cu": 27
+  },
+  {
+   "d": "2026-10-10",
+   "t": "OST",
+   "p": "Brina S.",
+   "k": "esp",
+   "s": "Squalifica 1 gara",
+   "q": 1,
+   "cu": 27
+  },
+  {
+   "d": "2026-10-10",
+   "t": "REN",
+   "p": "Fortini M.",
+   "k": "esp",
+   "s": "Squalifica 1 gara",
+   "q": 1,
+   "cu": 27
+  },
+  {
+   "d": "2026-10-10",
+   "t": "BON",
+   "p": "Costanzelli F.",
+   "k": "amm",
+   "i": 3,
+   "cu": 27
+  },
+  {
+   "d": "2026-10-10",
+   "t": "OST",
+   "p": "Talmelli F.",
+   "k": "amm",
+   "i": 3,
+   "cu": 27
+  },
+  {
+   "d": "2026-10-10",
+   "t": "ACL",
+   "p": "Bui T.",
+   "k": "amm",
+   "i": 2,
+   "cu": 27
+  },
+  {
+   "d": "2026-10-10",
+   "t": "ACL",
+   "p": "Cavallari M.",
+   "k": "amm",
+   "i": 2,
+   "cu": 27
+  },
+  {
+   "d": "2026-10-10",
+   "t": "BAL",
+   "p": "El Manqari M.",
+   "k": "amm",
+   "i": 2,
+   "cu": 27
+  },
+  {
+   "d": "2026-10-10",
+   "t": "BON",
+   "p": "Vanzini F.",
+   "k": "amm",
+   "i": 2,
+   "cu": 27
+  },
+  {
+   "d": "2026-10-10",
+   "t": "COP",
+   "p": "Benetti F.",
+   "k": "amm",
+   "i": 2,
+   "cu": 27
+  },
+  {
+   "d": "2026-10-10",
+   "t": "ACL",
+   "p": "Bonora A.",
+   "k": "amm",
+   "i": 1,
+   "cu": 27
+  },
+  {
+   "d": "2026-10-10",
+   "t": "ATL",
+   "p": "Greschner M.",
+   "k": "amm",
+   "i": 1,
+   "cu": 27
+  },
+  {
+   "d": "2026-10-10",
+   "t": "BAL",
+   "p": "Gozzo D.",
+   "k": "amm",
+   "i": 1,
+   "cu": 27
+  },
+  {
+   "d": "2026-10-10",
+   "t": "BAL",
+   "p": "Manetta F.",
+   "k": "amm",
+   "i": 1,
+   "cu": 27
+  },
+  {
+   "d": "2026-10-10",
+   "t": "BAL",
+   "p": "Stasi F.",
+   "k": "amm",
+   "i": 1,
+   "cu": 27
+  },
+  {
+   "d": "2026-10-10",
+   "t": "BON",
+   "p": "Zucchi A.",
+   "k": "amm",
+   "i": 1,
+   "cu": 27
+  },
+  {
+   "d": "2026-10-10",
+   "t": "CAS",
+   "p": "Ago D.",
+   "k": "amm",
+   "i": 1,
+   "cu": 27
+  },
+  {
+   "d": "2026-10-10",
+   "t": "CAS",
+   "p": "Mgoune K.",
+   "k": "amm",
+   "i": 1,
+   "cu": 27
+  },
+  {
+   "d": "2026-10-10",
+   "t": "COP",
+   "p": "Ferri A.",
+   "k": "amm",
+   "i": 1,
+   "cu": 27
+  },
+  {
+   "d": "2026-10-10",
+   "t": "COP",
+   "p": "Kone A.",
+   "k": "amm",
+   "i": 1,
+   "cu": 27
+  },
+  {
+   "d": "2026-10-10",
+   "t": "OLI",
+   "p": "Piazzi M.",
+   "k": "amm",
+   "i": 1,
+   "cu": 27
+  },
+  {
+   "d": "2026-10-10",
+   "t": "REN",
+   "p": "Lagraini A.",
+   "k": "amm",
+   "i": 1,
+   "cu": 27
+  },
+  {
+   "d": "2026-10-12",
+   "t": "COM",
+   "p": "Società",
+   "k": "soc",
+   "s": "Ammenda",
+   "e": 100,
+   "m": "Intemperanze dei sostenitori e gravi frasi offensive all'arbitro",
+   "cu": 27
+  },
+  {
+   "d": "2026-10-12",
+   "t": "COM",
+   "p": "Fantinuoli D.",
+   "k": "amm",
+   "i": 2,
+   "cu": 27
+  },
+  {
+   "d": "2026-10-12",
+   "t": "COM",
+   "p": "Simoni C.",
+   "k": "amm",
+   "i": 1,
+   "cu": 27
+  },
+  {
+   "d": "2026-10-12",
+   "t": "LAG",
+   "p": "Grata S.",
+   "k": "amm",
+   "i": 1,
+   "cu": 27
+  },
+  {
+   "d": "2026-10-17",
+   "t": "REN",
+   "p": "Società",
+   "k": "soc",
+   "s": "Ammonizione con diffida",
+   "m": "Mancato uso dei cartelli prescritti per le sostituzioni",
+   "cu": 29
+  },
+  {
+   "d": "2026-10-17",
+   "t": "BAL",
+   "p": "Gozzo N.",
+   "k": "esp",
+   "s": "Squalifica 4 gare",
+   "q": 4,
+   "m": "Frasi offensive con gesti verso l'arbitro",
+   "cu": 29
+  },
+  {
+   "d": "2026-10-17",
+   "t": "COP",
+   "p": "Davo Gregorio M.",
+   "k": "esp",
+   "s": "Squalifica 3 gare",
+   "q": 3,
+   "m": "Comportamento irriguardoso verso l'arbitro",
+   "cu": 29
+  },
+  {
+   "d": "2026-10-17",
+   "t": "BON",
+   "p": "Vanzini F.",
+   "k": "amm",
+   "i": 3,
+   "cu": 29
+  },
+  {
+   "d": "2026-10-17",
+   "t": "COP",
+   "p": "Benetti F.",
+   "k": "amm",
+   "i": 3,
+   "cu": 29
+  },
+  {
+   "d": "2026-10-17",
+   "t": "ACL",
+   "p": "Fantin F.",
+   "k": "amm",
+   "i": 2,
+   "cu": 29
+  },
+  {
+   "d": "2026-10-17",
+   "t": "CAS",
+   "p": "Ago D.",
+   "k": "amm",
+   "i": 2,
+   "cu": 29
+  },
+  {
+   "d": "2026-10-17",
+   "t": "CON",
+   "p": "Baldassari E.",
+   "k": "amm",
+   "i": 2,
+   "cu": 29
+  },
+  {
+   "d": "2026-10-17",
+   "t": "COP",
+   "p": "Ferri A.",
+   "k": "amm",
+   "i": 2,
+   "cu": 29
+  },
+  {
+   "d": "2026-10-17",
+   "t": "ACL",
+   "p": "Bonora A.",
+   "k": "amm",
+   "i": 1,
+   "cu": 29
+  },
+  {
+   "d": "2026-10-17",
+   "t": "ACL",
+   "p": "De Feo C.",
+   "k": "amm",
+   "i": 1,
+   "cu": 29
+  },
+  {
+   "d": "2026-10-17",
+   "t": "BAL",
+   "p": "Andreozzi S.",
+   "k": "amm",
+   "i": 1,
+   "cu": 29
+  },
+  {
+   "d": "2026-10-17",
+   "t": "BAL",
+   "p": "Resca G.",
+   "k": "amm",
+   "i": 1,
+   "cu": 29
+  },
+  {
+   "d": "2026-10-17",
+   "t": "BON",
+   "p": "Bolognesi N.",
+   "k": "amm",
+   "i": 1,
+   "cu": 29
+  },
+  {
+   "d": "2026-10-17",
+   "t": "CAS",
+   "p": "Pigo T.",
+   "k": "amm",
+   "i": 1,
+   "cu": 29
+  },
+  {
+   "d": "2026-10-17",
+   "t": "COM",
+   "p": "Bakalets M.",
+   "k": "amm",
+   "i": 1,
+   "cu": 29
+  },
+  {
+   "d": "2026-10-17",
+   "t": "COM",
+   "p": "Cavallari J.",
+   "k": "amm",
+   "i": 1,
+   "cu": 29
+  },
+  {
+   "d": "2026-10-17",
+   "t": "COM",
+   "p": "Urso S.",
+   "k": "amm",
+   "i": 1,
+   "cu": 29
+  },
+  {
+   "d": "2026-10-17",
+   "t": "CON",
+   "p": "Gabada M.",
+   "k": "amm",
+   "i": 1,
+   "cu": 29
+  },
+  {
+   "d": "2026-10-19",
+   "t": "OST",
+   "p": "Talmelli F.",
+   "k": "amm",
+   "i": 4,
+   "cu": 29
+  },
+  {
+   "d": "2026-10-19",
+   "t": "OST",
+   "p": "Baldassari E.",
+   "k": "amm",
+   "i": 1,
+   "cu": 29
+  },
+  {
+   "d": "2026-10-19",
+   "t": "OST",
+   "p": "Bighi M.",
+   "k": "amm",
+   "i": 1,
+   "cu": 29
+  },
+  {
+   "d": "2026-10-19",
+   "t": "OST",
+   "p": "Mangolini A.",
+   "k": "amm",
+   "i": 1,
+   "cu": 29
+  },
+  {
+   "d": "2026-10-19",
+   "t": "OST",
+   "p": "Trevisani M.",
+   "k": "amm",
+   "i": 1,
+   "cu": 29
+  },
+  {
+   "d": "2026-10-24",
+   "t": "OST",
+   "p": "Contin Francesco E.",
+   "k": "dir",
+   "s": "Ammonizione (I infr.)",
+   "cu": 31
+  },
+  {
+   "d": "2026-10-24",
+   "t": "OST",
+   "p": "Singh G.",
+   "k": "all",
+   "s": "Squalifica fino all'8/11/2026",
+   "m": "Frasi offensive e minacciose verso il pubblico",
+   "cu": 31
+  },
+  {
+   "d": "2026-10-24",
+   "t": "OST",
+   "p": "Vannini E.",
+   "k": "all",
+   "s": "Ammonizione (I infr.)",
+   "cu": 31
+  },
+  {
+   "d": "2026-10-24",
+   "t": "OST",
+   "p": "Talmelli F.",
+   "k": "squ",
+   "s": "Squalifica 1 gara (V infr., recidività)",
+   "q": 1,
+   "cu": 31
+  },
+  {
+   "d": "2026-10-24",
+   "t": "COP",
+   "p": "Ferri A.",
+   "k": "amm",
+   "i": 3,
+   "cu": 31
+  },
+  {
+   "d": "2026-10-24",
+   "t": "COP",
+   "p": "Aznag S.",
+   "k": "amm",
+   "i": 2,
+   "cu": 31
+  },
+  {
+   "d": "2026-10-24",
+   "t": "COP",
+   "p": "Kone A.",
+   "k": "amm",
+   "i": 2,
+   "cu": 31
+  },
+  {
+   "d": "2026-10-24",
+   "t": "ATL",
+   "p": "Aatata H.",
+   "k": "amm",
+   "i": 1,
+   "cu": 31
+  },
+  {
+   "d": "2026-10-24",
+   "t": "ATL",
+   "p": "Campanella N.",
+   "k": "amm",
+   "i": 1,
+   "cu": 31
+  },
+  {
+   "d": "2026-10-24",
+   "t": "ATL",
+   "p": "Matei A.",
+   "k": "amm",
+   "i": 1,
+   "cu": 31
+  },
+  {
+   "d": "2026-10-24",
+   "t": "BON",
+   "p": "El Bathi A.",
+   "k": "amm",
+   "i": 1,
+   "cu": 31
+  },
+  {
+   "d": "2026-10-24",
+   "t": "BON",
+   "p": "Marchetti M.",
+   "k": "amm",
+   "i": 1,
+   "cu": 31
+  },
+  {
+   "d": "2026-10-24",
+   "t": "CON",
+   "p": "Corelli B.",
+   "k": "amm",
+   "i": 1,
+   "cu": 31
+  },
+  {
+   "d": "2026-10-24",
+   "t": "OST",
+   "p": "Iasevoli O.",
+   "k": "amm",
+   "i": 1,
+   "cu": 31
+  },
+  {
+   "d": "2026-10-24",
+   "t": "OST",
+   "p": "Pavanati R.",
+   "k": "amm",
+   "i": 1,
+   "cu": 31
+  },
+  {
+   "d": "2026-10-24",
+   "t": "REN",
+   "p": "Castaldo Davide E.",
+   "k": "amm",
+   "i": 1,
+   "cu": 31
+  },
+  {
+   "d": "2026-10-26",
+   "t": "ACL",
+   "p": "Società",
+   "k": "soc",
+   "s": "Ammenda",
+   "e": 25,
+   "m": "Mancanza del servizio d'ordine e del sostituto",
+   "cu": 31
+  },
+  {
+   "d": "2026-10-26",
+   "t": "ACL",
+   "p": "Bui T.",
+   "k": "esp",
+   "s": "Squalifica 1 gara",
+   "q": 1,
+   "cu": 31
+  },
+  {
+   "d": "2026-10-26",
+   "t": "COM",
+   "p": "Simoni C.",
+   "k": "amm",
+   "i": 2,
+   "cu": 31
+  },
+  {
+   "d": "2026-10-26",
+   "t": "LAG",
+   "p": "Grata S.",
+   "k": "amm",
+   "i": 2,
+   "cu": 31
+  },
+  {
+   "d": "2026-10-26",
+   "t": "ACL",
+   "p": "Fiorini F.",
+   "k": "amm",
+   "i": 1,
+   "cu": 31
+  },
+  {
+   "d": "2026-10-26",
+   "t": "OLI",
+   "p": "Ferrari F.",
+   "k": "amm",
+   "i": 1,
+   "cu": 31
+  },
+  {
+   "d": "2026-10-26",
+   "t": "OLI",
+   "p": "Padovani N.",
+   "k": "amm",
+   "i": 1,
+   "cu": 31
+  },
+  {
+   "d": "2026-10-26",
+   "t": "OLI",
+   "p": "Verri S.",
+   "k": "amm",
+   "i": 1,
+   "cu": 31
+  },
+  {
+   "d": "2026-11-02",
+   "t": "BAL",
+   "p": "El Manqari M.",
+   "k": "esp",
+   "s": "Squalifica 2 gare",
+   "q": 2,
+   "cu": 32
+  },
+  {
+   "d": "2026-11-02",
+   "t": "OST",
+   "p": "Baldassari E.",
+   "k": "amm",
+   "i": 2,
+   "cu": 32
+  },
+  {
+   "d": "2026-11-02",
+   "t": "OST",
+   "p": "Pavanati R.",
+   "k": "amm",
+   "i": 2,
+   "cu": 32
+  },
+  {
+   "d": "2026-11-02",
+   "t": "REN",
+   "p": "Lagraini A.",
+   "k": "amm",
+   "i": 2,
+   "cu": 32
+  },
+  {
+   "d": "2026-10-31",
+   "t": "ATL",
+   "p": "Menini M.",
+   "k": "amm",
+   "i": 1,
+   "cu": 32
+  },
+  {
+   "d": "2026-10-31",
+   "t": "ATL",
+   "p": "Musteata D.",
+   "k": "amm",
+   "i": 1,
+   "cu": 32
+  },
+  {
+   "d": "2026-11-02",
+   "t": "BON",
+   "p": "Franciosi S.",
+   "k": "amm",
+   "i": 1,
+   "cu": 32
+  },
+  {
+   "d": "2026-11-02",
+   "t": "OST",
+   "p": "Gualdi T.",
+   "k": "amm",
+   "i": 1,
+   "cu": 32
+  },
+  {
+   "d": "2026-11-02",
+   "t": "OST",
+   "p": "Raimondi R.",
+   "k": "amm",
+   "i": 1,
+   "cu": 32
+  },
+  {
+   "d": "2026-11-02",
+   "t": "ACL",
+   "p": "Cavallari M.",
+   "k": "amm",
+   "i": 3,
+   "cu": 32
+  },
+  {
+   "d": "2026-11-02",
+   "t": "COP",
+   "p": "Aznag S.",
+   "k": "amm",
+   "i": 3,
+   "cu": 32
+  },
+  {
+   "d": "2026-11-02",
+   "t": "COM",
+   "p": "Urso S.",
+   "k": "amm",
+   "i": 2,
+   "cu": 32
+  },
+  {
+   "d": "2026-11-02",
+   "t": "BAL",
+   "p": "Sarappo E.",
+   "k": "amm",
+   "i": 1,
+   "cu": 32
+  },
+  {
+   "d": "2026-11-02",
+   "t": "COM",
+   "p": "Farinelli M.",
+   "k": "amm",
+   "i": 1,
+   "cu": 32
+  },
+  {
+   "d": "2026-11-02",
+   "t": "OLI",
+   "p": "Grilanda M.",
+   "k": "amm",
+   "i": 1,
+   "cu": 32
+  },
+  {
+   "d": "2026-11-07",
+   "t": "ATL",
+   "p": "Del Puente L.",
+   "k": "all",
+   "s": "Squalifica fino al 15/11/2026 (doppia ammonizione)",
+   "cu": 34
+  },
+  {
+   "d": "2026-11-07",
+   "t": "COP",
+   "p": "Aznag S.",
+   "k": "esp",
+   "s": "Squalifica 1 gara",
+   "q": 1,
+   "cu": 34
+  },
+  {
+   "d": "2026-11-07",
+   "t": "BON",
+   "p": "Costanzelli F.",
+   "k": "amm",
+   "i": 4,
+   "cu": 34
+  },
+  {
+   "d": "2026-11-07",
+   "t": "LAG",
+   "p": "Grata S.",
+   "k": "amm",
+   "i": 3,
+   "cu": 34
+  },
+  {
+   "d": "2026-11-07",
+   "t": "ACL",
+   "p": "Bonora A.",
+   "k": "amm",
+   "i": 2,
+   "cu": 34
+  },
+  {
+   "d": "2026-11-07",
+   "t": "ATL",
+   "p": "Musteata D.",
+   "k": "amm",
+   "i": 2,
+   "cu": 34
+  },
+  {
+   "d": "2026-11-07",
+   "t": "COM",
+   "p": "Padovani T.",
+   "k": "amm",
+   "i": 2,
+   "cu": 34
+  },
+  {
+   "d": "2026-11-07",
+   "t": "ACL",
+   "p": "Romano Andrea F.",
+   "k": "amm",
+   "i": 1,
+   "cu": 34
+  },
+  {
+   "d": "2026-11-07",
+   "t": "ATL",
+   "p": "Maitine S.",
+   "k": "amm",
+   "i": 1,
+   "cu": 34
+  },
+  {
+   "d": "2026-11-07",
+   "t": "BAL",
+   "p": "Eichman Santiago E.",
+   "k": "amm",
+   "i": 1,
+   "cu": 34
+  },
+  {
+   "d": "2026-11-07",
+   "t": "COM",
+   "p": "Gamberini V.",
+   "k": "amm",
+   "i": 1,
+   "cu": 34
+  },
+  {
+   "d": "2026-11-07",
+   "t": "CON",
+   "p": "Bottoni N.",
+   "k": "amm",
+   "i": 1,
+   "cu": 34
+  },
+  {
+   "d": "2026-11-07",
+   "t": "CON",
+   "p": "Farsi M.",
+   "k": "amm",
+   "i": 1,
+   "cu": 34
+  },
+  {
+   "d": "2026-11-07",
+   "t": "REN",
+   "p": "Casoni S.",
+   "k": "amm",
+   "i": 1,
+   "cu": 34
+  },
+  {
+   "d": "2026-11-07",
+   "t": "REN",
+   "p": "Fortini M.",
+   "k": "amm",
+   "i": 1,
+   "cu": 34
+  },
+  {
+   "d": "2026-11-21",
+   "t": "BON",
+   "p": "Guidoboni A.",
+   "k": "dir",
+   "s": "Ammonizione (II infr.)",
+   "cu": 40
+  },
+  {
+   "d": "2026-11-21",
+   "t": "BON",
+   "p": "Costanzelli F.",
+   "k": "esp",
+   "s": "Squalifica 1 gara",
+   "q": 1,
+   "cu": 40
+  },
+  {
+   "d": "2026-11-21",
+   "t": "BON",
+   "p": "Vanzini F.",
+   "k": "amm",
+   "i": 4,
+   "cu": 40
+  },
+  {
+   "d": "2026-11-21",
+   "t": "COP",
+   "p": "Benetti F.",
+   "k": "amm",
+   "i": 4,
+   "cu": 40
+  },
+  {
+   "d": "2026-11-21",
+   "t": "COM",
+   "p": "Padovani T.",
+   "k": "amm",
+   "i": 3,
+   "cu": 40
+  },
+  {
+   "d": "2026-11-21",
+   "t": "COM",
+   "p": "Urso S.",
+   "k": "amm",
+   "i": 3,
+   "cu": 40
+  },
+  {
+   "d": "2026-11-21",
+   "t": "OST",
+   "p": "Zanellati S.",
+   "k": "amm",
+   "i": 1,
+   "cu": 40
+  },
+  {
+   "d": "2026-11-23",
+   "t": "ATL",
+   "p": "Aatata H.",
+   "k": "amm",
+   "i": 2,
+   "cu": 40
+  },
+  {
+   "d": "2026-11-23",
+   "t": "ATL",
+   "p": "Ali Amedu C.",
+   "k": "amm",
+   "i": 1,
+   "cu": 40
+  },
+  {
+   "d": "2026-11-23",
+   "t": "ATL",
+   "p": "Ventura S.",
+   "k": "amm",
+   "i": 1,
+   "cu": 40
+  },
+  {
+   "d": "2026-11-23",
+   "t": "CAS",
+   "p": "Cavicchi F.",
+   "k": "amm",
+   "i": 1,
+   "cu": 40
+  },
+  {
+   "d": "2026-11-23",
+   "t": "CAS",
+   "p": "Nuredini E.",
+   "k": "amm",
+   "i": 1,
+   "cu": 40
+  },
+  {
+   "d": "2026-11-23",
+   "t": "CON",
+   "p": "Vignocchi L.",
+   "k": "amm",
+   "i": 1,
+   "cu": 40
+  },
+  {
+   "d": "2026-11-28",
+   "t": "LAG",
+   "p": "Guiari M.",
+   "k": "esp",
+   "s": "Squalifica 1 gara",
+   "q": 1,
+   "cu": 42
+  },
+  {
+   "d": "2026-11-28",
+   "t": "ATL",
+   "p": "Aatata H.",
+   "k": "amm",
+   "i": 3,
+   "cu": 42
+  },
+  {
+   "d": "2026-11-28",
+   "t": "ACL",
+   "p": "Bonora A.",
+   "k": "amm",
+   "i": 2,
+   "cu": 42
+  },
+  {
+   "d": "2026-11-28",
+   "t": "ACL",
+   "p": "Romano Andrea F.",
+   "k": "amm",
+   "i": 2,
+   "cu": 42
+  },
+  {
+   "d": "2026-11-28",
+   "t": "ATL",
+   "p": "Matei A.",
+   "k": "amm",
+   "i": 2,
+   "cu": 42
+  },
+  {
+   "d": "2026-11-28",
+   "t": "ATL",
+   "p": "Donnoli F.",
+   "k": "amm",
+   "i": 1,
+   "cu": 42
+  },
+  {
+   "d": "2026-11-28",
+   "t": "ATL",
+   "p": "Ventura F.",
+   "k": "amm",
+   "i": 1,
+   "cu": 42
+  },
+  {
+   "d": "2026-11-28",
+   "t": "BON",
+   "p": "Piccaro S.",
+   "k": "amm",
+   "i": 1,
+   "cu": 42
+  },
+  {
+   "d": "2026-11-28",
+   "t": "COP",
+   "p": "Prosdocimi M.",
+   "k": "amm",
+   "i": 1,
+   "cu": 42
+  },
+  {
+   "d": "2026-11-28",
+   "t": "LAG",
+   "p": "Bighi R.",
+   "k": "amm",
+   "i": 1,
+   "cu": 42
+  },
+  {
+   "d": "2026-11-28",
+   "t": "OLI",
+   "p": "Orlandi T.",
+   "k": "amm",
+   "i": 1,
+   "cu": 42
+  },
+  {
+   "d": "2026-12-02",
+   "t": "CAS",
+   "p": "Gavioli F.",
+   "k": "amm",
+   "i": 1,
+   "cu": 44
+  },
+  {
+   "d": "2026-12-05",
+   "t": "REN",
+   "p": "Società",
+   "k": "soc",
+   "s": "Ammenda",
+   "e": 50,
+   "m": "Mancanza del dirigente addetto all'arbitro",
+   "cu": 44
+  },
+  {
+   "d": "2026-12-05",
+   "t": "CAS",
+   "p": "Bergamini E.",
+   "k": "all",
+   "s": "Ammonizione (I infr.)",
+   "cu": 44
+  },
+  {
+   "d": "2026-12-05",
+   "t": "REN",
+   "p": "Lagraini A.",
+   "k": "esp",
+   "s": "Squalifica 3 gare",
+   "q": 3,
+   "m": "Manata alla schiena a un avversario cercando di farlo cadere",
+   "cu": 44
+  },
+  {
+   "d": "2026-12-05",
+   "t": "COM",
+   "p": "Gelli M.",
+   "k": "esp",
+   "s": "Squalifica 2 gare",
+   "q": 2,
+   "cu": 44
+  },
+  {
+   "d": "2026-12-05",
+   "t": "BON",
+   "p": "Costanzelli F.",
+   "k": "squ",
+   "s": "Squalifica 1 gara (V infr., recidività)",
+   "q": 1,
+   "cu": 44
+  },
+  {
+   "d": "2026-12-05",
+   "t": "COM",
+   "p": "Padovani T.",
+   "k": "amm",
+   "i": 4,
+   "cu": 44
+  },
+  {
+   "d": "2026-12-05",
+   "t": "ACL",
+   "p": "Bonora A.",
+   "k": "amm",
+   "i": 3,
+   "cu": 44
+  },
+  {
+   "d": "2026-12-05",
+   "t": "COM",
+   "p": "Fantinuoli D.",
+   "k": "amm",
+   "i": 3,
+   "cu": 44
+  },
+  {
+   "d": "2026-12-05",
+   "t": "BON",
+   "p": "El Bathi A.",
+   "k": "amm",
+   "i": 2,
+   "cu": 44
+  },
+  {
+   "d": "2026-12-05",
+   "t": "LAG",
+   "p": "Bighi R.",
+   "k": "amm",
+   "i": 2,
+   "cu": 44
+  },
+  {
+   "d": "2026-12-05",
+   "t": "REN",
+   "p": "Fortini M.",
+   "k": "amm",
+   "i": 2,
+   "cu": 44
+  },
+  {
+   "d": "2026-12-05",
+   "t": "CAS",
+   "p": "Piccaglia S.",
+   "k": "amm",
+   "i": 1,
+   "cu": 44
+  },
+  {
+   "d": "2026-12-05",
+   "t": "COM",
+   "p": "Buzzi A.",
+   "k": "amm",
+   "i": 1,
+   "cu": 44
+  },
+  {
+   "d": "2026-12-05",
+   "t": "COM",
+   "p": "Vitali S.",
+   "k": "amm",
+   "i": 1,
+   "cu": 44
+  },
+  {
+   "d": "2026-12-05",
+   "t": "LAG",
+   "p": "Zappata M.",
+   "k": "amm",
+   "i": 1,
+   "cu": 44
+  },
+  {
+   "d": "2026-12-05",
+   "t": "REN",
+   "p": "Nakhli O.",
+   "k": "amm",
+   "i": 1,
+   "cu": 44
+  }
+ ],
+ "fonteProvv": "https://www.emiliaromagnasport.com/tuttocalcio/classifica.php?gir=388&anno=2026",
+ "aggiornatoProvv": "2026-12-12",
+ "zone": [
+  {
+   "da": 1,
+   "a": 1,
+   "nome": "Vincitrice del girone",
+   "col": "#22c55e"
+  },
+  {
+   "da": 2,
+   "a": 5,
+   "nome": "Play-off",
+   "col": "#3b82f6"
+  }
+ ],
+ "nomiCompleti": false
+}

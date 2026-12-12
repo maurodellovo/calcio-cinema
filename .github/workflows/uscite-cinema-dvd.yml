@@ -1,0 +1,61 @@
+name: Uscite cinema e DVD
+
+on:
+  schedule:
+    - cron: "37 19 * * 2"      # martedì 20:37 ora italiana (inverno)
+  workflow_dispatch: {}   # pulsante "Run workflow" per aggiornare subito
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: dati
+  cancel-in-progress: false
+
+jobs:
+  aggiorna:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      - name: Aggiorna i dati
+        id: agg
+        working-directory: scripts
+        run: python uscite.py
+
+      - name: Salva i dati aggiornati
+        run: |
+          git config user.name "aggiornamento-automatico"
+          git config user.email "actions@users.noreply.github.com"
+          git add docs
+          if git diff --cached --quiet; then echo "Nessuna modifica"; exit 0; fi
+          git commit -m "Uscite cinema e DVD $(date -u +%Y-%m-%d)"
+          git pull --rebase
+          git push
+
+      - name: Avviso se qualcosa non torna
+        if: steps.agg.outputs.problemi == 'si'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TESTO: ${{ steps.agg.outputs.testo }}
+        run: |
+          titolo="Problema nell'aggiornamento: Uscite cinema e DVD"
+          n=$(gh issue list --state open --search "in:title \"$titolo\"" --json number -q '.[0].number')
+          corpo=$(printf "%s\n\nEsecuzione: %s/%s/actions/runs/%s (le pagine scaricate sono negli Artifacts)" "$TESTO" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID")
+          if [ -n "$n" ]; then gh issue comment "$n" --body "$corpo"; else gh issue create --title "$titolo" --body "$corpo"; fi
+
+      - name: Conserva le pagine scaricate (per il debug)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: snapshot-${{ github.run_id }}
+          path: snapshot/
+          retention-days: 7
+          if-no-files-found: ignore
