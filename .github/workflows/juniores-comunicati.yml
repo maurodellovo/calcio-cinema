@@ -36,11 +36,18 @@ jobs:
         run: |
           git config user.name "aggiornamento-automatico"
           git config user.email "actions@users.noreply.github.com"
-          git add docs
-          if git diff --cached --quiet; then echo "Nessuna modifica"; exit 0; fi
-          git commit -m "Comunicati FIGC $(date -u +%Y-%m-%d)"
-          git pull --rebase
-          git push
+          for tentativo in 1 2 3; do
+            git add docs
+            if git diff --cached --quiet; then echo "Nessuna modifica"; exit 0; fi
+            git commit -q -m "Comunicati FIGC $(date -u +%Y-%m-%d)"
+            if git pull --rebase -q && git push -q; then echo "Salvato"; exit 0; fi
+            echo "Conflitto con un altro aggiornamento: riprovo sui dati più recenti"
+            git rebase --abort 2>/dev/null || true
+            git fetch -q origin main && git reset -q --hard origin/main
+            (cd scripts && python juniores.py)
+            sleep $((tentativo * 5))
+          done
+          exit 1
 
       - name: Avviso se qualcosa non torna
         if: steps.agg.outputs.problemi == 'si'
