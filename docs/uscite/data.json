@@ -1,5 +1,6 @@
 {
  "aggiornato": "2026-12-12",
+ "controllato": "2026-12-12T23:19",
  "mesi": [
   {
    "id": "novembre-2026",
@@ -838,11 +839,11 @@
    "m": "dicembre-2026"
   },
   {
-   "t": "YOU CAN SEE EVERYTHING",
+   "t": "You Can See Everything",
    "u": "https://www.mymovies.it/film/2026/you-can-see-everything/",
    "y": 2026,
-   "g": "",
-   "c": "",
+   "g": "Documentario",
+   "c": "USA",
    "d": "2026-12-13",
    "m": "dicembre-2026"
   },
@@ -1265,6 +1266,5 @@
   "novembre-2026": 58,
   "dicembre-2026": 37,
   "gennaio-2027": 32
- },
- "controllato": "2026-12-12T22:55"
+ }
 }
