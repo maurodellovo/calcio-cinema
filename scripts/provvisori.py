@@ -64,7 +64,10 @@ def applica(dati: dict, trovati: list[dict]) -> list[str]:
         if "r" in p and not p.get("p"):
             continue  # già ufficiale
         if x["r"] is None:
-            nota = f"{x['stato'].capitalize()} (fonte non ufficiale) – in attesa del comunicato"
+            if p.get("d", "") > oggi().isoformat():
+                continue  # gara già riprogrammata dal comunicato: la nota ufficiale resta
+            parola = {"sosp": "Sospesa", "rinv": "Rinviata", "annull": "Annullata"}.get(x["stato"][:4].lower().rstrip("."), x["stato"].capitalize())
+            nota = f"{parola} (fonte non ufficiale) – in attesa del comunicato"
             if p.get("n") != nota:
                 p["n"] = nota
                 log.append(f"{x['h']}-{x['a']}: {x['stato']}")

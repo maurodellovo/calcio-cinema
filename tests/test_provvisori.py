@@ -20,6 +20,10 @@ def test():
     pv.applica(d, t + [{"h":"OLI","a":"CAS","r":[9,9],"stato":None}])
     assert ufficiale["r"] == prima, "un risultato ufficiale non va toccato"
     cop = next(p for p in d["partite"] if p["h"]=="COP" and p["a"]=="BON")
-    assert "Sosp" in cop["n"] and "r" not in cop
+    assert cop["n"].startswith("Sospesa") and "r" not in cop
+    fut = next(p for p in d["partite"] if p["h"]=="OST" and p["a"]=="BAL")
+    nota = fut.get("n"); fut["d"] = "2099-01-01"
+    pv.applica(d, [{"h":"OST","a":"BAL","r":None,"stato":"Rinv."}])
+    assert fut.get("n") == nota, "una gara futura già riprogrammata non va segnata come rinviata"
 
 test(); print("test provvisori OK")
