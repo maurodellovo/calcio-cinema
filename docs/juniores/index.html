@@ -143,6 +143,35 @@ td.pt{font-weight:700;font-size:17px}
 .gr{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);margin:16px 0 2px}
 .fm td.n{width:44px;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
 .fm td.r{width:30px;color:var(--mut);font-size:13px}
+.mods{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.mod{font:inherit;font-size:13px;font-weight:700;border:1px solid var(--line);background:transparent;color:inherit;border-radius:999px;padding:6px 11px;cursor:pointer}
+.mod.on{background:var(--pitch);border-color:var(--pitch);color:#fff}
+.pitch{position:relative;width:100%;aspect-ratio:5/7;border-radius:12px;background:repeating-linear-gradient(#2f8a4e 0 10%,#2a7d47 10% 20%);overflow:hidden;border:2px solid #cfe9d7}
+.pl{position:absolute;border:2px solid rgba(255,255,255,.7);box-sizing:border-box}
+.po{position:absolute;transform:translate(-50%,-50%);width:84px;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center}
+.po[disabled]{cursor:default;opacity:1}
+.ma{width:40px;height:40px;border-radius:50%;background:#fff;color:#123;font-weight:800;font-size:17px;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.35);position:relative}
+.ma.gk{background:#f2c200}
+.ma.vuoto{background:rgba(255,255,255,.15);border:2px dashed rgba(255,255,255,.85);color:#fff;font-size:15px;box-shadow:none;box-sizing:border-box}
+.po.tg .ma.vuoto{background:rgba(138,180,248,.4);border-color:#8ab4f8}
+.ma.fq::after{content:"FQ";position:absolute;right:-12px;top:-6px;background:#f08c00;color:#fff;font-size:9px;font-weight:800;border-radius:6px;padding:1px 3px}
+.ma.sel{outline:3px solid #8ab4f8;outline-offset:2px}
+.cn{font-size:12px;font-weight:700;color:#fff;text-shadow:0 1px 2px #000;margin-top:3px;white-space:nowrap;max-width:84px;overflow:hidden;text-overflow:ellipsis}
+.cn.r{opacity:.8;font-weight:600}
+.hint{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#1f3b6b;color:#fff;border-radius:12px;padding:10px 12px;font-size:13px;margin:10px 0}
+.hint .btn{color:#fff;border-color:#fff6;background:transparent;padding:5px 10px}
+.zona{border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:10px}
+.zona.tg{border:2px dashed #8ab4f8}
+.zt{display:flex;justify-content:space-between;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.pc{font:inherit;display:flex;align-items:center;gap:6px;background:color-mix(in srgb,var(--pitch) 22%,var(--card));color:inherit;border:1px solid transparent;border-radius:999px;padding:4px 10px 4px 4px;font-size:13px;cursor:pointer;-webkit-user-select:none;user-select:none}
+.pc b{width:24px;height:24px;border-radius:50%;background:#cfd8d3;color:#123;display:grid;place-items:center;font-size:12px}
+.pc i{font-style:normal;font-size:10px;font-weight:800;background:#f08c00;color:#fff;border-radius:5px;padding:1px 4px}
+.pc.nc{background:transparent;border-color:var(--line);padding:4px 10px}
+.pc .ru{font-size:10px;font-weight:800;color:#0d1a14;background:#9fb8aa;border-radius:4px;padding:1px 4px}
+.pc.sq{border-color:var(--red);color:var(--red)}
+.pc.sel{outline:3px solid #8ab4f8}
+.po,.pc{-webkit-touch-callout:none;touch-action:manipulation}
 .rit{display:grid;grid-template-columns:110px 1fr;gap:8px;margin-top:10px}
 .rit input{font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:inherit;min-width:0}
 .rosa td.n{font-variant-numeric:tabular-nums;text-align:right}
@@ -484,28 +513,6 @@ function primoLibero(b,k,s){
   if(usati.has(n)){n=12;while(usati.has(n))n++} // titolari oltre 11: si continua dal 12
   return n;
 }
-function bozza(gara){
-  let b=ld(KB,null);
-  const k=chiaveGara(gara);
-  if(!b||b.k!==k){
-    // nuova partita: riparte vuota; se c'è già una pubblicazione per questa gara, la usa come base
-    b={k,ritrovo:{ora:'',luogo:''},stati:{},num:{}};
-    if(PROS&&PROS.partita&&chiaveGara(PROS.partita)===k){
-      b.ritrovo={...b.ritrovo,...PROS.ritrovo};
-      for(const g of PROS.giocatori){b.stati[pid(g)]=g.stato;if(g.num)b.num[pid(g)]=g.num}
-    }
-    sv(KB,b);
-  }
-  return b;
-}
-function payload(gara,b){
-  const ruoli=ld(KR,{});
-  const giocatori=(PUB.giocatori||[]).filter(g=>b.stati[pid(g)]).map(g=>({cognome:g.cognome,nome:g.nome,anno:g.anno||'',
-    ruolo:ruoli[pid(g)]||'',stato:b.stati[pid(g)],num:b.num[pid(g)]||null}));
-  return {partita:{g:gara.g,d:gara.d,o:gara.o||'',h:gara.h,a:gara.a},ritrovo:{ora:b.ritrovo.ora||'',luogo:b.ritrovo.luogo||''},giocatori};
-}
-const firmaP=x=>x&&x.partita?JSON.stringify([chiaveGara(x.partita),x.ritrovo.ora||'',x.ritrovo.luogo||'',
-  [...x.giocatori].sort((a,b)=>pid(a).localeCompare(pid(b))).map(g=>[pid(g),g.ruolo,g.stato,g.num||null])]):'';
 function testaGara(p,rit){
   if(!p)return `<div class="card"><h2>Prossima partita</h2><p class="muted">Nessuna partita in calendario.</p></div>`;
   return `<div class="card next"><p class="muted">${p.g?p.g+'ª giornata · ':''}${p.h===ME?'in casa':'in trasferta'}</p>
@@ -555,6 +562,115 @@ function controlli(G){
   const senza=G.filter(g=>!g.num).length;if(T.length&&senza)err.push(`${senza} convocati senza numero`);
   return {err,dup:new Set(dup)};
 }
+// ---- Campo: moduli, posti (x,y in %, attacco verso l'alto), numero e ruolo di ogni posto
+const MODULI={
+ '4-4-2':[[50,89,1,'P'],[86,69,2,'D'],[63,73,5,'D'],[37,73,6,'D'],[14,69,3,'D'],[86,45,7,'C'],[62,49,4,'C'],[38,49,8,'C'],[14,45,11,'C'],[62,18,9,'A'],[38,18,10,'A']],
+ '4-3-3':[[50,89,1,'P'],[86,69,2,'D'],[63,73,5,'D'],[37,73,6,'D'],[14,69,3,'D'],[72,47,8,'C'],[50,51,4,'C'],[28,47,10,'C'],[82,21,7,'A'],[50,16,9,'A'],[18,21,11,'A']],
+ '3-5-2':[[50,89,1,'P'],[72,72,2,'D'],[50,75,5,'D'],[28,72,6,'D'],[88,46,7,'C'],[66,51,4,'C'],[50,41,10,'C'],[34,51,8,'C'],[12,46,3,'C'],[63,17,9,'A'],[37,17,11,'A']],
+ '4-2-3-1':[[50,89,1,'P'],[86,70,2,'D'],[63,74,5,'D'],[37,74,6,'D'],[14,70,3,'D'],[63,55,4,'C'],[37,55,8,'C'],[82,35,7,'C'],[50,33,10,'C'],[18,35,11,'C'],[50,14,9,'A']],
+ '3-4-3':[[50,89,1,'P'],[72,72,2,'D'],[50,75,5,'D'],[28,72,6,'D'],[86,48,7,'C'],[62,51,4,'C'],[38,51,8,'C'],[14,48,3,'C'],[82,21,10,'A'],[50,16,9,'A'],[18,21,11,'A']]
+};
+const RUOLO_POSTO={P:'Portiere',D:'Difensore',C:'Centrocampista',A:'Attaccante'};
+let SEL=null; // giocatore selezionato (pid)
+function ruoloDi(k){return ld(KR,{})[k]||''}
+function primoPanchina(b,k){
+  const usati=new Set(Object.keys(b.stati).filter(x=>x!==k).map(x=>b.num[x]).filter(Boolean));
+  let n=12;while(usati.has(n))n++;return n;
+}
+/** Dispone i titolari nei posti del modulo: prima chi ha il ruolo del posto, poi gli altri. */
+function disponi(b){
+  const M=MODULI[b.modulo],T=Object.keys(b.stati).filter(k=>b.stati[k]==='T');
+  const posti={},liberi=new Set(M.map((_,i)=>i));
+  // chi ha già un posto compatibile lo tiene
+  for(const k of T){const i=b.posti[k];if(i!=null&&liberi.has(i)&&i<M.length){posti[k]=i;liberi.delete(i)}}
+  const senza=T.filter(k=>posti[k]==null);
+  for(const pass of [0,1])for(const k of [...senza]){
+    if(posti[k]!=null)continue;
+    const r=ruoloDi(k);
+    const i=[...liberi].find(i=>pass===1||M[i][3]===r);
+    if(i!=null){posti[k]=i;liberi.delete(i)}
+  }
+  for(const k of T){
+    if(posti[k]==null){b.stati[k]='P';b.num[k]=primoPanchina(b,k);delete b.posti[k]} // più di 11: in panchina
+    else{ // chi resta nello stesso posto tiene il suo numero (anche se cambiato a mano), chi arriva prende quello del posto
+      if(b.posti[k]!==posti[k]||!b.num[k])b.num[k]=M[posti[k]][2];
+      b.posti[k]=posti[k]}
+  }
+  for(const k of Object.keys(b.posti))if(b.stati[k]!=='T')delete b.posti[k];
+}
+function bozza(gara){
+  let b=ld(KB,null);
+  const k=chiaveGara(gara);
+  if(!b||b.k!==k){
+    // nuova partita: riparte vuota; se c'è già una pubblicazione per questa gara, la usa come base
+    b={k,ritrovo:{ora:'',luogo:''},stati:{},num:{},posti:{},modulo:'4-4-2'};
+    if(PROS&&PROS.partita&&chiaveGara(PROS.partita)===k){
+      b.ritrovo={...b.ritrovo,...PROS.ritrovo};if(MODULI[PROS.modulo])b.modulo=PROS.modulo;
+      for(const g of PROS.giocatori){b.stati[pid(g)]=g.stato;if(g.num)b.num[pid(g)]=g.num;if(g.posto!=null)b.posti[pid(g)]=g.posto}
+    }
+  }
+  b.posti=b.posti||{};if(!MODULI[b.modulo])b.modulo='4-4-2';
+  disponi(b);sv(KB,b);
+  return b;
+}
+function payload(gara,b){
+  const ruoli=ld(KR,{});
+  const giocatori=(PUB.giocatori||[]).filter(g=>b.stati[pid(g)]).map(g=>({cognome:g.cognome,nome:g.nome,anno:g.anno||'',
+    ruolo:ruoli[pid(g)]||'',stato:b.stati[pid(g)],num:b.num[pid(g)]||null,posto:b.stati[pid(g)]==='T'?b.posti[pid(g)]:null}));
+  return {partita:{g:gara.g,d:gara.d,o:gara.o||'',h:gara.h,a:gara.a},ritrovo:{ora:b.ritrovo.ora||'',luogo:b.ritrovo.luogo||''},modulo:b.modulo,giocatori};
+}
+const firmaP=x=>x&&x.partita?JSON.stringify([chiaveGara(x.partita),x.ritrovo.ora||'',x.ritrovo.luogo||'',x.modulo||'',
+  [...x.giocatori].sort((a,b)=>pid(a).localeCompare(pid(b))).map(g=>[pid(g),g.ruolo,g.stato,g.num||null,g.posto??null])]):'';
+const cogn=g=>g.cognome.toLowerCase().replace(/(^|[\s'-])\p{L}/gu,m=>m.toUpperCase());
+/** Disegna il campo. G = giocatori con stato/num/posto; modifica = true sul telefono del proprietario. */
+function campoHtml(modulo,G,modifica){
+  const M=MODULI[modulo]||MODULI['4-4-2'];
+  const perPosto={};for(const g of G)if(g.stato==='T'&&g.posto!=null)perPosto[g.posto]=g;
+  const doppi=new Set(G.map(cogn).filter((c,i,a)=>a.indexOf(c)!==i));
+  const nomeCampo=g=>doppi.has(cogn(g))?`${cogn(g)} ${g.nome.charAt(0)}.`:cogn(g);
+  return `<div class="pitch">
+    <div class="pl" style="left:0;right:0;top:50%;height:0"></div>
+    <div class="pl" style="left:50%;top:50%;width:24%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%)"></div>
+    <div class="pl" style="left:50%;transform:translateX(-50%);bottom:0;width:56%;height:16%"></div>
+    <div class="pl" style="left:50%;transform:translateX(-50%);bottom:0;width:26%;height:6%"></div>
+    <div class="pl" style="left:50%;transform:translateX(-50%);top:0;width:56%;height:16%"></div>
+    <div class="pl" style="left:50%;transform:translateX(-50%);top:0;width:26%;height:6%"></div>
+    ${M.map(([x,y,n,r],i)=>{const g=perPosto[i];
+      if(!g)return modifica?`<button class="po${SEL?' tg':''}" data-posto="${i}" style="left:${x}%;top:${y}%" aria-label="Posto libero: ${RUOLO_POSTO[r]}"><span class="ma vuoto">${r}</span></button>`:'';
+      const k=pid(g);
+      return `<button class="po" data-posto="${i}" data-k="${esc(k)}" style="left:${x}%;top:${y}%" ${modifica?'':'disabled'}><span class="ma${i===0?' gk':''}${isFQ(g)?' fq':''}${SEL===k?' sel':''}">${g.num??''}</span><span class="cn">${esc(nomeCampo(g))}</span></button>`}).join('')}
+  </div>`;
+}
+function gettone(g,cls){
+  const k=pid(g),sq=etichette(g).includes('Squalificato');
+  return `<button class="pc ${cls}${SEL===k?' sel':''}${sq?' sq':''}" data-k="${esc(k)}">${g.num?`<b>${g.num}</b>`:(g.ruolo?`<span class="ru">${esc(g.ruolo)}</span>`:'')}${esc(cogn(g))}${isFQ(g)?' <i>FQ</i>':''}${sq?' · squal.':''}${!sq&&etichette(g).includes('Diffidato')?' · diff.':''}</button>`;
+}
+/** Sposta il giocatore selezionato verso una destinazione: {posto:i} | {zona:'P'|'N'} | {k: altro giocatore}. */
+function sposta(b,a,dest){
+  const M=MODULI[b.modulo],st=x=>b.stati[x]||'N';
+  const togli=x=>{delete b.stati[x];delete b.num[x];delete b.posti[x]};
+  const inPanchina=(x,n)=>{b.stati[x]='P';delete b.posti[x];b.num[x]=n??primoPanchina(b,x)};
+  const inCampo=(x,i)=>{b.stati[x]='T';b.posti[x]=i;b.num[x]=M[i][2]};
+  if(dest.k){ // su un altro giocatore
+    const c=dest.k;if(c===a)return;
+    const sa=st(a),sc=st(c);
+    if(sc==='T'){ const i=b.posti[c];
+      if(sa==='T'){const j=b.posti[a];inCampo(a,i);inCampo(c,j)}
+      else if(sa==='P'){const n=b.num[a];inCampo(a,i);inPanchina(c,n)}
+      else{inCampo(a,i);inPanchina(c)}
+    } else if(sc==='P'){
+      if(sa==='T'){const i=b.posti[a],n=b.num[c];inCampo(c,i);inPanchina(a,n)}
+      else if(sa==='N'){inPanchina(a)}
+      else return 'sel'; // da panchina a panchina: cambia solo la selezione
+    } else { // su un non convocato
+      if(sa==='N')return 'sel';togli(a);
+    }
+  } else if(dest.posto!=null){
+    if(st(a)==='P')delete b.num[a];
+    inCampo(a,dest.posto);
+  } else if(dest.zona==='P'){ if(st(a)!=='P')inPanchina(a) }
+  else if(dest.zona==='N'){ togli(a) }
+}
 async function renderProssima(){
   const el=$('#prossima');
   if(!PUB||!PROS){el.innerHTML='<div class="card"><h2>Prossima partita</h2><p class="muted">Caricamento…</p></div>';await Promise.all([PUB?0:caricaPub(),PROS?0:caricaPros()])}
@@ -562,28 +678,39 @@ async function renderProssima(){
   if(!owner()){ // sola lettura
     const x=PROS&&PROS.partita&&PROS.partita.d>=today?PROS:null;
     const rit=x&&(x.ritrovo.ora||x.ritrovo.luogo)?`<p>Ritrovo: <b>${esc([x.ritrovo.ora,x.ritrovo.luogo].filter(Boolean).join(' – '))}</b></p>`:'';
+    const haCampo=x&&x.modulo&&x.giocatori.some(g=>g.stato==='T'&&g.posto!=null);
     el.innerHTML=testaGara(x?{...gara,...x.partita,n:gara&&chiaveGara(gara)===chiaveGara(x.partita)?gara.n:''}:gara,rit)+
+      (haCampo?`<div class="card"><p class="muted" style="margin-bottom:8px">Modulo ${esc(x.modulo)}</p>${campoHtml(x.modulo,x.giocatori,false)}</div>`:'')+
       `<div class="card">${x?elencoFormazione(x.giocatori)+(x.giocatori.length?nonConvocati(x.giocatori):''):'<p class="muted">Convocati non ancora pubblicati.</p>'}
       ${x&&x.giocatori.length?`<div class="bar"><button class="btn" id="shc">Condividi convocati</button>${x.giocatori.some(g=>g.stato==='T')?'<button class="btn" id="shf">Condividi formazione</button>':''}</div>`:''}</div>`;
     if(x){const t=testi(x);$('#shc')&&($('#shc').onclick=()=>condividi(t.conv));$('#shf')&&($('#shf').onclick=()=>condividi(t.form))}
     return;
   }
   if(!gara){el.innerHTML=formManuale();collegaManuale();return}
-  const b=bozza(gara),ruoli=ld(KR,{}),maglie=ld(KM,{});
+  const b=bozza(gara),ruoli=ld(KR,{});
   const R=(PUB.giocatori||[]);
-  const x=payload(gara,b),{err,dup}=controlli(x.giocatori);
+  const x=payload(gara,b),{err}=controlli(x.giocatori);
   const nT=x.giocatori.filter(g=>g.stato==='T').length,nP=x.giocatori.length-nT;
   const pubOk=firmaP(PROS)===firmaP(x);
   const inv=ld(KPI,null),inCorso=!pubOk&&inv&&inv.f===firmaP(x)&&Date.now()-inv.t<5*60000;
   const rit=`<div class="rit"><input id="ro" type="time" value="${esc(b.ritrovo.ora)}" aria-label="Ora del ritrovo"><input id="rl" placeholder="Luogo del ritrovo" value="${esc(b.ritrovo.luogo)}"></div>`;
-  const riga=g=>{const k=pid(g),st=b.stati[k]||'';return `<div class="gio" data-k="${esc(k)}">
-    <div class="nm"><b>${esc(g.cognome)}</b> ${esc(g.nome)}${tagFQ(g)} ${etichette(g)}</div>
-    <div class="ctl"><span class="seg"><button data-s="" aria-pressed="${!st}" aria-label="Non convocato">–</button><button class="p" data-s="P" aria-pressed="${st==='P'}" aria-label="Panchina">P</button><button data-s="T" aria-pressed="${st==='T'}" aria-label="Titolare">T</button></span>
-    ${st?`<input class="nu ${dup.has(b.num[k])?'dup':''}" type="number" min="1" max="99" inputmode="numeric" placeholder="N°" value="${b.num[k]??''}" aria-label="Numero di maglia">`:'<span style="width:48px;flex:none"></span>'}</div></div>`};
+  const conRuolo=g=>({...g,ruolo:ruoli[pid(g)]||'',num:b.num[pid(g)]||null});
+  const panc=x.giocatori.filter(g=>g.stato==='P').sort((a,c)=>(a.num||99)-(c.num||99));
+  const conv=new Set(x.giocatori.map(pid));
+  const nonc=R.filter(g=>!conv.has(pid(g))).map(conRuolo).sort((a,c)=>ORD_R.indexOf(a.ruolo)-ORD_R.indexOf(c.ruolo)||a.cognome.localeCompare(c.cognome));
+  const selG=SEL&&R.find(g=>pid(g)===SEL);
   el.innerHTML=testaGara(gara,rit+(gara.manuale?'<div class="bar"><button class="btn" id="mMod">Modifica partita</button></div>':''))+
-    `<div class="cont ${err.length?'ko':''}"><span>Titolari ${nT}</span><span>Panchina ${nP}</span><span>Convocati ${nT+nP}</span><span>FQ titolari ${x.giocatori.filter(g=>g.stato==='T'&&isFQ(g)).length}/${MAX_FQ}</span>${err.length?`<small>${err.map(esc).join(' · ')}</small>`:''}</div>
-    <div class="card">${R.length&&!R.some(g=>ruoli[pid(g)])?'<p class="muted">I ruoli si impostano nella scheda <a href="#rosa">Squadra</a>.</p>':''}${!R.length?'<p class="muted">Prima pubblica la squadra dalla scheda Tesserati.</p>':
-      ORD_R.map(r=>{const L=R.filter(g=>(ruoli[pid(g)]||'')===r);return L.length?`<div class="ga">${RUOLI[r]}<span>${L.length}</span></div>${L.map(riga).join('')}`:''}).join('')}</div>
+    `<div class="cont ${err.length?'ko':''}"><span>Titolari ${nT}/11</span><span>Panchina ${nP}</span><span>FQ titolari ${x.giocatori.filter(g=>g.stato==='T'&&isFQ(g)).length}/${MAX_FQ}</span>${err.length?`<small>${err.map(esc).join(' · ')}</small>`:''}</div>
+    <div class="card">
+      ${!R.length?'<p class="muted">Prima pubblica la squadra dalla scheda Tesserati.</p>':''}
+      <div class="mods">${Object.keys(MODULI).map(m=>`<button class="mod${m===b.modulo?' on':''}" data-m="${m}">${m}</button>`).join('')}</div>
+      ${campoHtml(b.modulo,x.giocatori,true)}
+      ${selG?`<div class="hint"><span>Selezionato <b>${esc(cogn(selG))}</b>: tocca un posto in campo, un giocatore, la panchina o i non convocati</span><button class="btn" id="annulla">Annulla</button></div>`:
+        '<p class="muted" style="margin:8px 2px">Tocca un giocatore e poi dove metterlo. Tieni premuto per cambiare il numero.</p>'}
+      <div class="zona${SEL?' tg':''}" data-zona="P"><div class="zt"><span>Panchina</span><span>${panc.length}</span></div><div class="chips">${panc.map(g=>gettone(g,'')).join('')||'<span class="muted">Nessuno</span>'}</div></div>
+      <div class="zona${SEL?' tg':''}" data-zona="N"><div class="zt"><span>Non convocati</span><span>${nonc.length}</span></div><div class="chips">${nonc.map(g=>gettone({...g,num:null},'nc')).join('')||'<span class="muted">Nessuno</span>'}</div>
+      ${R.length&&!R.some(g=>ruoli[pid(g)])?'<p class="muted" style="margin-top:8px">I ruoli si impostano nella scheda <a href="#rosa">Squadra</a>.</p>':''}</div>
+    </div>
     <div class="card"><h3 style="margin-top:0">Riepilogo</h3>${elencoFormazione(x.giocatori)}${x.giocatori.length?nonConvocati(x.giocatori):''}
       <div class="bar">${x.giocatori.length?'<button class="btn" id="shc">Condividi convocati</button>':''}${nT?'<button class="btn" id="shf">Condividi formazione</button>':''}</div></div>
     ${pubOk?(PROS&&PROS.partita?'<p class="muted">Pubblicata: gli altri vedono questa versione.</p>':''):
@@ -591,19 +718,34 @@ async function renderProssima(){
       '<div class="card next"><b>Modifiche non ancora pubblicate</b><div class="bar"><button class="btn p" id="pubp">Pubblica</button></div></div>'}`;
   // eventi
   const salva=()=>sv(KB,b);
+  const ridisegna=()=>{const y=scrollY;renderProssima().then(()=>scrollTo(0,y))};
   $('#mMod')&&($('#mMod').onclick=()=>{el.innerHTML=formManuale();collegaManuale()});
-  $('#ro').onchange=e=>{b.ritrovo.ora=e.target.value;salva();renderProssima()};
-  $('#rl').onchange=e=>{b.ritrovo.luogo=e.target.value;salva();renderProssima()};
-  for(const row of el.querySelectorAll('.gio')){
-    const k=row.dataset.k;
-    for(const bt of row.querySelectorAll('.seg button'))bt.onclick=()=>{
-      const s=bt.dataset.s;
-      if(s){if(b.stati[k]!==s){b.stati[k]=s;b.num[k]=primoLibero(b,k,s)}}else{delete b.stati[k];delete b.num[k]}
-      salva();const y=scrollY;renderProssima().then(()=>scrollTo(0,y))};
-    const nu=row.querySelector('.nu');
-    if(nu)nu.onchange=e=>{const n=parseInt(e.target.value,10);if(n>=1&&n<=99){b.num[k]=n;const m=ld(KM,{});m[k]=n;sv(KM,m)}else delete b.num[k];
-      salva();const y=scrollY;renderProssima().then(()=>scrollTo(0,y))};
+  $('#ro').onchange=e=>{b.ritrovo.ora=e.target.value;salva();ridisegna()};
+  $('#rl').onchange=e=>{b.ritrovo.luogo=e.target.value;salva();ridisegna()};
+  $('#annulla')&&($('#annulla').onclick=e=>{e.stopPropagation();SEL=null;ridisegna()});
+  for(const m of el.querySelectorAll('.mod'))m.onclick=()=>{b.modulo=m.dataset.m;
+    // i titolari restano: si ridispongono per ruolo nei posti del nuovo modulo
+    for(const k of Object.keys(b.posti))delete b.posti[k];disponi(b);salva();SEL=null;ridisegna()};
+  // pressione lunga: numero di maglia
+  let premuto=null,lungo=false;
+  const numero=k=>{const n=prompt('Numero di maglia',b.num[k]??'');if(n===null)return;const v=parseInt(n,10);
+    if(v>=1&&v<=99){b.num[k]=v;const m=ld(KM,{});m[k]=v;sv(KM,m)}else delete b.num[k];salva();ridisegna()};
+  for(const t of el.querySelectorAll('[data-k]')){
+    t.addEventListener('pointerdown',()=>{lungo=false;const k=t.dataset.k;if(!b.stati[k])return;premuto=setTimeout(()=>{lungo=true;numero(k)},600)});
+    ['pointerup','pointerleave','pointercancel'].forEach(e=>t.addEventListener(e,()=>clearTimeout(premuto)));
+    t.addEventListener('contextmenu',e=>e.preventDefault());
   }
+  const tocca=(e,dest,k)=>{
+    e.stopPropagation();if(lungo){lungo=false;return}
+    if(!SEL){if(k){SEL=k;ridisegna()}return}
+    if(k&&k===SEL){SEL=null;ridisegna();return}
+    const r=sposta(b,SEL,dest);
+    if(r==='sel'){SEL=k;ridisegna();return}
+    disponi(b);salva();SEL=null;ridisegna();
+  };
+  for(const p of el.querySelectorAll('.po'))p.onclick=e=>tocca(e,p.dataset.k?{k:p.dataset.k}:{posto:+p.dataset.posto},p.dataset.k);
+  for(const c of el.querySelectorAll('.pc'))c.onclick=e=>tocca(e,{k:c.dataset.k},c.dataset.k);
+  for(const z of el.querySelectorAll('.zona'))z.onclick=e=>{if(SEL)tocca(e,{zona:z.dataset.zona})};
   const t=testi(x);
   $('#shc')&&($('#shc').onclick=()=>condividi(t.conv));
   $('#shf')&&($('#shf').onclick=()=>condividi(t.form));
