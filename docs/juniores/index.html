@@ -942,7 +942,7 @@ function tabellaStats(a,R){
   const mese=unMeseFa();
   const righe=R.map(g=>({g,s:statsAll(a,pid(g)),m:statsAll(a,pid(g),mese)})).sort((x,y)=>(y.s.perc??-1)-(x.s.perc??-1)||x.g.cognome.localeCompare(y.g.cognome));
   return `<table class="cls st"><thead><tr><th class="t">Giocatore</th><th>Stag.</th><th>Mese</th><th>Ultime</th></tr></thead><tbody>
-  ${righe.map(({g,s,m})=>`<tr><td class="t">${esc(cogn(g))} <small class="muted">${esc(g.nome)}</small></td><td><b>${s.perc??'–'}${s.perc!=null?'%':''}</b><div class="muted" style="font-size:11px">${s.p+s.r}/${s.tot}</div></td><td>${m.perc??'–'}${m.perc!=null?'%':''}</td><td style="white-space:nowrap">${s.ult.slice().reverse().map(pallinoA).join('')}</td></tr>`).join('')}
+  ${righe.map(({g,s,m})=>`<tr><td class="t">${esc(cogn(g))} <small class="muted">${esc(g.nome)}</small></td><td><b>${s.perc??'–'}${s.perc!=null?'%':''}</b></td><td>${m.perc??'–'}${m.perc!=null?'%':''}</td><td style="white-space:nowrap">${s.ult.slice().reverse().map(pallinoA).join('')}</td></tr>`).join('')}
   </tbody></table><p class="muted">Percentuale = presenze (anche in ritardo) sulle sedute in cui il giocatore è segnato. Giustificati e assenti contano come non presenti.</p>`;
 }
 async function renderAllenamenti(){
