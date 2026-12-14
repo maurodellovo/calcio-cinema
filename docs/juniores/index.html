@@ -85,6 +85,11 @@ th{font-size:13px;color:var(--mut);font-weight:600}
 td.t,th.t{text-align:left;white-space:normal}
 tr.me td{background:color-mix(in srgb,var(--acc) 22%,transparent);font-weight:600}
 td.pt{font-weight:700;font-size:17px}
+.cls{font-size:13.5px;table-layout:auto}
+.cls th,.cls td{padding:8px 3px}
+.cls td.t{padding-left:6px;line-height:1.2;hyphens:auto}
+.cls td.pt{font-size:16px}
+.cls th{font-size:12px}
 .legend{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 0;font-size:14px}
 .legend span{display:flex;align-items:center;gap:6px}.legend b{width:12px;height:12px;border-radius:3px;display:inline-block}
 </style>
@@ -273,11 +278,11 @@ function renderSquadra(){
 function renderClassifica(){
   const st=standings();
   $('#classifica').innerHTML=`<div class="tools"><label><input type="checkbox" id="pv" ${prov?'checked':''} style="width:22px;height:22px"> Includi risultati provvisori</label></div><div class="card"><h2>Classifica${prov?' provvisoria':' ufficiale'}</h2>
-  <div class="scroll"><table><thead><tr><th>#</th><th class="t">Squadra</th><th>Pt</th><th>G</th><th>V</th><th>N</th><th>P</th><th>GF</th><th>GS</th><th>DR</th></tr></thead><tbody>
-  ${st.map((r,i)=>{const z=zona(i+1);return `<tr class="${r.k===ME?'me':''}"><td style="box-shadow:inset 5px 0 0 ${z?z.col:'transparent'}">${i+1}</td><td class="t">${esc(N[r.k])}</td><td class="pt">${r.PT}</td><td>${r.G}</td><td>${r.V}</td><td>${r.N}</td><td>${r.P}</td><td>${r.GF}</td><td>${r.GS}</td><td>${r.GF-r.GS>0?'+':''}${r.GF-r.GS}</td></tr>`}).join('')}
-  </tbody></table></div>
+  <table class="cls"><thead><tr><th>#</th><th class="t">Squadra</th><th>Pt</th><th>G</th><th>V</th><th>N</th><th>P</th><th>Gol</th><th>DR</th></tr></thead><tbody>
+  ${st.map((r,i)=>{const z=zona(i+1);return `<tr class="${r.k===ME?'me':''}"><td style="box-shadow:inset 5px 0 0 ${z?z.col:'transparent'}">${i+1}</td><td class="t">${esc(N[r.k])}</td><td class="pt">${r.PT}</td><td>${r.G}</td><td>${r.V}</td><td>${r.N}</td><td>${r.P}</td><td>${r.GF}:${r.GS}</td><td>${r.GF-r.GS>0?'+':''}${r.GF-r.GS}</td></tr>`}).join('')}
+  </tbody></table>
   <div class="legend">${ZONE().map(z=>`<span><b style="background:${esc(z.col)}"></b>${esc(z.nome)} (${z.da===z.a?z.da+'º':z.da+'º–'+z.a+'º'} posto)</span>`).join('')}</div>
-  <p class="muted">Calcolata dai risultati ufficiali pubblicati (3 punti vittoria, 1 pareggio). A parità: differenza reti, poi gol fatti. Le squadre con meno gare hanno recuperi ancora da giocare o risultati non ancora pubblicati.${prov?' Include i risultati provvisori del weekend, non ancora confermati dal comunicato.':''}</p></div>`;
+  <p class="muted">Calcolata dai risultati ufficiali pubblicati (3 punti vittoria, 1 pareggio). A parità: differenza reti, poi gol fatti. Gol = fatti:subiti, DR = differenza reti. Le squadre con meno gare hanno recuperi ancora da giocare o risultati non ancora pubblicati.${prov?' Include i risultati provvisori del weekend, non ancora confermati dal comunicato.':''}</p></div>`;
   $('#pv').onchange=e=>{prov=e.target.checked;try{localStorage.setItem('prov',prov?'1':'0')}catch(x){}renderClassifica()};
 }
 
