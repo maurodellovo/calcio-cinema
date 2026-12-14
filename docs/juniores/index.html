@@ -529,9 +529,9 @@ function testi(x){
   const p=x.partita,G=x.giocatori;
   const testa=`${N[p.h]||p.h} – ${N[p.a]||p.a}\n${fdl(p.d)}${p.o?' ore '+p.o:''}`+(x.ritrovo.ora||x.ritrovo.luogo?`\nRitrovo: ${[x.ritrovo.ora,x.ritrovo.luogo].filter(Boolean).join(' – ')}`:'');
   const conv=`⚽ Convocati ${N[ME]}\n${testa}\n`+ORD_R.map(r=>{const L=G.filter(g=>(g.ruolo||'')===r).sort((a,b)=>a.cognome.localeCompare(b.cognome));
-    return L.length?`\n${RUOLI[r]}:\n`+L.map(g=>'• '+nomeBreve(g)+(isFQ(g)?' (FQ)':'')).join('\n'):''}).join('');
+    return L.length?`\n${RUOLI[r]}:\n`+L.map(g=>'• '+nomeBreve(g)).join('\n'):''}).join('');
   const byNum=(a,b)=>(a.num||999)-(b.num||999);
-  const riga=g=>`${g.num??'–'}  ${nomeBreve(g)}${isFQ(g)?' (FQ)':''}`;
+  const riga=g=>`${g.num??'–'}  ${nomeBreve(g)}`;
   const form=`⚽ Formazione ${N[ME]}\n${testa}\n\nTitolari:\n`+G.filter(g=>g.stato==='T').sort(byNum).map(riga).join('\n')+
     `\n\nPanchina:\n`+G.filter(g=>g.stato==='P').sort(byNum).map(riga).join('\n');
   const nota='\n\n📄 Portare documento';
