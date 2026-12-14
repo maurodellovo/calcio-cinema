@@ -167,6 +167,7 @@ td.pt{font-weight:700;font-size:17px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .pc{font:inherit;display:flex;align-items:center;gap:6px;background:color-mix(in srgb,var(--pitch) 22%,var(--card));color:inherit;border:1px solid transparent;border-radius:999px;padding:4px 10px 4px 4px;font-size:13px;cursor:pointer;-webkit-user-select:none;user-select:none}
 .pc b{width:24px;height:24px;border-radius:50%;background:#cfd8d3;color:#123;display:grid;place-items:center;font-size:12px}
+.pc .pn{line-height:1.1;text-align:left}.pc .pn small{display:block;font-size:10.5px;opacity:.8}
 .pc i{font-style:normal;font-size:10px;font-weight:800;background:#f08c00;color:#fff;border-radius:5px;padding:1px 4px}
 .pc.nc{background:transparent;border-color:var(--line);padding:4px 10px}
 .pc .ru{font-size:10px;font-weight:800;color:#0d1a14;background:#9fb8aa;border-radius:4px;padding:1px 4px}
@@ -644,7 +645,7 @@ function campoHtml(modulo,G,modifica){
 }
 function gettone(g,cls){
   const k=pid(g),sq=etichette(g).includes('Squalificato');
-  return `<button class="pc ${cls}${SEL===k?' sel':''}${sq?' sq':''}" data-k="${esc(k)}">${g.num?`<b>${g.num}</b>`:(g.ruolo?`<span class="ru">${esc(g.ruolo)}</span>`:'')}${esc(cogn(g))}${isFQ(g)?' <i>FQ</i>':''}${sq?' · squal.':''}${!sq&&etichette(g).includes('Diffidato')?' · diff.':''}</button>`;
+  return `<button class="pc ${cls}${SEL===k?' sel':''}${sq?' sq':''}" data-k="${esc(k)}">${g.num?`<b>${g.num}</b>`:(g.ruolo?`<span class="ru">${esc(g.ruolo)}</span>`:'')}<span class="pn">${esc(cogn(g))}${g.nome?`<small>${esc(g.nome)}</small>`:''}</span>${isFQ(g)?' <i>FQ</i>':''}${sq?' · squal.':''}${!sq&&etichette(g).includes('Diffidato')?' · diff.':''}</button>`;
 }
 /** Sposta il giocatore selezionato verso una destinazione: {posto:i} | {zona:'P'|'N'} | {k: altro giocatore}. */
 function sposta(b,a,dest){
