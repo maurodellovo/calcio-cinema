@@ -576,7 +576,7 @@ async function renderRosa(){
 // Annate fuori quota della stagione e limite tra i titolari: da cambiare a inizio stagione
 const FUORI_QUOTA=['2006','2007'],MAX_FQ=6;
 const isFQ=g=>FUORI_QUOTA.includes(String(g.anno||''));
-const pctTag=g=>{const u=ult6Di(pid(g));return u?` <span class="muted" style="font-size:12px" title="Allenamenti fatti nelle ultime ${u.di} sedute">${u.n}/${u.di}</span>`:''};
+const pctTag=g=>{const u=ult6Di(pid(g));return u?` <span class="muted" style="font-size:12px" title="Allenamenti fatti nelle ultime ${u.di} sedute (${u.n}/${u.di})">${Math.round(u.n/u.di*100)}%</span>`:''};
 const tagFQ=g=>isFQ(g)?` <span class="tag fq">FQ ${esc(String(g.anno).slice(2))}</span>`:'';
 const KB='prossima_bozza_v1',KR='ruoli_v1',KM='maglie_v1',KPI='prossima_inviata_v1';
 const RUOLI={P:'Portieri',D:'Difensori',C:'Centrocampisti',A:'Attaccanti','':'Senza ruolo'};
@@ -846,7 +846,7 @@ async function renderProssima(){
       <div class="zona${SEL?' tg':''}" data-zona="N"><div class="zt"><span>Non convocati</span><span>${nonc.length}</span></div>${perRuolo(nonc,g=>gettone({...g,num:null},'nc'))}
       ${R.length&&!R.some(g=>ruoli[pid(g)])?'<p class="muted" style="margin-top:8px">I ruoli si impostano nella scheda <a href="#rosa">Squadra</a>.</p>':''}</div>
     </div>
-    <div class="card"><h3 style="margin-top:0">Riepilogo</h3>${ALL&&!ALL.nonPubblicato||ld(KA,null)?'<p class="muted" style="margin-top:-6px">Accanto ai nomi: allenamenti fatti nelle ultime 6 sedute (es. 4/6).</p>':''}${elencoFormazione(x.giocatori)}${x.giocatori.length?nonConvocati(x.giocatori):''}
+    <div class="card"><h3 style="margin-top:0">Riepilogo</h3>${ALL&&!ALL.nonPubblicato||ld(KA,null)?'<p class="muted" style="margin-top:-6px">Accanto ai nomi: presenze agli allenamenti nelle ultime 6 sedute (es. 4 su 6 = 67%).</p>':''}${elencoFormazione(x.giocatori)}${x.giocatori.length?nonConvocati(x.giocatori):''}
       <div class="bar">${x.giocatori.length?'<button class="btn" id="shc">Condividi convocati</button>':''}${nT?'<button class="btn" id="shf">Condividi formazione</button>':''}</div></div>
     ${pubOk?(PROS&&PROS.partita?'<p class="muted">Pubblicata: gli altri vedono questa versione.</p>':''):
       inCorso?'<div class="card next"><b>Pubblicazione in corso…</b><p class="muted">Tra un paio di minuti la vedranno tutti.</p></div>':
