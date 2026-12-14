@@ -576,7 +576,7 @@ async function renderRosa(){
 // Annate fuori quota della stagione e limite tra i titolari: da cambiare a inizio stagione
 const FUORI_QUOTA=['2006','2007'],MAX_FQ=6;
 const isFQ=g=>FUORI_QUOTA.includes(String(g.anno||''));
-const pctTag=g=>{const p=percAll(pid(g));return p==null?'':` <span class="muted" style="font-size:12px" title="Presenze agli allenamenti">${p}%</span>`};
+const pctTag=g=>{const u=ult6Di(pid(g));return u?` <span class="muted" style="font-size:12px" title="Allenamenti fatti nelle ultime ${u.di} sedute">${u.n}/${u.di}</span>`:''};
 const tagFQ=g=>isFQ(g)?` <span class="tag fq">FQ ${esc(String(g.anno).slice(2))}</span>`:'';
 const KB='prossima_bozza_v1',KR='ruoli_v1',KM='maglie_v1',KPI='prossima_inviata_v1';
 const RUOLI={P:'Portieri',D:'Difensori',C:'Centrocampisti',A:'Attaccanti','':'Senza ruolo'};
@@ -846,7 +846,7 @@ async function renderProssima(){
       <div class="zona${SEL?' tg':''}" data-zona="N"><div class="zt"><span>Non convocati</span><span>${nonc.length}</span></div>${perRuolo(nonc,g=>gettone({...g,num:null},'nc'))}
       ${R.length&&!R.some(g=>ruoli[pid(g)])?'<p class="muted" style="margin-top:8px">I ruoli si impostano nella scheda <a href="#rosa">Squadra</a>.</p>':''}</div>
     </div>
-    <div class="card"><h3 style="margin-top:0">Riepilogo</h3>${ALL&&!ALL.nonPubblicato||ld(KA,null)?'<p class="muted" style="margin-top:-6px">La percentuale accanto ai nomi indica le presenze agli allenamenti.</p>':''}${elencoFormazione(x.giocatori)}${x.giocatori.length?nonConvocati(x.giocatori):''}
+    <div class="card"><h3 style="margin-top:0">Riepilogo</h3>${ALL&&!ALL.nonPubblicato||ld(KA,null)?'<p class="muted" style="margin-top:-6px">Accanto ai nomi: allenamenti fatti nelle ultime 6 sedute (es. 4/6).</p>':''}${elencoFormazione(x.giocatori)}${x.giocatori.length?nonConvocati(x.giocatori):''}
       <div class="bar">${x.giocatori.length?'<button class="btn" id="shc">Condividi convocati</button>':''}${nT?'<button class="btn" id="shf">Condividi formazione</button>':''}</div></div>
     ${pubOk?(PROS&&PROS.partita?'<p class="muted">Pubblicata: gli altri vedono questa versione.</p>':''):
       inCorso?'<div class="card next"><b>Pubblicazione in corso…</b><p class="muted">Tra un paio di minuti la vedranno tutti.</p></div>':
@@ -926,6 +926,9 @@ function statsAll(a,k,daData){
     if(c==='S')p++;else if(c==='R')r++;else if(c==='G')g++;else as++;if(ult.length<3)ult.push(c)}
   const tot=p+r+g+as;return {p,r,g,a:as,tot,perc:tot?Math.round((p+r)/tot*100):null,ult};
 }
+/** Presenze (anche in ritardo) nelle ultime 6 sedute della squadra: {n, di}. */
+function ult6(a,k){const ss=sedute(a).slice(0,6);return {n:ss.filter(d=>['S','R'].includes(statoDi(a,d,k))).length,di:ss.length}}
+function ult6Di(k){const a=owner()?ld(KA,null):(ALL&&!ALL.bloccato&&!ALL.nonPubblicato?ALL:null);if(!a||!a.r)return null;const u=ult6(a,k);return u.di?u:null}
 function percAll(k){ // per la Prossima partita
   const a=owner()?ld(KA,null):(ALL&&!ALL.bloccato?ALL:null);if(!a||!a.r)return null;
   return statsAll(a,k).perc;
@@ -941,9 +944,9 @@ function pallinoA(c){return c?`<span class="sa s${c}">${STATI_A[c].t}</span>`:'<
 function tabellaStats(a,R){
   const mese=unMeseFa();
   const righe=R.map(g=>({g,s:statsAll(a,pid(g)),m:statsAll(a,pid(g),mese)})).sort((x,y)=>(y.s.perc??-1)-(x.s.perc??-1)||x.g.cognome.localeCompare(y.g.cognome));
-  return `<table class="cls st"><thead><tr><th class="t">Giocatore</th><th>Stag.</th><th>Mese</th><th>Ultime</th></tr></thead><tbody>
-  ${righe.map(({g,s,m})=>`<tr><td class="t">${esc(cogn(g))} <small class="muted">${esc(g.nome)}</small></td><td><b>${s.perc??'–'}${s.perc!=null?'%':''}</b></td><td>${m.perc??'–'}${m.perc!=null?'%':''}</td><td style="white-space:nowrap">${s.ult.slice().reverse().map(pallinoA).join('')}</td></tr>`).join('')}
-  </tbody></table><p class="muted">Percentuale = presenze (anche in ritardo) sulle sedute in cui il giocatore è segnato. Giustificati e assenti contano come non presenti.</p>`;
+  return `<table class="cls st"><thead><tr><th class="t">Giocatore</th><th>Ult. 6</th><th>Stag.</th><th>Mese</th><th>Ultime</th></tr></thead><tbody>
+  ${righe.map(({g,s,m})=>`<tr><td class="t">${esc(cogn(g))} <small class="muted">${esc(g.nome)}</small></td><td><b>${ult6(a,pid(g)).n}/${ult6(a,pid(g)).di}</b></td><td>${s.perc??'–'}${s.perc!=null?'%':''}</td><td>${m.perc??'–'}${m.perc!=null?'%':''}</td><td style="white-space:nowrap">${s.ult.slice().reverse().map(pallinoA).join('')}</td></tr>`).join('')}
+  </tbody></table><p class="muted">Ult. 6 = allenamenti fatti (anche in ritardo) nelle ultime 6 sedute della squadra. Percentuale = presenze sulle sedute in cui il giocatore è segnato. Giustificati e assenti contano come non presenti.</p>`;
 }
 async function renderAllenamenti(){
   const el=$('#allenamenti');
