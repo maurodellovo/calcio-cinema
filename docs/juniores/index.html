@@ -46,6 +46,7 @@ nav a[aria-current=page]{border-color:var(--acc);opacity:1}
     <nav id="nav">
       <a href="#squadra">Reno Centese</a>
       <a href="#rosa">Squadra</a>
+      <a href="#prossima">Prossima partita</a>
       <a href="#classifica">Classifica</a>
       <a href="#partite">Partite</a>
       <a href="#sanzioni">Sanzioni</a>
@@ -111,6 +112,7 @@ td.pt{font-weight:700;font-size:17px}
   <section id="partite" hidden></section>
   <section id="sanzioni" hidden></section>
   <section id="rosa" hidden></section>
+  <section id="prossima" hidden></section>
   <section id="tesserati" hidden></section>
 <style>
 .tess td:first-child{width:40px;text-align:center}
@@ -119,6 +121,24 @@ td.pt{font-weight:700;font-size:17px}
 .bar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .btn{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);background:var(--card);color:inherit;border-radius:999px;padding:8px 14px;cursor:pointer}
 .btn.p{background:var(--pitch);color:#fff;border-color:var(--pitch)}
+.cont{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:12px;font-weight:600;font-size:15px}
+.cont.ko{border-color:var(--red)}
+.cont small{display:block;width:100%;color:var(--red);font-weight:500;font-size:13px}
+.gio{display:grid;grid-template-columns:1fr auto;gap:6px 8px;padding:10px 0;border-top:1px solid var(--line);align-items:center}
+.gio .nm{font-size:15px}.gio .nm b{font-weight:700}
+.gio .ctl{display:flex;gap:6px;align-items:center;grid-column:1/-1;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{font:inherit;font-size:13px;font-weight:600;border:0;background:transparent;color:inherit;padding:7px 11px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--pitch);color:#fff}
+.seg button.p[aria-pressed=true]{background:#5b6b63}
+.rl{font:inherit;font-size:13px;padding:6px 4px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:inherit}
+.nu{font:inherit;font-size:15px;width:56px;padding:6px 6px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:inherit;text-align:center}
+.nu.dup{border-color:var(--red);color:var(--red)}
+.gr{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);margin:16px 0 2px}
+.fm td.n{width:44px;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.fm td.r{width:30px;color:var(--mut);font-size:13px}
+.rit{display:grid;grid-template-columns:110px 1fr;gap:8px;margin-top:10px}
+.rit input{font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:inherit;min-width:0}
 .rosa td.n{font-variant-numeric:tabular-nums;text-align:right}
 </style>
 
@@ -391,14 +411,190 @@ async function renderRosa(){
   collegaPubblica(renderRosa);
 }
 
-const views=['squadra','rosa','classifica','partite','sanzioni','tesserati'];
+// ---- Prossima partita: convocati e formazione (modifica solo il proprietario, pubblica per tutti)
+const KB='prossima_bozza_v1',KR='ruoli_v1',KM='maglie_v1',KPI='prossima_inviata_v1';
+const RUOLI={P:'Portieri',D:'Difensori',C:'Centrocampisti',A:'Attaccanti','':'Senza ruolo'};
+const ORD_R=['P','D','C','A',''];
+let PROS=null;
+async function caricaPros(){try{PROS=await (await fetch('prossima.json',{cache:'no-store'})).json()}catch(e){PROS={giocatori:[]}}return PROS}
+const pid=g=>g.cognome+'|'+g.nome;
+const nomeBreve=g=>`${g.cognome.toLowerCase().replace(/(^|[\s'-])\p{L}/gu,m=>m.toUpperCase())} ${g.nome}`.trim();
+const KMAN='prossima_manuale_v1';
+function prossimaGara(){
+  const cal=D.partite.filter(p=>(p.h===ME||p.a===ME)&&!has(p)&&p.d>=today).sort((a,b)=>a.d.localeCompare(b.d))[0]||null;
+  // se il calendario non ha ancora la prossima gara (es. ritorno non pubblicato) vale quella inserita a mano
+  const man=ld(KMAN,null);
+  if(man&&man.d>=today&&(!cal||man.d<cal.d))return {...man,manuale:true};
+  return cal;
+}
+function formManuale(){
+  const m=ld(KMAN,null)||{g:'',d:'',o:'',h:ME,a:''};
+  const casa=m.h===ME,avv=casa?m.a:m.h;
+  const opz=Object.keys(N).filter(k=>k!==ME).sort((a,b)=>N[a].localeCompare(N[b])).map(k=>`<option value="${k}" ${k===avv?'selected':''}>${esc(N[k])}</option>`).join('');
+  return `<div class="card"><h3 style="margin-top:0">${m.d?'Modifica la partita':'Inserisci la prossima partita'}</h3>
+    <p class="muted">Il calendario dell'app non ha ancora la prossima gara: inseriscila a mano. Quando esce il comunicato col calendario, l'app userà quello.</p>
+    <div class="rit" style="grid-template-columns:1fr 1fr">
+      <select id="mAvv" class="rl" style="font-size:15px;padding:8px"><option value="">Avversario</option>${opz}</select>
+      <select id="mCasa" class="rl" style="font-size:15px;padding:8px"><option value="c" ${casa?'selected':''}>In casa</option><option value="t" ${casa?'':'selected'}>In trasferta</option></select>
+      <input id="mD" type="date" value="${esc(m.d)}" aria-label="Data"><input id="mO" type="time" value="${esc(m.o)}" aria-label="Ora">
+      <input id="mG" type="number" min="1" max="40" placeholder="Giornata" value="${esc(m.g)}" aria-label="Giornata">
+      <button class="btn p" id="mOk">Salva partita</button></div></div>`;
+}
+function collegaManuale(){
+  const ok=$('#mOk');if(!ok)return;
+  ok.onclick=()=>{
+    const avv=$('#mAvv').value,d=$('#mD').value;
+    if(!avv||!d)return alert('Scegli avversario e data');
+    if(d<today)return alert('La data è già passata');
+    const casa=$('#mCasa').value==='c';
+    sv(KMAN,{g:parseInt($('#mG').value,10)||0,d,o:$('#mO').value,h:casa?ME:avv,a:casa?avv:ME});
+    renderProssima();
+  };
+}
+const chiaveGara=p=>p?`${p.g}|${p.h}|${p.a}`:'';
+function abbr(g){return (g.cognome+' '+(g.nome||'').charAt(0)+'.').toLowerCase()}
+function etichette(g){
+  const a=abbr(g),t=[];
+  const sq=squalifiche().find(s=>s.t===ME&&s.left>0&&s.p.toLowerCase()===a);
+  if(sq)t.push(`<span class="tag r">Squalificato${sq.left>1?' ('+sq.left+' gare)':''}</span>`);
+  else if(diffidati().some(r=>r.t===ME&&r.p.toLowerCase()===a))t.push('<span class="tag y">Diffidato</span>');
+  return t.join(' ');
+}
+function bozza(gara){
+  let b=ld(KB,null);
+  const k=chiaveGara(gara);
+  if(!b||b.k!==k){
+    // nuova partita: riparte vuota; se c'è già una pubblicazione per questa gara, la usa come base
+    b={k,ritrovo:{ora:'',luogo:''},stati:{},num:{}};
+    if(PROS&&PROS.partita&&chiaveGara(PROS.partita)===k){
+      b.ritrovo={...b.ritrovo,...PROS.ritrovo};
+      for(const g of PROS.giocatori){b.stati[pid(g)]=g.stato;if(g.num)b.num[pid(g)]=g.num}
+    }
+    sv(KB,b);
+  }
+  return b;
+}
+function payload(gara,b){
+  const ruoli=ld(KR,{});
+  const giocatori=(PUB.giocatori||[]).filter(g=>b.stati[pid(g)]).map(g=>({cognome:g.cognome,nome:g.nome,
+    ruolo:ruoli[pid(g)]||'',stato:b.stati[pid(g)],num:b.num[pid(g)]||null}));
+  return {partita:{g:gara.g,d:gara.d,o:gara.o||'',h:gara.h,a:gara.a},ritrovo:{ora:b.ritrovo.ora||'',luogo:b.ritrovo.luogo||''},giocatori};
+}
+const firmaP=x=>x&&x.partita?JSON.stringify([chiaveGara(x.partita),x.ritrovo.ora||'',x.ritrovo.luogo||'',
+  [...x.giocatori].sort((a,b)=>pid(a).localeCompare(pid(b))).map(g=>[pid(g),g.ruolo,g.stato,g.num||null])]):'';
+function testaGara(p,rit){
+  if(!p)return `<div class="card"><h2>Prossima partita</h2><p class="muted">Nessuna partita in calendario.</p></div>`;
+  return `<div class="card next"><p class="muted">${p.g?p.g+'ª giornata · ':''}${p.h===ME?'in casa':'in trasferta'}</p>
+    <h2 style="margin:4px 0">${esc(N[p.h]||p.h)} – ${esc(N[p.a]||p.a)}</h2>
+    <p><b>${esc(fdl(p.d))}${p.o?' ore '+esc(p.o):''}</b>${p.n?` · <span class="muted">${esc(p.n)}</span>`:''}</p>
+    ${rit}</div>`;
+}
+function elencoFormazione(G){
+  const T=G.filter(g=>g.stato==='T'),P=G.filter(g=>g.stato==='P');
+  const byNum=(a,b)=>(a.num||999)-(b.num||999)||a.cognome.localeCompare(b.cognome);
+  const tab=L=>`<table class="fm"><tbody>${L.sort(byNum).map(g=>`<tr><td class="n">${g.num??''}</td><td class="t">${esc(nomeBreve(g))}</td><td class="r">${esc(g.ruolo)}</td></tr>`).join('')}</tbody></table>`;
+  if(!G.length)return '<p class="muted">Convocati non ancora decisi.</p>';
+  if(!T.length){ // solo convocati, per ruolo
+    return ORD_R.map(r=>{const L=G.filter(g=>(g.ruolo||'')===r).sort((a,b)=>a.cognome.localeCompare(b.cognome));
+      return L.length?`<div class="gr">${RUOLI[r]}</div>${L.map(g=>`<div>${esc(nomeBreve(g))}</div>`).join('')}`:''}).join('');
+  }
+  return `<div class="gr">Titolari (${T.length})</div>${tab(T)}${P.length?`<div class="gr">Panchina (${P.length})</div>${tab(P)}`:''}`;
+}
+function testi(x){
+  const p=x.partita,G=x.giocatori;
+  const testa=`${N[p.h]||p.h} – ${N[p.a]||p.a}\n${fdl(p.d)}${p.o?' ore '+p.o:''}`+(x.ritrovo.ora||x.ritrovo.luogo?`\nRitrovo: ${[x.ritrovo.ora,x.ritrovo.luogo].filter(Boolean).join(' – ')}`:'');
+  const conv=`⚽ Convocati ${N[ME]}\n${testa}\n`+ORD_R.map(r=>{const L=G.filter(g=>(g.ruolo||'')===r).sort((a,b)=>a.cognome.localeCompare(b.cognome));
+    return L.length?`\n${RUOLI[r]}:\n`+L.map(g=>'• '+nomeBreve(g)).join('\n'):''}).join('');
+  const byNum=(a,b)=>(a.num||999)-(b.num||999);
+  const riga=g=>`${g.num??'–'}  ${nomeBreve(g)}`;
+  const form=`⚽ Formazione ${N[ME]}\n${testa}\n\nTitolari:\n`+G.filter(g=>g.stato==='T').sort(byNum).map(riga).join('\n')+
+    `\n\nPanchina:\n`+G.filter(g=>g.stato==='P').sort(byNum).map(riga).join('\n');
+  return {conv,form};
+}
+async function condividi(t){
+  try{if(navigator.share){await navigator.share({text:t});return}}catch(e){if(e.name==='AbortError')return}
+  location.href='https://wa.me/?text='+encodeURIComponent(t);
+}
+function controlli(G){
+  const T=G.filter(g=>g.stato==='T'),err=[];
+  if(T.length&&T.length!==11)err.push(`I titolari sono ${T.length}, non 11`);
+  if(T.length===11&&!T.some(g=>g.ruolo==='P'))err.push('Tra i titolari non c\'è un portiere');
+  const nums=G.map(g=>g.num).filter(Boolean),dup=nums.filter((n,i)=>nums.indexOf(n)!==i);
+  if(dup.length)err.push('Numeri doppi: '+[...new Set(dup)].join(', '));
+  const senza=G.filter(g=>!g.num).length;if(T.length&&senza)err.push(`${senza} convocati senza numero`);
+  return {err,dup:new Set(dup)};
+}
+async function renderProssima(){
+  const el=$('#prossima');
+  if(!PUB||!PROS){el.innerHTML='<div class="card"><h2>Prossima partita</h2><p class="muted">Caricamento…</p></div>';await Promise.all([PUB?0:caricaPub(),PROS?0:caricaPros()])}
+  const gara=prossimaGara();
+  if(!owner()){ // sola lettura
+    const x=PROS&&PROS.partita&&PROS.partita.d>=today?PROS:null;
+    const rit=x&&(x.ritrovo.ora||x.ritrovo.luogo)?`<p>Ritrovo: <b>${esc([x.ritrovo.ora,x.ritrovo.luogo].filter(Boolean).join(' – '))}</b></p>`:'';
+    el.innerHTML=testaGara(x?{...gara,...x.partita,n:gara&&chiaveGara(gara)===chiaveGara(x.partita)?gara.n:''}:gara,rit)+
+      `<div class="card">${x?elencoFormazione(x.giocatori):'<p class="muted">Convocati non ancora pubblicati.</p>'}
+      ${x&&x.giocatori.length?`<div class="bar"><button class="btn" id="shc">Condividi convocati</button>${x.giocatori.some(g=>g.stato==='T')?'<button class="btn" id="shf">Condividi formazione</button>':''}</div>`:''}</div>`;
+    if(x){const t=testi(x);$('#shc')&&($('#shc').onclick=()=>condividi(t.conv));$('#shf')&&($('#shf').onclick=()=>condividi(t.form))}
+    return;
+  }
+  if(!gara){el.innerHTML=formManuale();collegaManuale();return}
+  const b=bozza(gara),ruoli=ld(KR,{}),maglie=ld(KM,{});
+  const R=(PUB.giocatori||[]);
+  const x=payload(gara,b),{err,dup}=controlli(x.giocatori);
+  const nT=x.giocatori.filter(g=>g.stato==='T').length,nP=x.giocatori.length-nT;
+  const pubOk=firmaP(PROS)===firmaP(x);
+  const inv=ld(KPI,null),inCorso=!pubOk&&inv&&inv.f===firmaP(x)&&Date.now()-inv.t<5*60000;
+  const rit=`<div class="rit"><input id="ro" type="time" value="${esc(b.ritrovo.ora)}" aria-label="Ora del ritrovo"><input id="rl" placeholder="Luogo del ritrovo" value="${esc(b.ritrovo.luogo)}"></div>`;
+  const riga=g=>{const k=pid(g),st=b.stati[k]||'';return `<div class="gio" data-k="${esc(k)}">
+    <div class="nm"><b>${esc(g.cognome)}</b> ${esc(g.nome)} ${etichette(g)}</div><div class="muted">${esc(g.anno||'')}</div>
+    <div class="ctl"><span class="seg"><button data-s="" aria-pressed="${!st}">–</button><button class="p" data-s="P" aria-pressed="${st==='P'}">Panchina</button><button data-s="T" aria-pressed="${st==='T'}">Titolare</button></span>
+    <select class="rl" aria-label="Ruolo">${['','P','D','C','A'].map(r=>`<option value="${r}" ${ (ruoli[k]||'')===r?'selected':''}>${r||'Ruolo'}</option>`).join('')}</select>
+    ${st?`<input class="nu ${dup.has(b.num[k])?'dup':''}" type="number" min="1" max="99" inputmode="numeric" placeholder="N°" value="${b.num[k]??''}" aria-label="Numero di maglia">`:''}</div></div>`};
+  el.innerHTML=testaGara(gara,rit+(gara.manuale?'<div class="bar"><button class="btn" id="mMod">Modifica partita</button></div>':''))+
+    `<div class="cont ${err.length?'ko':''}">Titolari ${nT} · Panchina ${nP} · Convocati ${nT+nP}${err.length?`<small>${err.map(esc).join(' · ')}</small>`:''}</div>
+    <div class="card">${!R.length?'<p class="muted">Prima pubblica la squadra dalla scheda Tesserati.</p>':
+      ORD_R.map(r=>{const L=R.filter(g=>(ruoli[pid(g)]||'')===r);return L.length?`<div class="gr">${RUOLI[r]}</div>${L.map(riga).join('')}`:''}).join('')}</div>
+    <div class="card"><h3 style="margin-top:0">Riepilogo</h3>${elencoFormazione(x.giocatori)}
+      <div class="bar">${x.giocatori.length?'<button class="btn" id="shc">Condividi convocati</button>':''}${nT?'<button class="btn" id="shf">Condividi formazione</button>':''}</div></div>
+    ${pubOk?(PROS&&PROS.partita?'<p class="muted">Pubblicata: gli altri vedono questa versione.</p>':''):
+      inCorso?'<div class="card next"><b>Pubblicazione in corso…</b><p class="muted">Tra un paio di minuti la vedranno tutti.</p></div>':
+      '<div class="card next"><b>Modifiche non ancora pubblicate</b><div class="bar"><button class="btn p" id="pubp">Pubblica</button></div></div>'}`;
+  // eventi
+  const salva=()=>sv(KB,b);
+  $('#mMod')&&($('#mMod').onclick=()=>{el.innerHTML=formManuale();collegaManuale()});
+  $('#ro').onchange=e=>{b.ritrovo.ora=e.target.value;salva();renderProssima()};
+  $('#rl').onchange=e=>{b.ritrovo.luogo=e.target.value;salva();renderProssima()};
+  for(const row of el.querySelectorAll('.gio')){
+    const k=row.dataset.k;
+    for(const bt of row.querySelectorAll('.seg button'))bt.onclick=()=>{
+      const s=bt.dataset.s;if(s){b.stati[k]=s;if(!b.num[k]&&maglie[k])b.num[k]=maglie[k]}else{delete b.stati[k]}
+      salva();const y=scrollY;renderProssima().then(()=>scrollTo(0,y))};
+    row.querySelector('.rl').onchange=e=>{const r=ld(KR,{});e.target.value?r[k]=e.target.value:delete r[k];sv(KR,r);const y=scrollY;renderProssima().then(()=>scrollTo(0,y))};
+    const nu=row.querySelector('.nu');
+    if(nu)nu.onchange=e=>{const n=parseInt(e.target.value,10);if(n>=1&&n<=99){b.num[k]=n;const m=ld(KM,{});m[k]=n;sv(KM,m)}else delete b.num[k];
+      salva();const y=scrollY;renderProssima().then(()=>scrollTo(0,y))};
+  }
+  const t=testi(x);
+  $('#shc')&&($('#shc').onclick=()=>condividi(t.conv));
+  $('#shf')&&($('#shf').onclick=()=>condividi(t.form));
+  $('#pubp')&&($('#pubp').onclick=async e=>{
+    if(err.length&&!confirm('Ci sono avvisi:\n'+err.join('\n')+'\n\nPubblicare lo stesso?'))return;
+    e.target.disabled=true;e.target.textContent='Invio…';
+    const ok=await Aggiorna.pubblica('juniores-prossima.yml',{prossima:JSON.stringify(x)});
+    if(ok){sv(KPI,{f:firmaP(x),t:Date.now()});const m=ld(KM,{});for(const g of x.giocatori)if(g.num)m[pid(g)]=g.num;sv(KM,m)}
+    else alert('GitHub non ha accettato la richiesta: riprova');
+    renderProssima();
+  });
+}
+
+const views=['squadra','rosa','prossima','classifica','partite','sanzioni','tesserati'];
 function route(){
   $('#navTess').hidden=!owner();
   let v=views.includes(location.hash.slice(1))?location.hash.slice(1):'squadra';
   if(v==='tesserati'&&!owner())v='squadra';
   for(const id of views)$('#'+id).hidden=id!==v;
   for(const a of document.querySelectorAll('nav a')){if(a.hash==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
-  ({squadra:renderSquadra,rosa:renderRosa,classifica:renderClassifica,partite:renderPartite,sanzioni:renderSanzioni,tesserati:renderTesserati})[v]();
+  ({squadra:renderSquadra,rosa:renderRosa,prossima:renderProssima,classifica:renderClassifica,partite:renderPartite,sanzioni:renderSanzioni,tesserati:renderTesserati})[v]();
 }
 addEventListener('hashchange',route);
 
