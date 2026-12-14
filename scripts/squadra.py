@@ -1,5 +1,5 @@
 """Scrive docs/juniores/squadra.json dalla squadra pubblicata dal telefono (variabile SQUADRA).
-Tiene solo cognome, nome e anno di nascita, con controlli su formato e lunghezza."""
+Tiene solo cognome, nome, anno di nascita e ruolo, con controlli su formato e lunghezza."""
 import json, os, re, sys
 import datetime as dt
 from zoneinfo import ZoneInfo
@@ -21,7 +21,10 @@ for g in dati:
     anno = str(g.get("anno", "")).strip()
     if anno and not re.fullmatch(r"(19|20)\d\d", anno):
         sys.exit(f"Anno non valido: {anno!r}")
-    giocatori.append({"cognome": pulisci(g["cognome"]), "nome": pulisci(g.get("nome") or "-"), "anno": anno})
+    ruolo = str(g.get("ruolo") or "")
+    if ruolo not in ("", "P", "D", "C", "A"):
+        sys.exit(f"Ruolo non valido: {ruolo!r}")
+    giocatori.append({"cognome": pulisci(g["cognome"]), "nome": pulisci(g.get("nome") or "-"), "anno": anno, "ruolo": ruolo})
 giocatori.sort(key=lambda g: (g["cognome"], g["nome"]))
 out = {"aggiornata": adesso(), "giocatori": giocatori}
 with open("../docs/juniores/squadra.json", "w", encoding="utf-8") as f:

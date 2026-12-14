@@ -372,12 +372,15 @@ const owner=()=>!!(window.Aggiorna&&Aggiorna.proprietario());
 const KP='rosa_inviata_v1';
 function rosaLocale(){
   const T=ld(KT,[]),S=new Set(ld(KS,[]));
-  return T.filter(r=>S.has(r.mat)).map(r=>({...divNome(r.nome),anno:(r.nasc||'').slice(0,4)}))
+  const ru=ld('ruoli_v1',{});
+  return T.filter(r=>S.has(r.mat)).map(r=>{const g={...divNome(r.nome),anno:(r.nasc||'').slice(0,4)};g.ruolo=ru[g.cognome+'|'+g.nome]||'';return g})
     .sort((a,b)=>a.cognome.localeCompare(b.cognome)||a.nome.localeCompare(b.nome));
 }
-const firma=L=>JSON.stringify((L||[]).map(g=>[g.cognome,g.nome,g.anno]));
+const firma=L=>JSON.stringify((L||[]).map(g=>[g.cognome,g.nome,g.anno,g.ruolo||'']));
 let PUB=null;
-async function caricaPub(){try{PUB=await (await fetch('squadra.json',{cache:'no-store'})).json()}catch(e){PUB={giocatori:[]}}return PUB}
+async function caricaPub(){try{PUB=await (await fetch('squadra.json',{cache:'no-store'})).json()}catch(e){PUB={giocatori:[]}}
+  if(owner()&&localStorage.getItem('ruoli_v1')===null){const r={};for(const g of PUB.giocatori||[])if(g.ruolo)r[g.cognome+'|'+g.nome]=g.ruolo;sv('ruoli_v1',r)}
+  return PUB}
 function bannerPubblica(){
   if(!owner()||!ld(KT,[]).length)return'';
   const L=rosaLocale();
@@ -385,13 +388,13 @@ function bannerPubblica(){
   const inv=ld(KP,null);
   if(inv&&inv.f===firma(L)&&Date.now()-inv.t<5*60000)
     return `<div class="card next"><b>Pubblicazione in corso…</b><p class="muted">Tra un paio di minuti la squadra sarà visibile a tutti. Ricarica la pagina per controllare.</p></div>`;
-  return `<div class="card next"><b>Modifiche non ancora pubblicate</b><p class="muted">Gli altri vedono ancora la squadra precedente (${PUB?PUB.giocatori.length:0} giocatori). La tua: ${L.length} giocatori.</p>
+  return `<div class="card next"><b>Modifiche non ancora pubblicate</b><p class="muted">Gli altri vedono ancora la squadra precedente (${PUB?PUB.giocatori.length:0} giocatori). La tua: ${L.length} giocatori (con i ruoli).</p>
     <div class="bar"><button class="btn p" data-pub>Pubblica squadra</button></div></div>`;
 }
 function collegaPubblica(dopo){
   for(const b of document.querySelectorAll('[data-pub]'))b.onclick=async()=>{
     const L=rosaLocale();
-    if(!confirm(`Pubblicare la squadra (${L.length} giocatori: cognome, nome e anno)? La vedrà chiunque apra l'app.`))return;
+    if(!confirm(`Pubblicare la squadra (${L.length} giocatori: cognome, nome, anno e ruolo)? La vedrà chiunque apra l'app.`))return;
     b.disabled=true;b.textContent='Invio…';
     const ok=await Aggiorna.pubblica('juniores-squadra.yml',{squadra:JSON.stringify(L)});
     if(ok){sv(KP,{f:firma(L),t:Date.now()})}else alert('GitHub non ha accettato la richiesta: riprova');
@@ -405,9 +408,12 @@ async function renderRosa(){
   const dt=v=>{if(!v)return'';const [d,t]=v.split('T');const [y,m,g]=d.split('-');return `${g}/${m}/${y}${t?' alle '+t:''}`};
   el.innerHTML=bannerPubblica()+(!R.length?`<div class="card"><h2>Squadra</h2><p class="muted">La squadra non è ancora stata pubblicata.</p></div>`
    :`<div class="card"><h2>Squadra</h2><p class="muted">${R.length} giocatori${PUB.aggiornata?' · aggiornata il '+esc(dt(PUB.aggiornata)):''}</p>
-    <div class="scroll"><table class="rosa"><thead><tr><th class="t">Cognome</th><th class="t">Nome</th><th>Anno</th></tr></thead><tbody>
-    ${R.map(r=>`<tr><td class="t"><b>${esc(r.cognome)}</b></td><td class="t">${esc(r.nome)}</td><td class="n">${esc(r.anno)}</td></tr>`).join('')}
-    </tbody></table></div></div>`);
+    <div class="scroll"><table class="rosa"><thead><tr><th class="t">Cognome</th><th class="t">Nome</th><th>Anno</th><th>Ruolo</th></tr></thead><tbody>
+    ${R.map(r=>{const k=r.cognome+'|'+r.nome,ru=owner()?(ld('ruoli_v1',{})[k]??r.ruolo??''):(r.ruolo||'');
+      return `<tr><td class="t"><b>${esc(r.cognome)}</b></td><td class="t">${esc(r.nome)}</td><td class="n">${esc(r.anno)}</td>
+      <td>${owner()?`<select class="rl" data-k="${esc(k)}" aria-label="Ruolo">${['','P','D','C','A'].map(x=>`<option value="${x}" ${ru===x?'selected':''}>${x||'–'}</option>`).join('')}</select>`:esc(ru)}</td></tr>`}).join('')}
+    </tbody></table></div>${owner()?'<p class="muted">Ruoli: P portiere, D difensore, C centrocampista, A attaccante. Dopo averli cambiati, premi Pubblica squadra.</p>':''}</div>`);
+  for(const sel of el.querySelectorAll('select.rl'))sel.onchange=e=>{const r=ld('ruoli_v1',{});e.target.value?r[e.target.dataset.k]=e.target.value:delete r[e.target.dataset.k];sv('ruoli_v1',r);const y=scrollY;renderRosa().then(()=>scrollTo(0,y))};
   collegaPubblica(renderRosa);
 }
 
@@ -561,11 +567,10 @@ async function renderProssima(){
   const riga=g=>{const k=pid(g),st=b.stati[k]||'';return `<div class="gio" data-k="${esc(k)}">
     <div class="nm"><b>${esc(g.cognome)}</b> ${esc(g.nome)} ${etichette(g)}</div><div class="muted">${esc(g.anno||'')}</div>
     <div class="ctl"><span class="seg"><button data-s="" aria-pressed="${!st}">–</button><button class="p" data-s="P" aria-pressed="${st==='P'}">Panchina</button><button data-s="T" aria-pressed="${st==='T'}">Titolare</button></span>
-    <select class="rl" aria-label="Ruolo">${['','P','D','C','A'].map(r=>`<option value="${r}" ${ (ruoli[k]||'')===r?'selected':''}>${r||'Ruolo'}</option>`).join('')}</select>
     ${st?`<input class="nu ${dup.has(b.num[k])?'dup':''}" type="number" min="1" max="99" inputmode="numeric" placeholder="N°" value="${b.num[k]??''}" aria-label="Numero di maglia">`:''}</div></div>`};
   el.innerHTML=testaGara(gara,rit+(gara.manuale?'<div class="bar"><button class="btn" id="mMod">Modifica partita</button></div>':''))+
     `<div class="cont ${err.length?'ko':''}">Titolari ${nT} · Panchina ${nP} · Convocati ${nT+nP}${err.length?`<small>${err.map(esc).join(' · ')}</small>`:''}</div>
-    <div class="card">${!R.length?'<p class="muted">Prima pubblica la squadra dalla scheda Tesserati.</p>':
+    <div class="card">${R.length&&!R.some(g=>ruoli[pid(g)])?'<p class="muted">I ruoli si impostano nella scheda <a href="#rosa">Squadra</a>.</p>':''}${!R.length?'<p class="muted">Prima pubblica la squadra dalla scheda Tesserati.</p>':
       ORD_R.map(r=>{const L=R.filter(g=>(ruoli[pid(g)]||'')===r);return L.length?`<div class="gr">${RUOLI[r]}</div>${L.map(riga).join('')}`:''}).join('')}</div>
     <div class="card"><h3 style="margin-top:0">Riepilogo</h3>${elencoFormazione(x.giocatori)}${x.giocatori.length?nonConvocati(x.giocatori):''}
       <div class="bar">${x.giocatori.length?'<button class="btn" id="shc">Condividi convocati</button>':''}${nT?'<button class="btn" id="shf">Condividi formazione</button>':''}</div></div>
@@ -583,7 +588,6 @@ async function renderProssima(){
       const s=bt.dataset.s;
       if(s){if(b.stati[k]!==s){b.stati[k]=s;b.num[k]=primoLibero(b,k,s)}}else{delete b.stati[k];delete b.num[k]}
       salva();const y=scrollY;renderProssima().then(()=>scrollTo(0,y))};
-    row.querySelector('.rl').onchange=e=>{const r=ld(KR,{});e.target.value?r[k]=e.target.value:delete r[k];sv(KR,r);const y=scrollY;renderProssima().then(()=>scrollTo(0,y))};
     const nu=row.querySelector('.nu');
     if(nu)nu.onchange=e=>{const n=parseInt(e.target.value,10);if(n>=1&&n<=99){b.num[k]=n;const m=ld(KM,{});m[k]=n;sv(KM,m)}else delete b.num[k];
       salva();const y=scrollY;renderProssima().then(()=>scrollTo(0,y))};
