@@ -337,6 +337,88 @@ function renderSanzioni(){
 }
 
 
+// ---- Cifratura: squadra e prossima partita sono pubblicate cifrate con una password (AES-GCM, chiave da PBKDF2)
+const KPW='pw_condivisa_v1';
+const b64=u=>{let s='';for(const c of new Uint8Array(u))s+=String.fromCharCode(c);return btoa(s)};
+const ub64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function chiaveDa(pw,salt,it){
+  const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:it,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+}
+async function cifra(obj,pw){
+  const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),it=310000;
+  const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},await chiaveDa(pw,salt,it),new TextEncoder().encode(JSON.stringify(obj)));
+  return {v:1,it,salt:b64(salt),iv:b64(iv),ct:b64(ct)};
+}
+async function decifra(e,pw){
+  const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:ub64(e.iv)},await chiaveDa(pw,ub64(e.salt),e.it),ub64(e.ct));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+const pwSalvata=()=>{try{return localStorage.getItem(KPW)||''}catch(e){return ''}};
+/** Legge un file pubblicato: se cifrato prova a decifrarlo con la password salvata. */
+async function leggiCifrato(file,vuoto){
+  let j;try{j=await (await fetch(file,{cache:'no-store'})).json()}catch(e){return {...vuoto}}
+  if(!j||!('cifrato' in j))return {...vuoto,...j};       // vecchio formato in chiaro
+  if(!j.cifrato)return {...vuoto,nonPubblicato:true};
+  const pw=pwSalvata();
+  if(!pw)return {...vuoto,bloccato:true};
+  try{return {...vuoto,...await decifra(j.cifrato,pw)}}catch(e){return {...vuoto,bloccato:true,errata:true}}
+}
+function bloccoHtml(titolo,o){
+  return `<div class="card"><h2>${titolo}</h2>
+    <p>${o&&o.errata?'<b>La password salvata non è più valida</b> (forse è stata cambiata). ':''}Questa scheda è protetta: inserisci la password che ti ha dato chi gestisce la squadra.</p>
+    <div class="rit" style="grid-template-columns:1fr auto"><input id="pwIn" type="password" autocomplete="current-password" placeholder="Password"><button class="btn p" id="pwOk">Sblocca</button></div>
+    ${owner()?'<p class="muted" style="margin-top:8px">Sei il gestore: puoi anche impostare una password nuova nella scheda <a href="#tesserati">Tesserati</a>.</p>':''}</div>`;
+}
+function collegaBlocco(){
+  const ok=$('#pwOk');if(!ok)return;
+  const vai=async()=>{const pw=$('#pwIn').value;if(!pw)return;
+    try{localStorage.setItem(KPW,pw)}catch(e){}
+    const p2=await leggiCifrato('squadra.json',{giocatori:[]});
+    if(p2.bloccato){try{localStorage.removeItem(KPW)}catch(e){}alert('Password errata');return}
+    PUB=null;PROS=null;route()};
+  ok.onclick=vai;$('#pwIn').onkeydown=e=>{if(e.key==='Enter')vai()};
+}
+function esci(){if(confirm('Dimenticare la password su questo telefono?')){try{localStorage.removeItem(KPW)}catch(e){}PUB=null;PROS=null;route()}}
+/** Pubblica squadra e/o prossima partita cifrate con la password del gestore. */
+async function pubblicaCifrato(quale,obj,pw){
+  pw=pw||pwSalvata();
+  if(!pw){alert('Prima imposta la password per gli altri nella scheda Tesserati');location.hash='#tesserati';return false}
+  const dati={aggiornata:adessoLoc(),...obj};
+  const env=await cifra(dati,pw);
+  return quale==='squadra'?Aggiorna.pubblica('juniores-squadra.yml',{squadra:JSON.stringify({cifrato:env})})
+                          :Aggiorna.pubblica('juniores-prossima.yml',{prossima:JSON.stringify({cifrato:env})});
+}
+function adessoLoc(){const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`}
+function cardPassword(){
+  const pw=pwSalvata();
+  return `<div class="card"><h3 style="margin-top:0">Password per gli altri</h3>
+    <p class="muted">${pw?'Impostata. Squadra e Prossima partita sono pubblicate cifrate: le vede solo chi ha la password.':'Non impostata: serve per pubblicare Squadra e Prossima partita.'}</p>
+    <div class="bar"><button class="btn ${pw?'':'p'}" id="pwSet">${pw?'Cambia password':'Imposta password'}</button>${pw?'<button class="btn" id="pwShare">Condividi password</button>':''}</div></div>`;
+}
+function collegaPassword(){
+  $('#pwShare')&&($('#pwShare').onclick=()=>condividi(`Juniores ${N[ME]}: squadra e formazione\n${location.origin+location.pathname}\nPassword: ${pwSalvata()}`));
+  $('#pwSet')&&($('#pwSet').onclick=async e=>{
+    const p1=prompt('Nuova password (almeno 12 caratteri: meglio una frase, es. reno-juniores-maglia-verde)');if(p1===null)return;
+    if(p1.length<12)return alert('Troppo corta: almeno 12 caratteri');
+    const p2=prompt('Ripeti la password');if(p2!==p1)return alert('Le due password non coincidono');
+    e.target.disabled=true;e.target.textContent='Pubblico…';
+    // si ripubblica la versione già pubblicata (se leggibile), altrimenti quella preparata su questo telefono
+    if(!PUB)await caricaPub();if(!PROS)await caricaPros();
+    const sq=PUB&&!PUB.bloccato&&!PUB.nonPubblicato&&PUB.giocatori.length?PUB.giocatori:rosaLocale();
+    let pr=null;
+    if(PROS&&PROS.partita&&!PROS.bloccato)pr={partita:PROS.partita,ritrovo:PROS.ritrovo||{},modulo:PROS.modulo||'',giocatori:PROS.giocatori};
+    else{const g=prossimaGara();if(g){const b=bozza(g);if(Object.keys(b.stati).length)pr=payload(g,b)}}
+    const ok1=sq.length?await pubblicaCifrato('squadra',{giocatori:sq},p1):true;
+    const ok2=pr?await pubblicaCifrato('prossima',pr,p1):true;
+    if(ok1&&ok2){try{localStorage.setItem(KPW,p1)}catch(x){}
+      sv(KP,{f:firma(sq),t:Date.now()});if(pr)sv(KPI,{f:firmaP(pr),t:Date.now()});
+      alert('Password impostata. Tra un paio di minuti squadra e formazione saranno visibili solo con la nuova password.')}
+    else alert('GitHub non ha accettato la richiesta: riprova');
+    PUB=null;PROS=null;renderTesserati();
+  });
+}
+
 // ---- Tesserati e Squadra: dati solo su questo dispositivo (localStorage), mai pubblicati
 const KT='tesserati_v1',KS='rosa_sel_v1';
 const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
@@ -399,7 +481,7 @@ function renderTesserati(){
       <td class="t">${esc(r.nome)}</td><td>${esc(itD(r.nasc))}</td><td>${esc(r.mat)}</td><td>${esc(itD(r.scad))}</td></tr>`).join('')}
     </tbody></table></div>
     <div class="bar"><button class="btn" id="sost">Sostituisci elenco</button><button class="btn" id="canc">Cancella elenco</button></div>
-    <p class="muted">Dati salvati solo su questo dispositivo.</p></div>`;
+    <p class="muted">Dati salvati solo su questo dispositivo.</p></div>`+cardPassword();
   for(const c of el.querySelectorAll('input[type=checkbox]'))c.onchange=e=>{
     const s=new Set(ld(KS,[]));e.target.checked?s.add(e.target.dataset.m):s.delete(e.target.dataset.m);sv(KS,[...s]);
     e.target.closest('tr').classList.toggle('sel',e.target.checked);
@@ -409,6 +491,7 @@ function renderTesserati(){
   $('#tutti').onclick=()=>{sv(KS,[...new Set([...ld(KS,[]),...vis.map(r=>r.mat)])]);renderTesserati()};
   $('#nessuno').onclick=()=>{const v=new Set(vis.map(r=>r.mat));sv(KS,ld(KS,[]).filter(m=>!v.has(m)));renderTesserati()};
   $('#sost').onclick=scegliFile;
+  collegaPassword();
   collegaPubblica(renderTesserati);
   if(!PUB)caricaPub().then(()=>{if(location.hash==='#tesserati')renderTesserati()});
   $('#canc').onclick=()=>{if(confirm('Cancellare l\'elenco dei tesserati e la squadra da questo telefono?')){localStorage.removeItem(KT);localStorage.removeItem(KS);renderTesserati()}};
@@ -423,8 +506,8 @@ function rosaLocale(){
 }
 const firma=L=>JSON.stringify((L||[]).map(g=>[g.cognome,g.nome,g.anno,g.ruolo||'']));
 let PUB=null;
-async function caricaPub(){try{PUB=await (await fetch('squadra.json',{cache:'no-store'})).json()}catch(e){PUB={giocatori:[]}}
-  if(owner()&&localStorage.getItem('ruoli_v1')===null){const r={};for(const g of PUB.giocatori||[])if(g.ruolo)r[g.cognome+'|'+g.nome]=g.ruolo;sv('ruoli_v1',r)}
+async function caricaPub(){PUB=await leggiCifrato('squadra.json',{giocatori:[]});
+  if(owner()&&!PUB.bloccato&&localStorage.getItem('ruoli_v1')===null){const r={};for(const g of PUB.giocatori||[])if(g.ruolo)r[g.cognome+'|'+g.nome]=g.ruolo;sv('ruoli_v1',r)}
   return PUB}
 function bannerPubblica(){
   if(!owner()||!ld(KT,[]).length)return'';
@@ -439,9 +522,10 @@ function bannerPubblica(){
 function collegaPubblica(dopo){
   for(const b of document.querySelectorAll('[data-pub]'))b.onclick=async()=>{
     const L=rosaLocale();
-    if(!confirm(`Pubblicare la squadra (${L.length} giocatori: cognome, nome, anno e ruolo)? La vedrà chiunque apra l'app.`))return;
+    if(!pwSalvata()){alert('Prima imposta la password per gli altri (in fondo alla scheda Tesserati)');location.hash='#tesserati';return}
+    if(!confirm(`Pubblicare la squadra (${L.length} giocatori: cognome, nome, anno e ruolo)? La vedrà chi ha la password.`))return;
     b.disabled=true;b.textContent='Invio…';
-    const ok=await Aggiorna.pubblica('juniores-squadra.yml',{squadra:JSON.stringify(L)});
+    const ok=await pubblicaCifrato('squadra',{giocatori:L});
     if(ok){sv(KP,{f:firma(L),t:Date.now()})}else alert('GitHub non ha accettato la richiesta: riprova');
     dopo();
   };
@@ -449,6 +533,7 @@ function collegaPubblica(dopo){
 async function renderRosa(){
   const el=$('#rosa');
   if(!PUB){el.innerHTML='<div class="card"><h2>Squadra</h2><p class="muted">Caricamento…</p></div>';await caricaPub()}
+  if(PUB.bloccato){el.innerHTML=bannerPubblica()+bloccoHtml('Squadra',PUB);collegaBlocco();collegaPubblica(renderRosa);return}
   const R=PUB.giocatori||[];
   const dt=v=>{if(!v)return'';const [d,t]=v.split('T');const [y,m,g]=d.split('-');return `${g}/${m}/${y}${t?' alle '+t:''}`};
   el.innerHTML=bannerPubblica()+(!R.length?`<div class="card"><h2>Squadra</h2><p class="muted">La squadra non è ancora stata pubblicata.</p></div>`
@@ -460,6 +545,7 @@ async function renderRosa(){
     </tbody></table></div>${owner()?'<p class="muted">Ruoli: P portiere, D difensore, C centrocampista, A attaccante. Dopo averli cambiati, premi Pubblica squadra.</p>':''}</div>`);
   for(const sel of el.querySelectorAll('select.rl'))sel.onchange=e=>{const r=ld('ruoli_v1',{});e.target.value?r[e.target.dataset.k]=e.target.value:delete r[e.target.dataset.k];sv('ruoli_v1',r);const y=scrollY;renderRosa().then(()=>scrollTo(0,y))};
   collegaPubblica(renderRosa);
+  if(!owner()&&pwSalvata()){el.insertAdjacentHTML('beforeend','<p class="muted" style="text-align:center"><a href="#" id="esci">Esci (dimentica la password)</a></p>');$('#esci').onclick=e=>{e.preventDefault();esci()}}
 }
 
 // ---- Prossima partita: convocati e formazione (modifica solo il proprietario, pubblica per tutti)
@@ -471,7 +557,7 @@ const KB='prossima_bozza_v1',KR='ruoli_v1',KM='maglie_v1',KPI='prossima_inviata_
 const RUOLI={P:'Portieri',D:'Difensori',C:'Centrocampisti',A:'Attaccanti','':'Senza ruolo'};
 const ORD_R=['P','D','C','A',''];
 let PROS=null;
-async function caricaPros(){try{PROS=await (await fetch('prossima.json',{cache:'no-store'})).json()}catch(e){PROS={giocatori:[]}}return PROS}
+async function caricaPros(){PROS=await leggiCifrato('prossima.json',{giocatori:[]});return PROS}
 const pid=g=>g.cognome+'|'+g.nome;
 const nomeBreve=g=>`${g.cognome.toLowerCase().replace(/(^|[\s'-])\p{L}/gu,m=>m.toUpperCase())} ${g.nome}`.trim();
 const KMAN='prossima_manuale_v1';
@@ -698,6 +784,7 @@ async function renderProssima(){
   const el=$('#prossima');
   if(!PUB||!PROS){el.innerHTML='<div class="card"><h2>Prossima partita</h2><p class="muted">Caricamento…</p></div>';await Promise.all([PUB?0:caricaPub(),PROS?0:caricaPros()])}
   const gara=prossimaGara();
+  if(PUB.bloccato||(!owner()&&PROS.bloccato)){el.innerHTML=bloccoHtml('Prossima partita',PUB.bloccato?PUB:PROS);collegaBlocco();return}
   if(!owner()){ // sola lettura
     const x=PROS&&PROS.partita&&PROS.partita.d>=today?PROS:null;
     const rit=x&&(x.ritrovo.ora||x.ritrovo.luogo)?`<p>Ritrovo: <b>${esc([x.ritrovo.ora,x.ritrovo.luogo].filter(Boolean).join(' – '))}</b></p>`:'';
@@ -775,7 +862,7 @@ async function renderProssima(){
   $('#pubp')&&($('#pubp').onclick=async e=>{
     if(err.length&&!confirm('Ci sono avvisi:\n'+err.join('\n')+'\n\nPubblicare lo stesso?'))return;
     e.target.disabled=true;e.target.textContent='Invio…';
-    const ok=await Aggiorna.pubblica('juniores-prossima.yml',{prossima:JSON.stringify(x)});
+    const ok=await pubblicaCifrato('prossima',x);if(ok===false&&!pwSalvata())return;
     if(ok){sv(KPI,{f:firmaP(x),t:Date.now()});const m=ld(KM,{});for(const g of x.giocatori)if(g.num)m[pid(g)]=g.num;sv(KM,m)}
     else alert('GitHub non ha accettato la richiesta: riprova');
     renderProssima();
