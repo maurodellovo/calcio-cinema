@@ -576,6 +576,7 @@ async function renderRosa(){
 // Annate fuori quota della stagione e limite tra i titolari: da cambiare a inizio stagione
 const FUORI_QUOTA=['2006','2007'],MAX_FQ=6;
 const isFQ=g=>FUORI_QUOTA.includes(String(g.anno||''));
+const pctTag=g=>{const p=percAll(pid(g));return p==null?'':` <span class="muted" style="font-size:12px" title="Presenze agli allenamenti">${p}%</span>`};
 const tagFQ=g=>isFQ(g)?` <span class="tag fq">FQ ${esc(String(g.anno).slice(2))}</span>`:'';
 const KB='prossima_bozza_v1',KR='ruoli_v1',KM='maglie_v1',KPI='prossima_inviata_v1';
 const RUOLI={P:'Portieri',D:'Difensori',C:'Centrocampisti',A:'Attaccanti','':'Senza ruolo'};
@@ -643,16 +644,16 @@ function testaGara(p,rit){
 function nonConvocati(G){
   const c=new Set(G.map(pid));
   const L=(PUB&&PUB.giocatori||[]).filter(g=>!c.has(pid(g))).sort((a,b)=>a.cognome.localeCompare(b.cognome)||a.nome.localeCompare(b.nome));
-  return L.length?`<div class="gr">Non convocati (${L.length})</div>${L.map(g=>`<div class="muted" style="font-size:15px;padding:2px 0">${esc(nomeBreve(g))}${tagFQ(g)}</div>`).join('')}`:'';
+  return L.length?`<div class="gr">Non convocati (${L.length})</div>${L.map(g=>`<div class="muted" style="font-size:15px;padding:2px 0">${esc(nomeBreve(g))}${tagFQ(g)}${pctTag(g)}</div>`).join('')}`:'';
 }
 function elencoFormazione(G){
   const T=G.filter(g=>g.stato==='T'),P=G.filter(g=>g.stato==='P');
   const byNum=(a,b)=>(a.num||999)-(b.num||999)||a.cognome.localeCompare(b.cognome);
-  const tab=L=>`<table class="fm"><tbody>${L.sort(byNum).map(g=>`<tr><td class="n">${g.num??''}</td><td class="t">${esc(nomeBreve(g))}${tagFQ(g)}</td><td class="r">${esc(g.ruolo)}</td></tr>`).join('')}</tbody></table>`;
+  const tab=L=>`<table class="fm"><tbody>${L.sort(byNum).map(g=>`<tr><td class="n">${g.num??''}</td><td class="t">${esc(nomeBreve(g))}${tagFQ(g)}${pctTag(g)}</td><td class="r">${esc(g.ruolo)}</td></tr>`).join('')}</tbody></table>`;
   if(!G.length)return '<p class="muted">Convocati non ancora decisi.</p>';
   if(!T.length){ // solo convocati, per ruolo
     return ORD_R.map(r=>{const L=G.filter(g=>(g.ruolo||'')===r).sort((a,b)=>a.cognome.localeCompare(b.cognome));
-      return L.length?`<div class="gr">${RUOLI[r]}</div>${L.map(g=>`<div>${esc(nomeBreve(g))}${tagFQ(g)}</div>`).join('')}`:''}).join('');
+      return L.length?`<div class="gr">${RUOLI[r]}</div>${L.map(g=>`<div>${esc(nomeBreve(g))}${tagFQ(g)}${pctTag(g)}</div>`).join('')}`:''}).join('');
   }
   return `<div class="gr">Titolari (${T.length})</div>${tab(T)}${P.length?`<div class="gr">Panchina (${P.length})</div>${tab(P)}`:''}`;
 }
@@ -765,7 +766,7 @@ function campoHtml(modulo,G,modifica){
     ${M.map(([x,y,n,r],i)=>{const g=perPosto[i];
       if(!g)return modifica?`<button class="po${SEL?' tg':''}" data-posto="${i}" style="left:${x}%;top:${y}%" aria-label="Posto libero: ${RUOLO_POSTO[r]}"><span class="ma vuoto">${r}</span></button>`:'';
       const k=pid(g);
-      return `<button class="po" data-posto="${i}" data-k="${esc(k)}" style="left:${x}%;top:${y}%" ${modifica?'':'disabled'}><span class="ma${i===0?' gk':''}${isFQ(g)?' fq':''}${SEL===k?' sel':''}">${g.num??''}</span><span class="cn">${esc(cogn(g))}${g.nome?`<small>${esc(g.nome)}${modifica&&percAll(k)!=null?' · '+percAll(k)+'%':''}</small>`:''}</span></button>`}).join('')}
+      return `<button class="po" data-posto="${i}" data-k="${esc(k)}" style="left:${x}%;top:${y}%" ${modifica?'':'disabled'}><span class="ma${i===0?' gk':''}${isFQ(g)?' fq':''}${SEL===k?' sel':''}">${g.num??''}</span><span class="cn">${esc(cogn(g))}${g.nome?`<small>${esc(g.nome)}</small>`:''}</span></button>`}).join('')}
   </div>`;
 }
 /** Gettoni divisi per ruolo, con una piccola intestazione per gruppo. */
@@ -776,7 +777,7 @@ function perRuolo(L,fn){
 }
 function gettone(g,cls){
   const k=pid(g),sq=etichette(g).includes('Squalificato');
-  return `<button class="pc ${cls}${SEL===k?' sel':''}${sq?' sq':''}" data-k="${esc(k)}">${g.num?`<b>${g.num}</b>`:''}<span class="pn">${esc(cogn(g))}${g.nome?`<small>${esc(g.nome)}${percAll(k)!=null?' · '+percAll(k)+'%':''}</small>`:''}</span>${isFQ(g)?' <i>FQ</i>':''}${sq?' · squal.':''}${!sq&&etichette(g).includes('Diffidato')?' · diff.':''}</button>`;
+  return `<button class="pc ${cls}${SEL===k?' sel':''}${sq?' sq':''}" data-k="${esc(k)}">${g.num?`<b>${g.num}</b>`:''}<span class="pn">${esc(cogn(g))}${g.nome?`<small>${esc(g.nome)}</small>`:''}</span>${isFQ(g)?' <i>FQ</i>':''}${sq?' · squal.':''}${!sq&&etichette(g).includes('Diffidato')?' · diff.':''}</button>`;
 }
 /** Sposta il giocatore selezionato verso una destinazione: {posto:i} | {zona:'P'|'N'} | {k: altro giocatore}. */
 function sposta(b,a,dest){
@@ -806,7 +807,7 @@ function sposta(b,a,dest){
 }
 async function renderProssima(){
   const el=$('#prossima');
-  if(!PUB||!PROS){el.innerHTML='<div class="card"><h2>Prossima partita</h2><p class="muted">Caricamento…</p></div>';await Promise.all([PUB?0:caricaPub(),PROS?0:caricaPros()])}
+  if(!PUB||!PROS){el.innerHTML='<div class="card"><h2>Prossima partita</h2><p class="muted">Caricamento…</p></div>';await Promise.all([PUB?0:caricaPub(),PROS?0:caricaPros(),ALL?0:caricaAll()])}
   const gara=prossimaGara();
   if(PUB.bloccato||(!owner()&&PROS.bloccato)){el.innerHTML=bloccoHtml('Prossima partita',PUB.bloccato?PUB:PROS);collegaBlocco();return}
   if(!owner()){ // sola lettura
@@ -845,7 +846,7 @@ async function renderProssima(){
       <div class="zona${SEL?' tg':''}" data-zona="N"><div class="zt"><span>Non convocati</span><span>${nonc.length}</span></div>${perRuolo(nonc,g=>gettone({...g,num:null},'nc'))}
       ${R.length&&!R.some(g=>ruoli[pid(g)])?'<p class="muted" style="margin-top:8px">I ruoli si impostano nella scheda <a href="#rosa">Squadra</a>.</p>':''}</div>
     </div>
-    <div class="card"><h3 style="margin-top:0">Riepilogo</h3>${elencoFormazione(x.giocatori)}${x.giocatori.length?nonConvocati(x.giocatori):''}
+    <div class="card"><h3 style="margin-top:0">Riepilogo</h3>${ALL&&!ALL.nonPubblicato||ld(KA,null)?'<p class="muted" style="margin-top:-6px">La percentuale accanto ai nomi indica le presenze agli allenamenti.</p>':''}${elencoFormazione(x.giocatori)}${x.giocatori.length?nonConvocati(x.giocatori):''}
       <div class="bar">${x.giocatori.length?'<button class="btn" id="shc">Condividi convocati</button>':''}${nT?'<button class="btn" id="shf">Condividi formazione</button>':''}</div></div>
     ${pubOk?(PROS&&PROS.partita?'<p class="muted">Pubblicata: gli altri vedono questa versione.</p>':''):
       inCorso?'<div class="card next"><b>Pubblicazione in corso…</b><p class="muted">Tra un paio di minuti la vedranno tutti.</p></div>':
