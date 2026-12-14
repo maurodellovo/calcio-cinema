@@ -923,7 +923,7 @@ function sedute(a){ // date con almeno un dato, non annullate, dalla più recent
 function statsAll(a,k,daData){
   let p=0,r=0,g=0,as=0;const ult=[];
   for(const d of sedute(a)){if(daData&&d<daData)continue;const c=statoDi(a,d,k);if(!c)continue;
-    if(c==='S')p++;else if(c==='R')r++;else if(c==='G')g++;else as++;if(ult.length<5)ult.push(c)}
+    if(c==='S')p++;else if(c==='R')r++;else if(c==='G')g++;else as++;if(ult.length<3)ult.push(c)}
   const tot=p+r+g+as;return {p,r,g,a:as,tot,perc:tot?Math.round((p+r)/tot*100):null,ult};
 }
 function percAll(k){ // per la Prossima partita
