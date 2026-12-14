@@ -944,8 +944,8 @@ function pallinoA(c){return c?`<span class="sa s${c}">${STATI_A[c].t}</span>`:'<
 function tabellaStats(a,R){
   const mese=unMeseFa();
   const righe=R.map(g=>({g,s:statsAll(a,pid(g)),m:statsAll(a,pid(g),mese)})).sort((x,y)=>(y.s.perc??-1)-(x.s.perc??-1)||x.g.cognome.localeCompare(y.g.cognome));
-  return `<table class="cls st"><thead><tr><th class="t">Giocatore</th><th>Ult. 6</th><th>Stag.</th><th>Mese</th><th>Ultime</th></tr></thead><tbody>
-  ${righe.map(({g,s,m})=>`<tr><td class="t">${esc(cogn(g))} <small class="muted">${esc(g.nome)}</small></td><td><b>${ult6(a,pid(g)).n}/${ult6(a,pid(g)).di}</b></td><td>${s.perc??'–'}${s.perc!=null?'%':''}</td><td>${m.perc??'–'}${m.perc!=null?'%':''}</td><td style="white-space:nowrap">${s.ult.slice().reverse().map(pallinoA).join('')}</td></tr>`).join('')}
+  return `<table class="cls st"><thead><tr><th class="t">Giocatore</th><th>Stag.</th><th>Mese</th><th>Ult. 6</th><th>Ultime</th></tr></thead><tbody>
+  ${righe.map(({g,s,m})=>`<tr><td class="t">${esc(cogn(g))} <small class="muted">${esc(g.nome)}</small></td><td><b>${s.perc??'–'}${s.perc!=null?'%':''}</b></td><td>${m.perc??'–'}${m.perc!=null?'%':''}</td><td>${ult6(a,pid(g)).n}/${ult6(a,pid(g)).di}</td><td style="white-space:nowrap">${s.ult.slice().reverse().map(pallinoA).join('')}</td></tr>`).join('')}
   </tbody></table><p class="muted">Ult. 6 = allenamenti fatti (anche in ritardo) nelle ultime 6 sedute della squadra. Percentuale = presenze sulle sedute in cui il giocatore è segnato. Giustificati e assenti contano come non presenti.</p>`;
 }
 async function renderAllenamenti(){
