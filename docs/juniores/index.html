@@ -128,13 +128,14 @@ td.pt{font-weight:700;font-size:17px}
 .cont small{display:block;width:100%;color:var(--red);font-weight:500;font-size:13px}
 .gio{display:grid;grid-template-columns:1fr auto;gap:6px 8px;padding:10px 0;border-top:1px solid var(--line);align-items:center}
 .gio .nm{font-size:15px}.gio .nm b{font-weight:700}
-.gio .ctl{display:flex;gap:6px;align-items:center;grid-column:1/-1;flex-wrap:wrap}
+.gio .ctl{display:flex;gap:6px;align-items:center;flex-wrap:nowrap;justify-content:flex-end}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
-.seg button{font:inherit;font-size:13px;font-weight:600;border:0;background:transparent;color:inherit;padding:7px 11px;cursor:pointer}
+.seg button{font:inherit;font-size:15px;font-weight:700;border:0;background:transparent;color:inherit;width:38px;height:36px;padding:0;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--pitch);color:#fff}
 .seg button.p[aria-pressed=true]{background:#5b6b63}
+.seg button[data-s=""][aria-pressed=true]{background:color-mix(in srgb,var(--mut) 30%,transparent);color:inherit}
 .rl{font:inherit;font-size:13px;padding:6px 4px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:inherit}
-.nu{font:inherit;font-size:15px;width:56px;padding:6px 6px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:inherit;text-align:center}
+.nu{font:inherit;font-size:15px;width:48px;height:36px;box-sizing:border-box;padding:6px 6px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:inherit;text-align:center}
 .nu.dup{border-color:var(--red);color:var(--red)}
 .ga{display:flex;justify-content:space-between;align-items:center;background:var(--pitch);color:#fff;font-weight:800;font-size:15px;letter-spacing:.06em;text-transform:uppercase;padding:9px 12px;border-radius:10px;margin:16px -4px 2px}
 .ga:first-child{margin-top:4px}.ga span{font-weight:600;opacity:.85}
@@ -576,9 +577,9 @@ async function renderProssima(){
   const inv=ld(KPI,null),inCorso=!pubOk&&inv&&inv.f===firmaP(x)&&Date.now()-inv.t<5*60000;
   const rit=`<div class="rit"><input id="ro" type="time" value="${esc(b.ritrovo.ora)}" aria-label="Ora del ritrovo"><input id="rl" placeholder="Luogo del ritrovo" value="${esc(b.ritrovo.luogo)}"></div>`;
   const riga=g=>{const k=pid(g),st=b.stati[k]||'';return `<div class="gio" data-k="${esc(k)}">
-    <div class="nm" style="grid-column:1/-1"><b>${esc(g.cognome)}</b> ${esc(g.nome)}${tagFQ(g)} ${etichette(g)}</div>
-    <div class="ctl"><span class="seg"><button data-s="" aria-pressed="${!st}">–</button><button class="p" data-s="P" aria-pressed="${st==='P'}">Panchina</button><button data-s="T" aria-pressed="${st==='T'}">Titolare</button></span>
-    ${st?`<input class="nu ${dup.has(b.num[k])?'dup':''}" type="number" min="1" max="99" inputmode="numeric" placeholder="N°" value="${b.num[k]??''}" aria-label="Numero di maglia">`:''}</div></div>`};
+    <div class="nm"><b>${esc(g.cognome)}</b> ${esc(g.nome)}${tagFQ(g)} ${etichette(g)}</div>
+    <div class="ctl"><span class="seg"><button data-s="" aria-pressed="${!st}" aria-label="Non convocato">–</button><button class="p" data-s="P" aria-pressed="${st==='P'}" aria-label="Panchina">P</button><button data-s="T" aria-pressed="${st==='T'}" aria-label="Titolare">T</button></span>
+    ${st?`<input class="nu ${dup.has(b.num[k])?'dup':''}" type="number" min="1" max="99" inputmode="numeric" placeholder="N°" value="${b.num[k]??''}" aria-label="Numero di maglia">`:'<span style="width:48px;flex:none"></span>'}</div></div>`};
   el.innerHTML=testaGara(gara,rit+(gara.manuale?'<div class="bar"><button class="btn" id="mMod">Modifica partita</button></div>':''))+
     `<div class="cont ${err.length?'ko':''}"><span>Titolari ${nT}</span><span>Panchina ${nP}</span><span>Convocati ${nT+nP}</span><span>FQ titolari ${x.giocatori.filter(g=>g.stato==='T'&&isFQ(g)).length}/${MAX_FQ}</span>${err.length?`<small>${err.map(esc).join(' · ')}</small>`:''}</div>
     <div class="card">${R.length&&!R.some(g=>ruoli[pid(g)])?'<p class="muted">I ruoli si impostano nella scheda <a href="#rosa">Squadra</a>.</p>':''}${!R.length?'<p class="muted">Prima pubblica la squadra dalla scheda Tesserati.</p>':
