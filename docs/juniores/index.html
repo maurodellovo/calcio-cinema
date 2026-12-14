@@ -122,6 +122,8 @@ td.pt{font-weight:700;font-size:17px}
 .btn{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);background:var(--card);color:inherit;border-radius:999px;padding:8px 14px;cursor:pointer}
 .btn.p{background:var(--pitch);color:#fff;border-color:var(--pitch)}
 .cont{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:12px;font-weight:600;font-size:15px}
+.tag.fq{background:#f08c00;color:#fff}
+.cont span{white-space:nowrap}
 .cont.ko{border-color:var(--red)}
 .cont small{display:block;width:100%;color:var(--red);font-weight:500;font-size:13px}
 .gio{display:grid;grid-template-columns:1fr auto;gap:6px 8px;padding:10px 0;border-top:1px solid var(--line);align-items:center}
@@ -418,6 +420,10 @@ async function renderRosa(){
 }
 
 // ---- Prossima partita: convocati e formazione (modifica solo il proprietario, pubblica per tutti)
+// Annate fuori quota della stagione e limite tra i titolari: da cambiare a inizio stagione
+const FUORI_QUOTA=['2006','2007'],MAX_FQ=6;
+const isFQ=g=>FUORI_QUOTA.includes(String(g.anno||''));
+const tagFQ=g=>isFQ(g)?` <span class="tag fq">FQ ${esc(String(g.anno).slice(2))}</span>`:'';
 const KB='prossima_bozza_v1',KR='ruoli_v1',KM='maglie_v1',KPI='prossima_inviata_v1';
 const RUOLI={P:'Portieri',D:'Difensori',C:'Centrocampisti',A:'Attaccanti','':'Senza ruolo'};
 const ORD_R=['P','D','C','A',''];
@@ -490,7 +496,7 @@ function bozza(gara){
 }
 function payload(gara,b){
   const ruoli=ld(KR,{});
-  const giocatori=(PUB.giocatori||[]).filter(g=>b.stati[pid(g)]).map(g=>({cognome:g.cognome,nome:g.nome,
+  const giocatori=(PUB.giocatori||[]).filter(g=>b.stati[pid(g)]).map(g=>({cognome:g.cognome,nome:g.nome,anno:g.anno||'',
     ruolo:ruoli[pid(g)]||'',stato:b.stati[pid(g)],num:b.num[pid(g)]||null}));
   return {partita:{g:gara.g,d:gara.d,o:gara.o||'',h:gara.h,a:gara.a},ritrovo:{ora:b.ritrovo.ora||'',luogo:b.ritrovo.luogo||''},giocatori};
 }
@@ -506,16 +512,16 @@ function testaGara(p,rit){
 function nonConvocati(G){
   const c=new Set(G.map(pid));
   const L=(PUB&&PUB.giocatori||[]).filter(g=>!c.has(pid(g))).sort((a,b)=>a.cognome.localeCompare(b.cognome)||a.nome.localeCompare(b.nome));
-  return L.length?`<div class="gr">Non convocati (${L.length})</div>${L.map(g=>`<div class="muted" style="font-size:15px;padding:2px 0">${esc(nomeBreve(g))}</div>`).join('')}`:'';
+  return L.length?`<div class="gr">Non convocati (${L.length})</div>${L.map(g=>`<div class="muted" style="font-size:15px;padding:2px 0">${esc(nomeBreve(g))}${tagFQ(g)}</div>`).join('')}`:'';
 }
 function elencoFormazione(G){
   const T=G.filter(g=>g.stato==='T'),P=G.filter(g=>g.stato==='P');
   const byNum=(a,b)=>(a.num||999)-(b.num||999)||a.cognome.localeCompare(b.cognome);
-  const tab=L=>`<table class="fm"><tbody>${L.sort(byNum).map(g=>`<tr><td class="n">${g.num??''}</td><td class="t">${esc(nomeBreve(g))}</td><td class="r">${esc(g.ruolo)}</td></tr>`).join('')}</tbody></table>`;
+  const tab=L=>`<table class="fm"><tbody>${L.sort(byNum).map(g=>`<tr><td class="n">${g.num??''}</td><td class="t">${esc(nomeBreve(g))}${tagFQ(g)}</td><td class="r">${esc(g.ruolo)}</td></tr>`).join('')}</tbody></table>`;
   if(!G.length)return '<p class="muted">Convocati non ancora decisi.</p>';
   if(!T.length){ // solo convocati, per ruolo
     return ORD_R.map(r=>{const L=G.filter(g=>(g.ruolo||'')===r).sort((a,b)=>a.cognome.localeCompare(b.cognome));
-      return L.length?`<div class="gr">${RUOLI[r]}</div>${L.map(g=>`<div>${esc(nomeBreve(g))}</div>`).join('')}`:''}).join('');
+      return L.length?`<div class="gr">${RUOLI[r]}</div>${L.map(g=>`<div>${esc(nomeBreve(g))}${tagFQ(g)}</div>`).join('')}`:''}).join('');
   }
   return `<div class="gr">Titolari (${T.length})</div>${tab(T)}${P.length?`<div class="gr">Panchina (${P.length})</div>${tab(P)}`:''}`;
 }
@@ -523,9 +529,9 @@ function testi(x){
   const p=x.partita,G=x.giocatori;
   const testa=`${N[p.h]||p.h} – ${N[p.a]||p.a}\n${fdl(p.d)}${p.o?' ore '+p.o:''}`+(x.ritrovo.ora||x.ritrovo.luogo?`\nRitrovo: ${[x.ritrovo.ora,x.ritrovo.luogo].filter(Boolean).join(' – ')}`:'');
   const conv=`⚽ Convocati ${N[ME]}\n${testa}\n`+ORD_R.map(r=>{const L=G.filter(g=>(g.ruolo||'')===r).sort((a,b)=>a.cognome.localeCompare(b.cognome));
-    return L.length?`\n${RUOLI[r]}:\n`+L.map(g=>'• '+nomeBreve(g)).join('\n'):''}).join('');
+    return L.length?`\n${RUOLI[r]}:\n`+L.map(g=>'• '+nomeBreve(g)+(isFQ(g)?' (FQ)':'')).join('\n'):''}).join('');
   const byNum=(a,b)=>(a.num||999)-(b.num||999);
-  const riga=g=>`${g.num??'–'}  ${nomeBreve(g)}`;
+  const riga=g=>`${g.num??'–'}  ${nomeBreve(g)}${isFQ(g)?' (FQ)':''}`;
   const form=`⚽ Formazione ${N[ME]}\n${testa}\n\nTitolari:\n`+G.filter(g=>g.stato==='T').sort(byNum).map(riga).join('\n')+
     `\n\nPanchina:\n`+G.filter(g=>g.stato==='P').sort(byNum).map(riga).join('\n');
   return {conv,form};
@@ -537,6 +543,7 @@ async function condividi(t){
 function controlli(G){
   const T=G.filter(g=>g.stato==='T'),err=[];
   if(T.length&&T.length!==11)err.push(`I titolari sono ${T.length}, non 11`);
+  const fq=T.filter(isFQ).length;if(fq>MAX_FQ)err.push(`Fuori quota titolari: ${fq}, massimo ${MAX_FQ}`);
   if(T.length===11&&!T.some(g=>g.ruolo==='P'))err.push('Tra i titolari non c\'è un portiere');
   const nums=G.map(g=>g.num).filter(Boolean),dup=nums.filter((n,i)=>nums.indexOf(n)!==i);
   if(dup.length)err.push('Numeri doppi: '+[...new Set(dup)].join(', '));
@@ -565,11 +572,11 @@ async function renderProssima(){
   const inv=ld(KPI,null),inCorso=!pubOk&&inv&&inv.f===firmaP(x)&&Date.now()-inv.t<5*60000;
   const rit=`<div class="rit"><input id="ro" type="time" value="${esc(b.ritrovo.ora)}" aria-label="Ora del ritrovo"><input id="rl" placeholder="Luogo del ritrovo" value="${esc(b.ritrovo.luogo)}"></div>`;
   const riga=g=>{const k=pid(g),st=b.stati[k]||'';return `<div class="gio" data-k="${esc(k)}">
-    <div class="nm"><b>${esc(g.cognome)}</b> ${esc(g.nome)} ${etichette(g)}</div><div class="muted">${esc(g.anno||'')}</div>
+    <div class="nm" style="grid-column:1/-1"><b>${esc(g.cognome)}</b> ${esc(g.nome)}${tagFQ(g)} ${etichette(g)}</div>
     <div class="ctl"><span class="seg"><button data-s="" aria-pressed="${!st}">–</button><button class="p" data-s="P" aria-pressed="${st==='P'}">Panchina</button><button data-s="T" aria-pressed="${st==='T'}">Titolare</button></span>
     ${st?`<input class="nu ${dup.has(b.num[k])?'dup':''}" type="number" min="1" max="99" inputmode="numeric" placeholder="N°" value="${b.num[k]??''}" aria-label="Numero di maglia">`:''}</div></div>`};
   el.innerHTML=testaGara(gara,rit+(gara.manuale?'<div class="bar"><button class="btn" id="mMod">Modifica partita</button></div>':''))+
-    `<div class="cont ${err.length?'ko':''}">Titolari ${nT} · Panchina ${nP} · Convocati ${nT+nP}${err.length?`<small>${err.map(esc).join(' · ')}</small>`:''}</div>
+    `<div class="cont ${err.length?'ko':''}"><span>Titolari ${nT}</span><span>Panchina ${nP}</span><span>Convocati ${nT+nP}</span><span>FQ titolari ${x.giocatori.filter(g=>g.stato==='T'&&isFQ(g)).length}/${MAX_FQ}</span>${err.length?`<small>${err.map(esc).join(' · ')}</small>`:''}</div>
     <div class="card">${R.length&&!R.some(g=>ruoli[pid(g)])?'<p class="muted">I ruoli si impostano nella scheda <a href="#rosa">Squadra</a>.</p>':''}${!R.length?'<p class="muted">Prima pubblica la squadra dalla scheda Tesserati.</p>':
       ORD_R.map(r=>{const L=R.filter(g=>(ruoli[pid(g)]||'')===r);return L.length?`<div class="gr">${RUOLI[r]}</div>${L.map(riga).join('')}`:''}).join('')}</div>
     <div class="card"><h3 style="margin-top:0">Riepilogo</h3>${elencoFormazione(x.giocatori)}${x.giocatori.length?nonConvocati(x.giocatori):''}

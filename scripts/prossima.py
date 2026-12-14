@@ -38,7 +38,10 @@ for g in gioc:
         sys.exit("Stato o ruolo non valido")
     if num not in (None, "") and not (isinstance(num, int) and 1 <= num <= 99):
         sys.exit(f"Numero di maglia non valido: {num!r}")
-    out_g.append({"cognome": testo(g.get("cognome"), 60, False), "nome": testo(g.get("nome"), 60),
+    anno = str(g.get("anno") or "")
+    if anno and not re.fullmatch(r"(19|20)\d\d", anno):
+        sys.exit(f"Anno non valido: {anno!r}")
+    out_g.append({"cognome": testo(g.get("cognome"), 60, False), "nome": testo(g.get("nome"), 60), "anno": anno,
                   "ruolo": ruolo, "stato": stato, "num": num if num not in ("",) else None})
 out = {"aggiornata": adesso(), "partita": partita, "ritrovo": ritrovo, "giocatori": out_g}
 with open("../docs/juniores/prossima.json", "w", encoding="utf-8") as f:
