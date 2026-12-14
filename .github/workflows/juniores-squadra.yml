@@ -1,0 +1,50 @@
+name: Juniores - pubblica squadra
+
+# Avviato dal pulsante "Pubblica squadra" della scheda Tesserati (solo sul telefono del proprietario).
+on:
+  workflow_dispatch:
+    inputs:
+      squadra:
+        description: "Elenco JSON: [{cognome, nome, anno}]"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dati
+  cancel-in-progress: false
+
+jobs:
+  pubblica:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Scrivi la squadra
+        working-directory: scripts
+        env:
+          SQUADRA: ${{ inputs.squadra }}
+        run: python squadra.py
+
+      - name: Salva
+        env:
+          SQUADRA: ${{ inputs.squadra }}
+        run: |
+          git config user.name "aggiornamento-automatico"
+          git config user.email "actions@users.noreply.github.com"
+          for tentativo in 1 2 3; do
+            git add docs/juniores/squadra.json
+            if git diff --cached --quiet; then echo "Nessuna modifica"; exit 0; fi
+            git commit -q -m "Squadra Juniores aggiornata"
+            if git pull --rebase -q && git push -q; then echo "Salvato"; exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            git fetch -q origin main && git reset -q --hard origin/main
+            (cd scripts && python squadra.py)
+            sleep $((tentativo * 5))
+          done
+          exit 1

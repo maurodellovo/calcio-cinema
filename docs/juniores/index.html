@@ -10,6 +10,7 @@
 <meta name="application-name" content="Juniores">
 <meta name="theme-color" content="#0f5132">
 <title>Juniores</title>
+<meta name="robots" content="noindex,nofollow">
 <meta name="claude:search" content="App per seguire il campionato Juniores Under 19 provinciale di Ferrara, girone A: classifica calcolata dai risultati, calendario e risultati per giornata, squalifiche, diffidati, ammonizioni e multe del Giudice Sportivo. Schede a tab su fondo verde campo, pensata per il telefono, con un riepilogo dedicato a una squadra.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -34,6 +35,7 @@ header .sub{font-size:14px;opacity:.85}
 header h1{font-size:clamp(34px,8vw,48px);margin:4px 0 14px}
 nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 nav a{flex:none;color:#fff;text-decoration:none;padding:12px 14px;min-height:44px;font-weight:600;font-size:15px;border-bottom:4px solid transparent;opacity:.8}
+nav a[hidden]{display:none}
 nav a[aria-current=page]{border-color:var(--acc);opacity:1}
 </style>
 <header>
@@ -47,7 +49,7 @@ nav a[aria-current=page]{border-color:var(--acc);opacity:1}
       <a href="#classifica">Classifica</a>
       <a href="#partite">Partite</a>
       <a href="#sanzioni">Sanzioni</a>
-      <a href="#tesserati">Tesserati</a>
+      <a href="#tesserati" id="navTess" hidden>Tesserati</a>
     </nav>
   </div>
 </header>
@@ -309,6 +311,11 @@ function scegliFile(){
   i.onchange=async()=>{if(!i.files[0])return;try{const n=await importa(i.files[0]);alert(`Importati ${n} tesserati`);renderTesserati()}catch(e){alert(e.message)}};
   i.click();
 }
+function aggiornaBanner(){
+  const el=$('#tesserati'),vecchio=el.querySelector('.card.next'),nuovo=bannerPubblica();
+  if(vecchio)vecchio.remove();
+  if(nuovo){el.insertAdjacentHTML('afterbegin',nuovo);collegaPubblica(renderTesserati)}
+}
 function renderTesserati(){
   const T=ld(KT,[]),S=new Set(ld(KS,[]));
   const el=$('#tesserati');
@@ -318,8 +325,8 @@ function renderTesserati(){
     <p class="muted">I dati restano solo su questo telefono, in questo browser: non vengono caricati su GitHub né condivisi. Codice fiscale e status non vengono salvati.</p></div>`;
     $('#imp').onclick=scegliFile;return}
   const vis=T.filter(r=>!tq||r.nome.toLowerCase().includes(tq.toLowerCase()));
-  el.innerHTML=`<div class="card"><h2>Tesserati</h2>
-    <p class="muted">${T.length} tesserati · ${S.size} in squadra. Spunta chi va nella scheda Squadra.</p>
+  el.innerHTML=bannerPubblica()+`<div class="card"><h2>Tesserati</h2>
+    <p class="muted" id="cnt">${T.length} tesserati · ${S.size} in squadra. Spunta chi va nella scheda Squadra.</p>
     <input id="tq" type="search" placeholder="Cerca per nome" value="${esc(tq)}" style="width:100%;font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:inherit;margin-top:8px">
     <div class="bar"><button class="btn" id="tutti">Seleziona tutti</button><button class="btn" id="nessuno">Nessuno</button></div>
     <div class="scroll"><table class="tess"><thead><tr><th></th><th class="t">Cognome e nome</th><th>Nascita</th><th>Matricola</th><th>Scadenza</th></tr></thead><tbody>
@@ -331,27 +338,64 @@ function renderTesserati(){
   for(const c of el.querySelectorAll('input[type=checkbox]'))c.onchange=e=>{
     const s=new Set(ld(KS,[]));e.target.checked?s.add(e.target.dataset.m):s.delete(e.target.dataset.m);sv(KS,[...s]);
     e.target.closest('tr').classList.toggle('sel',e.target.checked);
-    el.querySelector('.muted').textContent=`${T.length} tesserati · ${s.size} in squadra. Spunta chi va nella scheda Squadra.`};
+    $('#cnt').textContent=`${T.length} tesserati · ${s.size} in squadra. Spunta chi va nella scheda Squadra.`;
+    aggiornaBanner()};
   $('#tq').oninput=e=>{tq=e.target.value;const p=e.target.selectionStart;renderTesserati();const j=$('#tq');j.focus();j.setSelectionRange(p,p)};
   $('#tutti').onclick=()=>{sv(KS,[...new Set([...ld(KS,[]),...vis.map(r=>r.mat)])]);renderTesserati()};
   $('#nessuno').onclick=()=>{const v=new Set(vis.map(r=>r.mat));sv(KS,ld(KS,[]).filter(m=>!v.has(m)));renderTesserati()};
   $('#sost').onclick=scegliFile;
+  collegaPubblica(renderTesserati);
+  if(!PUB)caricaPub().then(()=>{if(location.hash==='#tesserati')renderTesserati()});
   $('#canc').onclick=()=>{if(confirm('Cancellare l\'elenco dei tesserati e la squadra da questo telefono?')){localStorage.removeItem(KT);localStorage.removeItem(KS);renderTesserati()}};
 }
-function renderRosa(){
+const owner=()=>!!(window.Aggiorna&&Aggiorna.proprietario());
+const KP='rosa_inviata_v1';
+function rosaLocale(){
   const T=ld(KT,[]),S=new Set(ld(KS,[]));
-  const R=T.filter(r=>S.has(r.mat)).map(r=>({...divNome(r.nome),anno:(r.nasc||'').slice(0,4)}))
-    .sort((a,b)=>a.cognome.localeCompare(b.cognome,'it')||a.nome.localeCompare(b.nome,'it'));
-  $('#rosa').innerHTML=!R.length?`<div class="card"><h2>Squadra</h2><p class="muted">Nessun giocatore. ${T.length?'Spuntali':'Importa l\'elenco e spunta i giocatori'} nella scheda <a href="#tesserati">Tesserati</a>.</p></div>`
-   :`<div class="card"><h2>Squadra</h2><p class="muted">${R.length} giocatori</p>
+  return T.filter(r=>S.has(r.mat)).map(r=>({...divNome(r.nome),anno:(r.nasc||'').slice(0,4)}))
+    .sort((a,b)=>a.cognome.localeCompare(b.cognome)||a.nome.localeCompare(b.nome));
+}
+const firma=L=>JSON.stringify((L||[]).map(g=>[g.cognome,g.nome,g.anno]));
+let PUB=null;
+async function caricaPub(){try{PUB=await (await fetch('squadra.json',{cache:'no-store'})).json()}catch(e){PUB={giocatori:[]}}return PUB}
+function bannerPubblica(){
+  if(!owner()||!ld(KT,[]).length)return'';
+  const L=rosaLocale();
+  if(PUB&&firma(PUB.giocatori)===firma(L))return'';
+  const inv=ld(KP,null);
+  if(inv&&inv.f===firma(L)&&Date.now()-inv.t<5*60000)
+    return `<div class="card next"><b>Pubblicazione in corso…</b><p class="muted">Tra un paio di minuti la squadra sarà visibile a tutti. Ricarica la pagina per controllare.</p></div>`;
+  return `<div class="card next"><b>Modifiche non ancora pubblicate</b><p class="muted">Gli altri vedono ancora la squadra precedente (${PUB?PUB.giocatori.length:0} giocatori). La tua: ${L.length} giocatori.</p>
+    <div class="bar"><button class="btn p" data-pub>Pubblica squadra</button></div></div>`;
+}
+function collegaPubblica(dopo){
+  for(const b of document.querySelectorAll('[data-pub]'))b.onclick=async()=>{
+    const L=rosaLocale();
+    if(!confirm(`Pubblicare la squadra (${L.length} giocatori: cognome, nome e anno)? La vedrà chiunque apra l'app.`))return;
+    b.disabled=true;b.textContent='Invio…';
+    const ok=await Aggiorna.pubblica('juniores-squadra.yml',{squadra:JSON.stringify(L)});
+    if(ok){sv(KP,{f:firma(L),t:Date.now()})}else alert('GitHub non ha accettato la richiesta: riprova');
+    dopo();
+  };
+}
+async function renderRosa(){
+  const el=$('#rosa');
+  if(!PUB){el.innerHTML='<div class="card"><h2>Squadra</h2><p class="muted">Caricamento…</p></div>';await caricaPub()}
+  const R=PUB.giocatori||[];
+  const dt=v=>{if(!v)return'';const [d,t]=v.split('T');const [y,m,g]=d.split('-');return `${g}/${m}/${y}${t?' alle '+t:''}`};
+  el.innerHTML=bannerPubblica()+(!R.length?`<div class="card"><h2>Squadra</h2><p class="muted">La squadra non è ancora stata pubblicata.</p></div>`
+   :`<div class="card"><h2>Squadra</h2><p class="muted">${R.length} giocatori${PUB.aggiornata?' · aggiornata il '+esc(dt(PUB.aggiornata)):''}</p>
     <div class="scroll"><table class="rosa"><thead><tr><th class="t">Cognome</th><th class="t">Nome</th><th>Anno</th></tr></thead><tbody>
     ${R.map(r=>`<tr><td class="t"><b>${esc(r.cognome)}</b></td><td class="t">${esc(r.nome)}</td><td class="n">${esc(r.anno)}</td></tr>`).join('')}
-    </tbody></table></div></div>`;
+    </tbody></table></div></div>`);
+  collegaPubblica(renderRosa);
 }
 
 const views=['squadra','rosa','classifica','partite','sanzioni','tesserati'];
 function route(){
-  const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'squadra';
+  $('#navTess').hidden=!owner();
+  let v=views.includes(location.hash.slice(1))?location.hash.slice(1):'squadra';
+  if(v==='tesserati'&&!owner())v='squadra';
   for(const id of views)$('#'+id).hidden=id!==v;
   for(const a of document.querySelectorAll('nav a')){if(a.hash==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
   ({squadra:renderSquadra,rosa:renderRosa,classifica:renderClassifica,partite:renderPartite,sanzioni:renderSanzioni,tesserati:renderTesserati})[v]();

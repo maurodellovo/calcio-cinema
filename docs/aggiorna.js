@@ -104,5 +104,18 @@
     }, 900); });
     ["pointerup", "pointerleave"].forEach(e => b.addEventListener(e, () => clearTimeout(t)));
   }
-  window.Aggiorna = { init };
+  /** Avvia un workflow con dei parametri (es. pubblica squadra). Risolve true se GitHub l'ha accettato. */
+  function pubblica(wf, inputs) {
+    return new Promise(ok => {
+      const vai = async () => {
+        const r = await gh(`${API}/${wf}/dispatches`, { method: "POST", body: JSON.stringify({ ref: "main", inputs }) });
+        if (r.status === 401 || r.status === 403) { salva(""); return chiediToken(vai); }
+        ok(r.ok);
+      };
+      if (!leggi()) chiediToken(vai); else vai();
+    });
+  }
+  /** Questo browser ha il token, quindi è del proprietario. */
+  const proprietario = () => !!leggi();
+  window.Aggiorna = { init, pubblica, proprietario };
 })();
