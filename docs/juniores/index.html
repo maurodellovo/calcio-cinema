@@ -601,6 +601,13 @@ function disponi(b){
       b.posti[k]=posti[k]}
   }
   for(const k of Object.keys(b.posti))if(b.stati[k]!=='T')delete b.posti[k];
+  // panchina: numeri dal 12 nell'ordine in cui si vedono (per ruolo, poi cognome), saltando quelli dei titolari
+  const usatiT=new Set(Object.keys(b.stati).filter(k=>b.stati[k]==='T').map(k=>b.num[k]));
+  const ordPanc=k=>[ORD_R.indexOf(ruoloDi(k)),k];
+  let n=12;
+  for(const k of Object.keys(b.stati).filter(k=>b.stati[k]==='P').sort((a,c)=>{const x=ordPanc(a),y=ordPanc(c);return x[0]-y[0]||x[1].localeCompare(y[1])})){
+    while(usatiT.has(n))n++;b.num[k]=n++;
+  }
 }
 function bozza(gara){
   let b=ld(KB,null);
@@ -705,7 +712,7 @@ async function renderProssima(){
   const inv=ld(KPI,null),inCorso=!pubOk&&inv&&inv.f===firmaP(x)&&Date.now()-inv.t<5*60000;
   const rit=`<div class="rit"><input id="ro" type="time" value="${esc(b.ritrovo.ora)}" aria-label="Ora del ritrovo"><input id="rl" placeholder="Luogo del ritrovo" value="${esc(b.ritrovo.luogo)}"></div>`;
   const conRuolo=g=>({...g,ruolo:ruoli[pid(g)]||'',num:b.num[pid(g)]||null});
-  const panc=x.giocatori.filter(g=>g.stato==='P').sort((a,c)=>(a.num||99)-(c.num||99));
+  const panc=x.giocatori.filter(g=>g.stato==='P').sort((a,c)=>(a.num||99)-(c.num||99)); // l'ordine per numero coincide con quello per ruolo e cognome
   const conv=new Set(x.giocatori.map(pid));
   const nonc=R.filter(g=>!conv.has(pid(g))).map(conRuolo).sort((a,c)=>ORD_R.indexOf(a.ruolo)-ORD_R.indexOf(c.ruolo)||a.cognome.localeCompare(c.cognome));
   const selG=SEL&&R.find(g=>pid(g)===SEL);
