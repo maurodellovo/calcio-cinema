@@ -136,6 +136,9 @@ td.pt{font-weight:700;font-size:17px}
 .rl{font:inherit;font-size:13px;padding:6px 4px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:inherit}
 .nu{font:inherit;font-size:15px;width:56px;padding:6px 6px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:inherit;text-align:center}
 .nu.dup{border-color:var(--red);color:var(--red)}
+.ga{display:flex;justify-content:space-between;align-items:center;background:var(--pitch);color:#fff;font-weight:800;font-size:15px;letter-spacing:.06em;text-transform:uppercase;padding:9px 12px;border-radius:10px;margin:16px -4px 2px}
+.ga:first-child{margin-top:4px}.ga span{font-weight:600;opacity:.85}
+.ga+.gio{border-top:0}
 .gr{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);margin:16px 0 2px}
 .fm td.n{width:44px;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
 .fm td.r{width:30px;color:var(--mut);font-size:13px}
@@ -579,7 +582,7 @@ async function renderProssima(){
   el.innerHTML=testaGara(gara,rit+(gara.manuale?'<div class="bar"><button class="btn" id="mMod">Modifica partita</button></div>':''))+
     `<div class="cont ${err.length?'ko':''}"><span>Titolari ${nT}</span><span>Panchina ${nP}</span><span>Convocati ${nT+nP}</span><span>FQ titolari ${x.giocatori.filter(g=>g.stato==='T'&&isFQ(g)).length}/${MAX_FQ}</span>${err.length?`<small>${err.map(esc).join(' · ')}</small>`:''}</div>
     <div class="card">${R.length&&!R.some(g=>ruoli[pid(g)])?'<p class="muted">I ruoli si impostano nella scheda <a href="#rosa">Squadra</a>.</p>':''}${!R.length?'<p class="muted">Prima pubblica la squadra dalla scheda Tesserati.</p>':
-      ORD_R.map(r=>{const L=R.filter(g=>(ruoli[pid(g)]||'')===r);return L.length?`<div class="gr">${RUOLI[r]}</div>${L.map(riga).join('')}`:''}).join('')}</div>
+      ORD_R.map(r=>{const L=R.filter(g=>(ruoli[pid(g)]||'')===r);return L.length?`<div class="ga">${RUOLI[r]}<span>${L.length}</span></div>${L.map(riga).join('')}`:''}).join('')}</div>
     <div class="card"><h3 style="margin-top:0">Riepilogo</h3>${elencoFormazione(x.giocatori)}${x.giocatori.length?nonConvocati(x.giocatori):''}
       <div class="bar">${x.giocatori.length?'<button class="btn" id="shc">Condividi convocati</button>':''}${nT?'<button class="btn" id="shf">Condividi formazione</button>':''}</div></div>
     ${pubOk?(PROS&&PROS.partita?'<p class="muted">Pubblicata: gli altri vedono questa versione.</p>':''):
