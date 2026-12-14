@@ -656,10 +656,10 @@ function sposta(b,a,dest){
     const sa=st(a),sc=st(c);
     if(sc==='T'){ const i=b.posti[c];
       if(sa==='T'){const j=b.posti[a];inCampo(a,i);inCampo(c,j)}
-      else if(sa==='P'){const n=b.num[a];inCampo(a,i);inPanchina(c,n)}
+      else if(sa==='P'){inCampo(a,i);inPanchina(c)} // chi esce prende il primo numero libero dal 12
       else{inCampo(a,i);inPanchina(c)}
     } else if(sc==='P'){
-      if(sa==='T'){const i=b.posti[a],n=b.num[c];inCampo(c,i);inPanchina(a,n)}
+      if(sa==='T'){const i=b.posti[a];inCampo(c,i);inPanchina(a)}
       else if(sa==='N'){inPanchina(a)}
       else return 'sel'; // da panchina a panchina: cambia solo la selezione
     } else { // su un non convocato
