@@ -460,6 +460,14 @@ function etichette(g){
   else if(diffidati().some(r=>r.t===ME&&r.p.toLowerCase()===a))t.push('<span class="tag y">Diffidato</span>');
   return t.join(' ');
 }
+/** Primo numero libero tra i convocati: da 1 a 11 per i titolari, da 12 in su per la panchina. */
+function primoLibero(b,k,s){
+  const usati=new Set(Object.keys(b.stati).filter(x=>x!==k).map(x=>b.num[x]).filter(Boolean));
+  let n=s==='T'?1:12;
+  while(usati.has(n)&&(s!=='T'||n<11))n++;
+  if(usati.has(n)){n=12;while(usati.has(n))n++} // titolari oltre 11: si continua dal 12
+  return n;
+}
 function bozza(gara){
   let b=ld(KB,null);
   const k=chiaveGara(gara);
@@ -567,7 +575,8 @@ async function renderProssima(){
   for(const row of el.querySelectorAll('.gio')){
     const k=row.dataset.k;
     for(const bt of row.querySelectorAll('.seg button'))bt.onclick=()=>{
-      const s=bt.dataset.s;if(s){b.stati[k]=s;if(!b.num[k]&&maglie[k])b.num[k]=maglie[k]}else{delete b.stati[k]}
+      const s=bt.dataset.s;
+      if(s){if(b.stati[k]!==s){b.stati[k]=s;b.num[k]=primoLibero(b,k,s)}}else{delete b.stati[k];delete b.num[k]}
       salva();const y=scrollY;renderProssima().then(()=>scrollTo(0,y))};
     row.querySelector('.rl').onchange=e=>{const r=ld(KR,{});e.target.value?r[k]=e.target.value:delete r[k];sv(KR,r);const y=scrollY;renderProssima().then(()=>scrollTo(0,y))};
     const nu=row.querySelector('.nu');
