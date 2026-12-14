@@ -406,8 +406,9 @@ function collegaPassword(){
     // si ripubblica la versione già pubblicata (se leggibile), altrimenti quella preparata su questo telefono
     if(!PUB)await caricaPub();if(!PROS)await caricaPros();
     const sq=PUB&&!PUB.bloccato&&!PUB.nonPubblicato&&PUB.giocatori.length?PUB.giocatori:rosaLocale();
+    PUB={...PUB,giocatori:sq,bloccato:false,nonPubblicato:false}; // la formazione si costruisce sulla squadra appena ripubblicata
     let pr=null;
-    if(PROS&&PROS.partita&&!PROS.bloccato)pr={partita:PROS.partita,ritrovo:PROS.ritrovo||{},modulo:PROS.modulo||'',giocatori:PROS.giocatori};
+    if(PROS&&PROS.partita&&!PROS.bloccato&&PROS.giocatori.length)pr={partita:PROS.partita,ritrovo:PROS.ritrovo||{},modulo:PROS.modulo||'',giocatori:PROS.giocatori};
     else{const g=prossimaGara();if(g){const b=bozza(g);if(Object.keys(b.stati).length)pr=payload(g,b)}}
     const ok1=sq.length?await pubblicaCifrato('squadra',{giocatori:sq},p1):true;
     const ok2=pr?await pubblicaCifrato('prossima',pr,p1):true;
