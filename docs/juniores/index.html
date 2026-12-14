@@ -497,6 +497,11 @@ function testaGara(p,rit){
     <p><b>${esc(fdl(p.d))}${p.o?' ore '+esc(p.o):''}</b>${p.n?` · <span class="muted">${esc(p.n)}</span>`:''}</p>
     ${rit}</div>`;
 }
+function nonConvocati(G){
+  const c=new Set(G.map(pid));
+  const L=(PUB&&PUB.giocatori||[]).filter(g=>!c.has(pid(g))).sort((a,b)=>a.cognome.localeCompare(b.cognome)||a.nome.localeCompare(b.nome));
+  return L.length?`<div class="gr">Non convocati (${L.length})</div>${L.map(g=>`<div class="muted" style="font-size:15px;padding:2px 0">${esc(nomeBreve(g))}</div>`).join('')}`:'';
+}
 function elencoFormazione(G){
   const T=G.filter(g=>g.stato==='T'),P=G.filter(g=>g.stato==='P');
   const byNum=(a,b)=>(a.num||999)-(b.num||999)||a.cognome.localeCompare(b.cognome);
@@ -540,7 +545,7 @@ async function renderProssima(){
     const x=PROS&&PROS.partita&&PROS.partita.d>=today?PROS:null;
     const rit=x&&(x.ritrovo.ora||x.ritrovo.luogo)?`<p>Ritrovo: <b>${esc([x.ritrovo.ora,x.ritrovo.luogo].filter(Boolean).join(' – '))}</b></p>`:'';
     el.innerHTML=testaGara(x?{...gara,...x.partita,n:gara&&chiaveGara(gara)===chiaveGara(x.partita)?gara.n:''}:gara,rit)+
-      `<div class="card">${x?elencoFormazione(x.giocatori):'<p class="muted">Convocati non ancora pubblicati.</p>'}
+      `<div class="card">${x?elencoFormazione(x.giocatori)+(x.giocatori.length?nonConvocati(x.giocatori):''):'<p class="muted">Convocati non ancora pubblicati.</p>'}
       ${x&&x.giocatori.length?`<div class="bar"><button class="btn" id="shc">Condividi convocati</button>${x.giocatori.some(g=>g.stato==='T')?'<button class="btn" id="shf">Condividi formazione</button>':''}</div>`:''}</div>`;
     if(x){const t=testi(x);$('#shc')&&($('#shc').onclick=()=>condividi(t.conv));$('#shf')&&($('#shf').onclick=()=>condividi(t.form))}
     return;
@@ -562,7 +567,7 @@ async function renderProssima(){
     `<div class="cont ${err.length?'ko':''}">Titolari ${nT} · Panchina ${nP} · Convocati ${nT+nP}${err.length?`<small>${err.map(esc).join(' · ')}</small>`:''}</div>
     <div class="card">${!R.length?'<p class="muted">Prima pubblica la squadra dalla scheda Tesserati.</p>':
       ORD_R.map(r=>{const L=R.filter(g=>(ruoli[pid(g)]||'')===r);return L.length?`<div class="gr">${RUOLI[r]}</div>${L.map(riga).join('')}`:''}).join('')}</div>
-    <div class="card"><h3 style="margin-top:0">Riepilogo</h3>${elencoFormazione(x.giocatori)}
+    <div class="card"><h3 style="margin-top:0">Riepilogo</h3>${elencoFormazione(x.giocatori)}${x.giocatori.length?nonConvocati(x.giocatori):''}
       <div class="bar">${x.giocatori.length?'<button class="btn" id="shc">Condividi convocati</button>':''}${nT?'<button class="btn" id="shf">Condividi formazione</button>':''}</div></div>
     ${pubOk?(PROS&&PROS.partita?'<p class="muted">Pubblicata: gli altri vedono questa versione.</p>':''):
       inCorso?'<div class="card next"><b>Pubblicazione in corso…</b><p class="muted">Tra un paio di minuti la vedranno tutti.</p></div>':
