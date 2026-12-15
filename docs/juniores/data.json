@@ -491,18 +491,26 @@
   {
    "g": 8,
    "d": "2026-12-14",
-   "o": "20:00",
    "h": "CAS",
    "a": "ACL",
-   "n": "Recupero (rinviata il 14/11 per maltempo)"
+   "n": "Recupero (rinviata il 14/11 per maltempo)",
+   "r": [
+    4,
+    2
+   ],
+   "p": true
   },
   {
    "g": 8,
    "d": "2026-12-14",
-   "o": "20:00",
    "h": "COM",
    "a": "OLI",
-   "n": "Recupero (rinviata il 16/11 per maltempo)"
+   "n": "Recupero (rinviata il 16/11 per maltempo)",
+   "r": [
+    2,
+    0
+   ],
+   "p": true
   },
   {
    "g": 9,
@@ -2176,7 +2184,7 @@
   }
  ],
  "fonteProvv": "https://www.emiliaromagnasport.com/tuttocalcio/classifica.php?gir=388&anno=2026",
- "aggiornatoProvv": "2026-12-12",
+ "aggiornatoProvv": "2026-12-15",
  "zone": [
   {
    "da": 1,
@@ -2193,5 +2201,5 @@
  ],
  "nomiCompleti": false,
  "controlloCU": "2026-12-14T12:17",
- "controlloProvv": "2026-12-14T12:17"
+ "controlloProvv": "2026-12-15T17:02"
 }
