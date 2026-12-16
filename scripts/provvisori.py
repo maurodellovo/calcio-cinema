@@ -12,7 +12,7 @@ import sys
 
 from bs4 import BeautifulSoup
 
-from comune import DOCS, adesso, chiudi, leggi_json, oggi, problema, scarica, scrivi_json
+from comune import DOCS, adesso, chiudi, leggi_json, notifica, oggi, problema, salva_notifiche, scarica, scrivi_json
 from juniores import sigla
 
 FILE = DOCS / "juniores" / "data.json"
@@ -70,9 +70,12 @@ def applica(dati: dict, trovati: list[dict]) -> list[str]:
             nota = f"{parola} (fonte non ufficiale) – in attesa del comunicato"
             if p.get("n") != nota:
                 p["n"] = nota
+                notifica(f"Aggiornamento risultati giornata {p['g']}")
                 log.append(f"{x['h']}-{x['a']}: {x['stato']}")
             continue
         if p.get("r") != x["r"] or not p.get("p"):
+            if p.get("r") != x["r"]:
+                notifica(f"Aggiornamento risultati giornata {p['g']}")
             p["r"], p["p"] = x["r"], True
             p.pop("o", None)
             log.append(f"provvisorio {x['h']}-{x['a']} {x['r'][0]}-{x['r'][1]}")
@@ -102,6 +105,7 @@ def main():
         if log:
             dati["aggiornatoProvv"] = oggi().isoformat()
         scrivi_json(FILE, dati)
+        salva_notifiche()
     # file letto dal workflow per la notifica sulla Reno Centese
     mia = dati.get("mia", "REN")
     nuovi_mia = [l for l in log if mia in l]

@@ -55,6 +55,11 @@ jobs:
         working-directory: scripts
         run: python juniores.py
 
+      - name: Chiave pubblica delle notifiche
+        env:
+          PUSH: ${{ secrets.PUSH }}
+        run: python scripts/chiave.py
+
       - name: Salva i dati aggiornati
         run: |
           git config user.name "aggiornamento-automatico"
@@ -71,6 +76,12 @@ jobs:
             sleep $((tentativo * 5))
           done
           exit 1
+
+      - name: Notifica sul telefono
+        if: hashFiles('snapshot/notifiche.txt') != ''
+        env:
+          PUSH: ${{ secrets.PUSH }}
+        run: python scripts/notifica.py
 
       - name: Avviso se qualcosa non torna
         if: steps.agg.outputs.problemi == 'si'

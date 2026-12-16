@@ -61,6 +61,7 @@ nav a[aria-current=page]{background:var(--pitch);color:#fff}
       <a href="#rosa">Squadra</a>
       <a href="#sanzioni">Sanzioni</a>
       <a href="#tesserati" id="navTess" hidden>Tesserati</a>
+      <a href="#notifiche">🔔 Notifiche</a>
     </nav>
     <div id="velo"></div>
     <div class="scheda" id="scheda"></div>
@@ -132,6 +133,7 @@ td.pt{font-weight:700;font-size:17px}
   <section id="prossima" hidden></section>
   <section id="allenamenti" hidden></section>
   <section id="tesserati" hidden></section>
+  <section id="notifiche" hidden></section>
 <style>
 .tess td:first-child{width:40px;text-align:center}
 .tess input[type=checkbox]{width:22px;height:22px;accent-color:var(--pitch)}
@@ -1009,7 +1011,86 @@ async function renderAllenamenti(){
     ridis()});
 }
 
-const views=['squadra','rosa','prossima','allenamenti','classifica','partite','sanzioni','tesserati'];
+// ---- notifiche push (inviate da GitHub Actions quando cambia qualcosa) ----
+const N_ISCR='https://github.com/maurodellovo/calcio-cinema/issues/new';
+const N_SEGR='https://github.com/maurodellovo/calcio-cinema/settings/secrets/actions/new';
+const b64u=a=>btoa(String.fromCharCode(...new Uint8Array(a))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const da64u=x=>Uint8Array.from(atob(x.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const stessaChiave=(a,b)=>{if(!a||!b)return false;a=new Uint8Array(a);return a.length===b.length&&a.every((x,i)=>x===b[i])};
+let swReg=null;
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').then(r=>swReg=r).catch(()=>{});
+async function statoN(){
+  if(!('serviceWorker' in navigator)||!('PushManager' in window)||!window.isSecureContext)return {ok:false};
+  const reg=swReg||await navigator.serviceWorker.ready;
+  const [sub,vapid,iscr]=await Promise.all([reg.pushManager.getSubscription(),
+    fetch('vapid.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
+    fetch('iscrizioni.json',{cache:'no-store'}).then(r=>r.ok?r.json():[]).catch(()=>[])]);
+  let locale=null;try{locale=JSON.parse(localStorage.getItem('juniores_vapid'))}catch(e){}
+  const pub=vapid&&vapid.pub?da64u(vapid.pub):null;
+  const buona=!!(sub&&pub&&stessaChiave(sub.options.applicationServerKey,pub));
+  const registrata=buona&&(iscr.some(x=>x.endpoint===sub.endpoint)||vapid.principale===sub.endpoint);
+  return {ok:true,reg,sub,pub,buona,registrata,locale,perm:Notification.permission};
+}
+function registraN(sub){
+  const j=sub.toJSON();
+  location.href=`${N_ISCR}?title=${encodeURIComponent('Iscrizione notifiche Juniores · '+(/Android/i.test(navigator.userAgent)?'Android':'dispositivo'))}&body=${encodeURIComponent(JSON.stringify({endpoint:j.endpoint,keys:j.keys}))}`;
+}
+async function attivaN(){
+  const st=await statoN();
+  if(!st.ok){alert('Questo browser non supporta le notifiche: apri l\'app da Chrome.');return}
+  if(await Notification.requestPermission()!=='granted'){renderNotifiche('Permesso negato: abilita le notifiche per questo sito nelle impostazioni di Chrome.');return}
+  let sub=st.sub;
+  if(st.pub){ // configurazione già fatta: iscrive con la chiave pubblica e registra su GitHub
+    if(sub&&!st.buona){await sub.unsubscribe();sub=null}
+    if(!sub)sub=await st.reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:st.pub});
+    if(st.buona&&st.registrata){renderNotifiche();return}
+    registraN(sub);return;
+  }
+  // primissima volta: genera la chiave sul telefono (andrà salvata come segreto PUSH)
+  let k=st.locale;
+  if(!k){
+    if(sub){await sub.unsubscribe();sub=null}
+    const kp=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign']);
+    const jwk=await crypto.subtle.exportKey('jwk',kp.privateKey);
+    k={d:jwk.d,pub:b64u(await crypto.subtle.exportKey('raw',kp.publicKey))};
+    try{localStorage.setItem('juniores_vapid',JSON.stringify(k))}catch(e){}
+  }
+  if(!sub)sub=await st.reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:da64u(k.pub)});
+  renderNotifiche();
+}
+async function renderNotifiche(errore){
+  const el=$('#notifiche');
+  el.innerHTML='<div class="card"><h2>🔔 Notifiche</h2><p class="muted">Controllo…</p></div>';
+  const st=await statoN();
+  if(!st.ok){el.innerHTML='<div class="card"><h2>🔔 Notifiche</h2><p>Questo browser non supporta le notifiche: apri l\'app da Chrome e aggiungila alla schermata Home.</p></div>';return}
+  const perm=st.perm==='granted';
+  const primaVolta=!st.pub&&st.locale&&st.sub&&perm;
+  const codice=primaVolta?JSON.stringify({sub:st.sub.toJSON(),d:st.locale.d,pub:st.locale.pub}):'';
+  let corpo;
+  if(st.buona&&st.registrata&&perm)corpo='<p><b>✅ Notifiche attive su questo telefono.</b></p>';
+  else if(primaVolta)corpo=`<p><b>Prima configurazione (una volta sola):</b></p>
+      <ol style="margin:6px 0 0 20px;line-height:1.5">
+        <li>Tocca <b>Copia codice</b>.</li>
+        <li>Tocca <b>Apri GitHub</b>: in <b>Name</b> scrivi <b>PUSH</b>, in <b>Secret</b> incolla il codice e tocca <b>Add secret</b>.</li>
+      </ol>
+      <textarea readonly id="nCod" style="width:100%;height:80px;font:12px monospace;margin:8px 0;border-radius:10px;padding:8px">${esc(codice)}</textarea>
+      <p><button class="btn" id="nCopia">Copia codice</button> <a class="btn" style="text-decoration:none" href="${N_SEGR}" target="_blank" rel="noopener">Apri GitHub</a></p>
+      <p class="muted">Il codice contiene la chiave per scrivere a questo telefono: non condividerlo.</p>`;
+  else if(st.buona&&perm)corpo=`<p><b>Quasi fatto:</b> tocca il pulsante, poi su GitHub tocca <b>Create</b> (o <b>Crea</b>). Dopo circa un minuto arriva una notifica di conferma.</p>
+      <p><button class="btn" id="nReg">Registra su GitHub</button> <button class="btn" id="nRic">Ricontrolla</button></p>`;
+  else corpo=`<p>Tocca il pulsante e consenti le notifiche${st.pub?', poi su GitHub tocca <b>Create</b> (o <b>Crea</b>)':''}.</p><p><button class="btn" id="nAtt">Attiva notifiche</button></p>`;
+  el.innerHTML=`<div class="card"><h2>🔔 Notifiche</h2>
+    <p class="muted">Ad ogni controllo (8, 11, 15, 18, 20) arriva una notifica se ci sono: aggiornamenti dei risultati di una giornata, sanzioni della Reno Centese, spostamenti di una partita della Reno Centese.</p>
+    ${errore?`<p style="color:var(--red);font-weight:600">${esc(errore)}</p>`:''}${corpo}
+    <p class="muted">Se cancelli i dati di Chrome o reinstalli l'app, torna qui e ripeti: bastano due tocchi. Funziona solo dal tuo account GitHub.</p></div>`;
+  const err=e=>renderNotifiche('Errore: '+e.message);
+  $('#nAtt')&&($('#nAtt').onclick=()=>attivaN().catch(err));
+  $('#nReg')&&($('#nReg').onclick=()=>registraN(st.sub));
+  $('#nRic')&&($('#nRic').onclick=()=>renderNotifiche());
+  $('#nCopia')&&($('#nCopia').onclick=async()=>{try{await navigator.clipboard.writeText(codice)}catch(e){$('#nCod').select();document.execCommand('copy')}$('#nCopia').textContent='Copiato ✓'});
+}
+
+const views=['squadra','rosa','prossima','allenamenti','classifica','partite','sanzioni','tesserati','notifiche'];
 function route(){
   $('#navTess').hidden=!owner();
   let v=views.includes(location.hash.slice(1))?location.hash.slice(1):'squadra';
@@ -1017,7 +1098,7 @@ function route(){
   for(const id of views)$('#'+id).hidden=id!==v;
   for(const a of document.querySelectorAll('nav a')){if(a.hash==='#'+v){a.setAttribute('aria-current','page');$('#scheda').textContent=a.textContent}else a.removeAttribute('aria-current')}
   menu(false);
-  ({squadra:renderSquadra,rosa:renderRosa,prossima:renderProssima,allenamenti:renderAllenamenti,classifica:renderClassifica,partite:renderPartite,sanzioni:renderSanzioni,tesserati:renderTesserati})[v]();
+  ({squadra:renderSquadra,rosa:renderRosa,prossima:renderProssima,allenamenti:renderAllenamenti,classifica:renderClassifica,partite:renderPartite,sanzioni:renderSanzioni,tesserati:renderTesserati,notifiche:()=>renderNotifiche()})[v]();
 }
 addEventListener('hashchange',route);
 // menu laterale: si apre con ☰, si chiude scegliendo una scheda, toccando fuori o scorrendo a sinistra

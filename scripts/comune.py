@@ -17,6 +17,22 @@ TZ = ZoneInfo("Europe/Rome")
 UA = {"User-Agent": "Mozilla/5.0 (aggiornamento personale calcio-cinema; uso non commerciale)"}
 
 PROBLEMI: list[str] = []  # messaggi raccolti durante l'esecuzione
+NOTIFICHE: list[str] = []  # tipi di novità da notificare sul telefono (senza dettagli)
+
+
+def notifica(msg: str):
+    if msg not in NOTIFICHE:
+        NOTIFICHE.append(msg)
+
+
+def salva_notifiche():
+    """Scrive snapshot/notifiche.txt, letto dal workflow per la notifica push."""
+    f = SNAP / "notifiche.txt"
+    if NOTIFICHE:
+        SNAP.mkdir(exist_ok=True)
+        f.write_text("\n".join(NOTIFICHE), encoding="utf-8")
+    elif f.exists():
+        f.unlink()
 
 
 def adesso() -> str:

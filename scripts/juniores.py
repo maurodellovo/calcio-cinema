@@ -16,7 +16,7 @@ from collections import Counter
 
 import pdfplumber
 
-from comune import DOCS, PROBLEMI, SNAP, adesso, chiudi, leggi_json, norm, oggi, problema, scarica, scrivi_json
+from comune import DOCS, PROBLEMI, SNAP, adesso, chiudi, leggi_json, norm, notifica, oggi, problema, salva_notifiche, scarica, scrivi_json
 
 FILE = DOCS / "juniores" / "data.json"
 ELENCO = "https://www.figcferrara.it/comunicati"
@@ -281,6 +281,8 @@ def applica(dati: dict, cu: int, ris, prog, giud) -> list[str]:
             continue
         if p.get("d") != x["d"] or p.get("o") != x["o"]:
             p["d"], p["o"] = x["d"], x["o"]
+            if dati.get("mia", "REN") in (x["h"], x["a"]):
+                notifica(f"Aggiornamento spostamenti partita {p['g']}ª giornata")
             log.append(f"programma: {x['h']}-{x['a']} spostata al {x['d']} {x['o']}")
     for x in ris:
         p = trova(x["h"], x["a"])
@@ -292,6 +294,8 @@ def applica(dati: dict, cu: int, ris, prog, giud) -> list[str]:
         p["r"] = x["r"]
         if x["d"]:
             p["d"] = x["d"]
+        if prima != x["r"]:
+            notifica(f"Aggiornamento risultati giornata {p['g']}")
         if p.pop("p", None) and prima and prima != x["r"]:
             log.append(f"risultato ufficiale diverso dal provvisorio: {x['h']}-{x['a']} {x['r']} (era {prima})")
         elif prima != x["r"]:
@@ -304,6 +308,8 @@ def applica(dati: dict, cu: int, ris, prog, giud) -> list[str]:
         if chiave_s(s) not in esistenti:
             dati["sanzioni"].append(s)
             esistenti.add(chiave_s(s))
+            if s.get("t") == dati.get("mia", "REN"):
+                notifica(f"Aggiornamento sanzioni {dati.get('squadre', {}).get(s['t'], 'Reno Centese')}")
             log.append(f"sanzione: {s['t']} {s['p']} {s.get('s') or 'amm. ' + str(s.get('i'))}")
     dati["ultimoCU"] = f"C.U. n. {cu}"
     return log
@@ -354,6 +360,8 @@ def main():
     print("\n".join(tutto) or "Nessuna modifica ai dati della Juniores.")
     mia = dati.get("mia", "REN")
     novita = [x for x in tutto if mia in x]
+    if not prova:
+        salva_notifiche()
     if novita and not prova:
         SNAP.mkdir(exist_ok=True)
         (SNAP / "novita_reno.txt").write_text("\n".join(novita), encoding="utf-8")
