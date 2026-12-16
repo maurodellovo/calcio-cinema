@@ -10,7 +10,7 @@ permissions:
   issues: write
 
 concurrency:
-  group: dati
+  group: ${{ github.workflow }}  # ognuno in fila con sé stesso; i salvataggi si ritentano se si accavallano
   cancel-in-progress: false
 
 jobs:
