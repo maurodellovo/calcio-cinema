@@ -1,15 +1,15 @@
 name: Sonda UISP (temporaneo)
 on:
-  workflow_dispatch:
   push:
     paths: ['.github/workflows/sonda-uisp.yml']
+permissions:
+  contents: write
 jobs:
   sonda:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          mkdir out
-          curl -sSL -A "Mozilla/5.0 (Linux; Android 14) Chrome/120 Mobile" -m 60 -o out/torneo.html -w "%{http_code} %{size_download}\n" "https://calcio.uispbologna.it/calcio/dettaglio_torneo_view.php?editid1=384" || true
-          ls -la out; head -c 600 out/torneo.html || true
-      - uses: actions/upload-artifact@v4
-        with: {name: sonda, path: out, retention-days: 1}
+          mkdir out && cd out
+          curl -sSL -A "Mozilla/5.0 (Linux; Android 14) Chrome/120 Mobile" -m 60 -o torneo.html "https://calcio.uispbologna.it/calcio/dettaglio_torneo_view.php?editid1=384"
+          git init -q -b sonda-uisp && git add . && git -c user.name=bot -c user.email=bot@x commit -qm sonda
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" sonda-uisp
