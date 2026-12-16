@@ -626,7 +626,7 @@
    "o": "20:00",
    "h": "COM",
    "a": "OST",
-   "n": "Spostata – campo Raibosola"
+   "n": "Rinviata (fonte non ufficiale) – in attesa del comunicato"
   },
   {
    "g": 11,
@@ -2184,7 +2184,7 @@
   }
  ],
  "fonteProvv": "https://www.emiliaromagnasport.com/tuttocalcio/classifica.php?gir=388&anno=2026",
- "aggiornatoProvv": "2026-12-15",
+ "aggiornatoProvv": "2026-12-17",
  "zone": [
   {
    "da": 1,
@@ -2201,5 +2201,5 @@
  ],
  "nomiCompleti": false,
  "controlloCU": "2026-12-17T00:07",
- "controlloProvv": "2026-12-16T23:58"
+ "controlloProvv": "2026-12-17T00:07"
 }
