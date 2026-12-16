@@ -1,6 +1,6 @@
 {
- "aggiornato": "2026-12-12",
- "controllato": "2026-12-12T23:19",
+ "aggiornato": "2026-12-16",
+ "controllato": "2026-12-16T09:58",
  "mesi": [
   {
    "id": "novembre-2026",
@@ -1028,6 +1028,24 @@
    "m": "gennaio-2027"
   },
   {
+   "t": "Delitto al Club Privé",
+   "u": "https://www.mymovies.it/film/2027/delitto-al-club-prive/",
+   "y": 2027,
+   "g": "Drammatico",
+   "c": "Italia",
+   "d": "2027-01-07",
+   "m": "gennaio-2027"
+  },
+  {
+   "t": "Uno si distrae al bivio",
+   "u": "https://www.mymovies.it/film/2026/uno-si-distrae-al-bivio/",
+   "y": 2026,
+   "g": "Western",
+   "c": "Italia",
+   "d": "2027-01-08",
+   "m": "gennaio-2027"
+  },
+  {
    "t": "Blue Lock",
    "u": "https://www.mymovies.it/film/2026/blue-lock/",
    "y": 2026,
@@ -1043,6 +1061,15 @@
    "g": "Animazione",
    "c": "Francia",
    "d": "2027-01-13",
+   "m": "gennaio-2027"
+  },
+  {
+   "t": "7 Anniversari",
+   "u": "https://www.mymovies.it/film/2027/7-anniversari/",
+   "y": 2027,
+   "g": "Commedia",
+   "c": "Italia, Portogallo",
+   "d": "2027-01-14",
    "m": "gennaio-2027"
   },
   {
@@ -1154,6 +1181,15 @@
    "m": "gennaio-2027"
   },
   {
+   "t": "Il Magico Mondo di Fleak",
+   "u": "https://www.mymovies.it/film/2027/il-magico-mondo-di-fleak/",
+   "y": 2027,
+   "g": "Animazione",
+   "c": "Finlandia, Francia, Polonia, Malesia, USA",
+   "d": "2027-01-21",
+   "m": "gennaio-2027"
+  },
+  {
    "t": "L'Ultimo Re del Blues",
    "u": "https://www.mymovies.it/film/2026/lultimo-re-del-blues/",
    "y": 2026,
@@ -1251,20 +1287,11 @@
    "c": "Libano, USA, Germania, Arabia Saudita, Qatar",
    "d": "2027-01-28",
    "m": "gennaio-2027"
-  },
-  {
-   "t": "Witch On the Holy Night",
-   "u": "https://www.mymovies.it/film/2026/witch-on-the-holy-night/",
-   "y": 2026,
-   "g": "Animazione",
-   "c": "Giappone",
-   "d": "2027-01-28",
-   "m": "gennaio-2027"
   }
  ],
  "dichiaratiCinema": {
   "novembre-2026": 58,
-  "dicembre-2026": 37,
-  "gennaio-2027": 32
+  "dicembre-2026": 36,
+  "gennaio-2027": 35
  }
 }
