@@ -1,12 +1,8 @@
 name: Juniores - comunicati ufficiali
 
 on:
-  schedule:
-    # Ora italiana, tutti i giorni: 8:00, 11:00, 15:00, 18:00, 20:00 (tutto l'anno).
-    # Le cron sono in UTC: ci sono gli orari dell'ora solare e dell'ora legale,
-    # il job "orario" lascia proseguire solo quelli della stagione corrente.
-    - cron: "0 7,10,14,17,19 * * *"   # ora solare
-    - cron: "0 6,9,13,16,18 * * *"    # ora legale
+  # Nessun orario programmato su GitHub: gli aggiornamenti li avvia l'app Automazioni sul telefono
+  # (8, 11, 15, 18, 20; Film il martedì alle 20:37) o il widget "Aggiorna".
   workflow_dispatch: {}   # pulsante "Run workflow" per aggiornare subito
 
 permissions:

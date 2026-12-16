@@ -1,8 +1,8 @@
 name: Uscite cinema e DVD
 
 on:
-  schedule:
-    - cron: "37 19 * * 2"      # martedì 20:37 ora italiana (inverno)
+  # Nessun orario programmato su GitHub: gli aggiornamenti li avvia l'app Automazioni sul telefono
+  # (8, 11, 15, 18, 20; Film il martedì alle 20:37) o il widget "Aggiorna".
   workflow_dispatch: {}   # pulsante "Run workflow" per aggiornare subito
 
 permissions:
