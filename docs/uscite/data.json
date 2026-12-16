@@ -1,6 +1,6 @@
 {
  "aggiornato": "2026-12-16",
- "controllato": "2026-12-16T09:58",
+ "controllato": "2026-12-16T23:56",
  "mesi": [
   {
    "id": "novembre-2026",
@@ -1287,11 +1287,20 @@
    "c": "Libano, USA, Germania, Arabia Saudita, Qatar",
    "d": "2027-01-28",
    "m": "gennaio-2027"
+  },
+  {
+   "t": "Witch On the Holy Night",
+   "u": "https://www.mymovies.it/film/2026/witch-on-the-holy-night/",
+   "y": 2026,
+   "g": "Animazione",
+   "c": "Giappone",
+   "d": "2027-01-28",
+   "m": "gennaio-2027"
   }
  ],
  "dichiaratiCinema": {
   "novembre-2026": 58,
   "dicembre-2026": 36,
-  "gennaio-2027": 35
+  "gennaio-2027": 36
  }
 }
