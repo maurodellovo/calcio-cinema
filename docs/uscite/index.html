@@ -141,8 +141,5 @@ fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
 }).catch(()=>{$('#list').innerHTML='<p class="empty">Non riesco a caricare l\'elenco. Riprova tra poco.</p>'});
 }
 </script>
-<script src="../aggiorna.js"></script>
-<script>window.Aggiorna&&Aggiorna.init({workflows:['uscite-cinema-dvd.yml'],etichetta:"Aggiorna ora"});</script>
-<style>body{padding-bottom:84px}</style>
 </body>
 </html>
