@@ -2,7 +2,11 @@ name: Juniores - risultati provvisori
 
 on:
   schedule:
-    - cron: "17 22 * * 1,3,5,6"  # lun, mer, ven, sab alle 23:17 ora italiana (inverno)
+    # Ora italiana, tutti i giorni: 8:00, 11:00, 15:00, 18:00, 20:00 (tutto l'anno).
+    # Le cron sono in UTC: ci sono gli orari dell'ora solare e dell'ora legale,
+    # il job "orario" lascia proseguire solo quelli della stagione corrente.
+    - cron: "0 7,10,14,17,19 * * *"   # ora solare
+    - cron: "0 6,9,13,16,18 * * *"    # ora legale
   workflow_dispatch: {}   # pulsante "Run workflow" per aggiornare subito
 
 permissions:
@@ -14,7 +18,28 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  orario:
+    runs-on: ubuntu-latest
+    outputs:
+      ok: ${{ steps.ora.outputs.ok }}
+    steps:
+      - id: ora
+        env:
+          CRON: ${{ github.event.schedule }}
+        run: |
+          ok=true
+          if [ -n "$CRON" ]; then
+            off=$(TZ=Europe/Rome date +%z)
+            case "$off|$CRON" in
+              "+0100|0 7,10,14,17,19 * * *"|"+0200|0 6,9,13,16,18 * * *") ;;
+              *) ok=false; echo "Orario non della stagione corrente ($off, $CRON): salto" ;;
+            esac
+          fi
+          echo "ok=$ok" >> "$GITHUB_OUTPUT"
+
   aggiorna:
+    needs: orario
+    if: needs.orario.outputs.ok == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
