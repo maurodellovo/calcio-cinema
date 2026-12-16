@@ -94,16 +94,6 @@ jobs:
           corpo=$(printf "%s\n\nEsecuzione: %s/%s/actions/runs/%s (le pagine scaricate sono negli Artifacts)" "$TESTO" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID")
           if [ -n "$n" ]; then gh issue comment "$n" --body "$corpo"; else gh issue create --title "$titolo" --body "$corpo"; fi
 
-      - name: Notifica novità Reno Centese
-        if: hashFiles('snapshot/novita_reno.txt') != ''
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          titolo="Notizie Reno Centese"
-          n=$(gh issue list --state open --search "in:title \"$titolo\"" --json number -q '.[0].number')
-          if [ -z "$n" ]; then n=$(gh issue create --title "$titolo" --body "Qui arrivano i nuovi risultati, squalifiche e multe della Reno Centese. Attiva le notifiche (Subscribe) per riceverle sul telefono." | grep -o '[0-9]*$'); fi
-          gh issue comment "$n" --body-file snapshot/novita_reno.txt
-
       - name: Conserva le pagine scaricate (per il debug)
         if: always()
         uses: actions/upload-artifact@v4
