@@ -50,7 +50,7 @@ jobs:
           export CONFERMA=$(python -c "import json,os;print(json.loads(json.load(open(os.environ['GITHUB_EVENT_PATH']))['issue']['body'])['endpoint'])")
           python scripts/notifica.py
       - name: Chiudi la segnalazione
-        if: always() && github.event.issue.user.login == github.repository_owner
+        if: always()
         env:
           GH_TOKEN: ${{ github.token }}
           MSG: ${{ steps.iscr.outputs.messaggio }}

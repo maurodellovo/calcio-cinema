@@ -61,7 +61,7 @@ nav a[aria-current=page]{background:var(--pitch);color:#fff}
       <a href="#rosa">Squadra</a>
       <a href="#sanzioni">Sanzioni</a>
       <a href="#tesserati" id="navTess" hidden>Tesserati</a>
-      <a href="#notifiche">🔔 Notifiche</a>
+      <a href="#notifiche" id="navNotif" hidden>🔔 Notifiche</a>
     </nav>
     <div id="velo"></div>
     <div class="scheda" id="scheda"></div>
@@ -1093,8 +1093,9 @@ async function renderNotifiche(errore){
 const views=['squadra','rosa','prossima','allenamenti','classifica','partite','sanzioni','tesserati','notifiche'];
 function route(){
   $('#navTess').hidden=!owner();
+  $('#navNotif').hidden=!owner();
   let v=views.includes(location.hash.slice(1))?location.hash.slice(1):'squadra';
-  if(v==='tesserati'&&!owner())v='squadra';
+  if((v==='tesserati'||v==='notifiche')&&!owner())v='squadra';
   for(const id of views)$('#'+id).hidden=id!==v;
   for(const a of document.querySelectorAll('nav a')){if(a.hash==='#'+v){a.setAttribute('aria-current','page');$('#scheda').textContent=a.textContent}else a.removeAttribute('aria-current')}
   menu(false);
