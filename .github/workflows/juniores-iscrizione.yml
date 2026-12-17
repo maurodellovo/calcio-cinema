@@ -49,6 +49,14 @@ jobs:
         run: |
           export CONFERMA=$(python -c "import json,os;print(json.loads(json.load(open(os.environ['GITHUB_EVENT_PATH']))['issue']['body'])['endpoint'])")
           python scripts/notifica.py
+      - name: Chiudi l'avviso "Notifiche da riattivare"
+        if: steps.iscr.outputs.ok == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for n in $(gh issue list -R "$GITHUB_REPOSITORY" --state open --search 'in:title "Notifiche da riattivare"' --json number -q '.[].number'); do
+            gh issue close "$n" -R "$GITHUB_REPOSITORY" -c "Telefono registrato di nuovo: notifiche riattivate ✅"
+          done
       - name: Chiudi la segnalazione
         if: always()
         env:
