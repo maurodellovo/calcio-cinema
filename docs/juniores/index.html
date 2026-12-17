@@ -459,7 +459,7 @@ function divNome(full){
 }
 const isoD=v=>{if(!v)return'';if(v instanceof Date)return `${v.getFullYear()}-${pad(v.getMonth()+1)}-${pad(v.getDate())}`;
   const m=String(v).match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);if(m)return `${m[3]}-${pad(m[2])}-${pad(m[1])}`;return String(v).slice(0,10)};
-const itD=s=>{if(!s)return'';const [y,m,d]=s.split('-');return `${d}/${m}/${y}`};
+const itD=s=>{if(!s)return'';if(!/^\d{4}-\d{2}-\d{2}$/.test(s))return s;const [y,m,d]=s.split('-');return `${d}/${m}/${y}`};
 function caricaXlsx(){
   return new Promise((ok,ko)=>{if(window.XLSX)return ok();const sc=document.createElement('script');
     sc.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';sc.onload=ok;sc.onerror=()=>ko(new Error('Lettore Excel non disponibile: serve la connessione'));document.head.appendChild(sc)});
@@ -479,6 +479,38 @@ async function importa(file){
   const tieni=new Set(out.map(r=>r.mat));sv(KS,ld(KS,[]).filter(m=>tieni.has(m)));
   return out.length;
 }
+// ---- aggiunta a mano di un tesserato (resta solo su questo telefono)
+function cardAggiungi(){
+  return `<div class="card" id="aggTess"><h2>Aggiungi un tesserato</h2>
+    <p class="muted">Incolla i dati copiati dal portale (matricola, nome, disciplina, nascita, tesseramento, scadenza: uno per riga) oppure compila i campi.</p>
+    <textarea id="aIncolla" rows="4" placeholder="Incolla qui" style="width:100%;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:inherit"></textarea>
+    ${[['aMat','Matricola'],['aNome','Cognome e nome'],['aNasc','Data di nascita (gg/mm/aaaa)'],['aTess','Data tesseramento (gg/mm/aaaa)'],['aScad','Scadenza']]
+      .map(([id,l])=>`<label class="muted" style="display:block;margin-top:8px">${l}<input id="${id}" style="width:100%;font:inherit;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:inherit;margin-top:3px"></label>`).join('')}
+    <div class="bar"><button class="btn p" id="aAgg">Aggiungi</button></div>
+    <p class="muted" id="aEsito"></p></div>`;
+}
+function collegaAggiungi(){
+  const ta=$('#aIncolla');if(!ta)return;
+  ta.oninput=()=>{
+    const righe=ta.value.split(/\n/).map(x=>x.trim()).filter(Boolean);
+    const date=righe.filter(x=>/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(x));
+    const mat=righe.find(x=>/^\d{5,9}$/.test(x));
+    const nome=righe.find(x=>/[A-Za-zÀ-ÿ]/.test(x)&&x===x.toUpperCase()&&!/^calcio/i.test(x));
+    const scad=righe.filter(x=>/^\d{4}(\/\d{2,4})?$/.test(x)).pop();
+    if(mat)$('#aMat').value=mat;if(nome)$('#aNome').value=nome;
+    if(date[0])$('#aNasc').value=date[0];if(date[1])$('#aTess').value=date[1];if(scad)$('#aScad').value=scad;
+  };
+  $('#aAgg').onclick=()=>{
+    const mat=$('#aMat').value.trim(),nome=$('#aNome').value.trim().toUpperCase();
+    if(!mat||!nome){$('#aEsito').textContent='Servono almeno matricola e nome.';return}
+    const T=ld(KT,[]);
+    if(T.some(r=>r.mat===mat)){$('#aEsito').textContent='Questa matricola è già nell\'elenco.';return}
+    T.push({mat,nome,nasc:isoD($('#aNasc').value.trim()),tess:isoD($('#aTess').value.trim()),scad:isoD($('#aScad').value.trim())});
+    T.sort((a,b)=>a.nome.localeCompare(b.nome,'it'));sv(KT,T);
+    tq='';renderTesserati();
+    const e=$('#aEsito');if(e)e.textContent=`Aggiunto: ${nome}. Spuntalo nell'elenco se va in squadra.`;
+  };
+}
 function scegliFile(){
   const i=document.createElement('input');i.type='file';i.accept='.xlsx,.xls,.csv';
   i.onchange=async()=>{if(!i.files[0])return;try{const n=await importa(i.files[0]);alert(`Importati ${n} tesserati`);renderTesserati()}catch(e){alert(e.message)}};
@@ -496,7 +528,7 @@ function renderTesserati(){
     <p>Importa il tabulato atleti (file Excel scaricato dal portale FIGC).</p>
     <div class="bar"><button class="btn p" id="imp">Importa elenco (.xlsx)</button></div>
     <p class="muted">I dati restano solo su questo telefono, in questo browser: non vengono caricati su GitHub né condivisi. Codice fiscale e status non vengono salvati.</p></div>`;
-    $('#imp').onclick=scegliFile;return}
+    $('#imp').onclick=scegliFile;el.insertAdjacentHTML('beforeend',cardAggiungi());collegaAggiungi();return}
   const vis=T.filter(r=>!tq||r.nome.toLowerCase().includes(tq.toLowerCase()));
   el.innerHTML=bannerPubblica()+`<div class="card"><h2>Tesserati</h2>
     <p class="muted" id="cnt">${T.length} tesserati · ${S.size} in squadra. Spunta chi va nella scheda Squadra.</p>
@@ -507,7 +539,7 @@ function renderTesserati(){
       <td class="t">${esc(r.nome)}</td><td>${esc(itD(r.nasc))}</td><td>${esc(r.mat)}</td><td>${esc(itD(r.scad))}</td></tr>`).join('')}
     </tbody></table></div>
     <div class="bar"><button class="btn" id="sost">Sostituisci elenco</button><button class="btn" id="canc">Cancella elenco</button></div>
-    <p class="muted">Dati salvati solo su questo dispositivo.</p></div>`+cardPassword();
+    <p class="muted">Dati salvati solo su questo dispositivo.</p></div>`+cardAggiungi()+cardPassword();
   for(const c of el.querySelectorAll('input[type=checkbox]'))c.onchange=e=>{
     const s=new Set(ld(KS,[]));e.target.checked?s.add(e.target.dataset.m):s.delete(e.target.dataset.m);sv(KS,[...s]);
     e.target.closest('tr').classList.toggle('sel',e.target.checked);
@@ -517,6 +549,7 @@ function renderTesserati(){
   $('#tutti').onclick=()=>{sv(KS,[...new Set([...ld(KS,[]),...vis.map(r=>r.mat)])]);renderTesserati()};
   $('#nessuno').onclick=()=>{const v=new Set(vis.map(r=>r.mat));sv(KS,ld(KS,[]).filter(m=>!v.has(m)));renderTesserati()};
   $('#sost').onclick=scegliFile;
+  collegaAggiungi();
   collegaPassword();
   collegaPubblica(renderTesserati);
   if(!PUB)caricaPub().then(()=>{if(location.hash==='#tesserati')renderTesserati()});
