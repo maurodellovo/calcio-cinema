@@ -1,6 +1,6 @@
 {
- "aggiornato": "2026-12-12",
- "ultimoCU": "C.U. n. 45 dell'11/12/2026",
+ "aggiornato": "2026-12-17",
+ "ultimoCU": "C.U. n. 46",
  "campionato": "Juniores Under 19 Provinciale Ferrara – Girone A",
  "stagione": "2026/2027",
  "mia": "REN",
@@ -478,15 +478,13 @@
   {
    "g": 8,
    "d": "2026-12-12",
-   "o": "16:00",
    "h": "LAG",
    "a": "OST",
    "n": "Recupero 8ª giornata",
    "r": [
     2,
     3
-   ],
-   "p": true
+   ]
   },
   {
    "g": 8,
@@ -497,8 +495,7 @@
    "r": [
     4,
     2
-   ],
-   "p": true
+   ]
   },
   {
    "g": 8,
@@ -509,8 +506,7 @@
    "r": [
     2,
     0
-   ],
-   "p": true
+   ]
   },
   {
    "g": 9,
@@ -615,10 +611,12 @@
   {
    "g": 10,
    "d": "2026-12-09",
-   "o": "20:00",
    "h": "CAS",
    "a": "REN",
-   "n": "Spostata dal 28/11 – risultato non ancora pubblicato"
+   "r": [
+    10,
+    0
+   ]
   },
   {
    "g": 10,
@@ -2181,6 +2179,153 @@
    "k": "amm",
    "i": 1,
    "cu": 44
+  },
+  {
+   "d": "2026-12-09",
+   "t": "REN",
+   "p": "Nakhli O.",
+   "cu": 46,
+   "k": "esp",
+   "s": "Squalifica 5 gare",
+   "q": 5,
+   "m": "Per reiterate offese al DDG."
+  },
+  {
+   "d": "2026-12-09",
+   "t": "REN",
+   "p": "Fortini M.",
+   "cu": 46,
+   "k": "amm",
+   "i": 3
+  },
+  {
+   "d": "2026-12-09",
+   "t": "REN",
+   "p": "Essamoud Z.",
+   "cu": 46,
+   "k": "amm",
+   "i": 2
+  },
+  {
+   "d": "2026-12-09",
+   "t": "REN",
+   "p": "Guiotto E.",
+   "cu": 46,
+   "k": "amm",
+   "i": 1
+  },
+  {
+   "d": "2026-12-11",
+   "t": "ATL",
+   "p": "Aatata H.",
+   "cu": 46,
+   "k": "amm",
+   "i": 4
+  },
+  {
+   "d": "2026-12-11",
+   "t": "BAL",
+   "p": "El Manqari M.",
+   "cu": 46,
+   "k": "amm",
+   "i": 3
+  },
+  {
+   "d": "2026-12-12",
+   "t": "LAG",
+   "p": "Cusinatti F.",
+   "cu": 46,
+   "k": "esp",
+   "s": "Squalifica 1 gara",
+   "q": 1
+  },
+  {
+   "d": "2026-12-12",
+   "t": "OST",
+   "p": "Baldassari E.",
+   "cu": 46,
+   "k": "amm",
+   "i": 3
+  },
+  {
+   "d": "2026-12-12",
+   "t": "OST",
+   "p": "Trevisani M.",
+   "cu": 46,
+   "k": "amm",
+   "i": 2
+  },
+  {
+   "d": "2026-12-12",
+   "t": "OST",
+   "p": "Zanellati S.",
+   "cu": 46,
+   "k": "amm",
+   "i": 2
+  },
+  {
+   "d": "2026-12-12",
+   "t": "LAG",
+   "p": "Guzzon M.",
+   "cu": 46,
+   "k": "amm",
+   "i": 1
+  },
+  {
+   "d": "2026-12-12",
+   "t": "LAG",
+   "p": "Riberti E.",
+   "cu": 46,
+   "k": "amm",
+   "i": 1
+  },
+  {
+   "d": "2026-12-12",
+   "t": "LAG",
+   "p": "Rivituso G.",
+   "cu": 46,
+   "k": "amm",
+   "i": 1
+  },
+  {
+   "d": "2026-12-14",
+   "t": "CAS",
+   "p": "Nuredini E.",
+   "cu": 46,
+   "k": "amm",
+   "i": 2
+  },
+  {
+   "d": "2026-12-14",
+   "t": "CAS",
+   "p": "Piccaglia S.",
+   "cu": 46,
+   "k": "amm",
+   "i": 2
+  },
+  {
+   "d": "2026-12-14",
+   "t": "ACL",
+   "p": "Boccafogli M.",
+   "cu": 46,
+   "k": "amm",
+   "i": 1
+  },
+  {
+   "d": "2026-12-14",
+   "t": "ACL",
+   "p": "Ivanov A.",
+   "cu": 46,
+   "k": "amm",
+   "i": 1
+  },
+  {
+   "d": "2026-12-14",
+   "t": "COM",
+   "p": "Lica Alberto D.",
+   "cu": 46,
+   "k": "amm",
+   "i": 1
   }
  ],
  "fonteProvv": "https://www.emiliaromagnasport.com/tuttocalcio/classifica.php?gir=388&anno=2026",
@@ -2200,6 +2345,6 @@
   }
  ],
  "nomiCompleti": false,
- "controlloCU": "2026-12-17T11:00",
+ "controlloCU": "2026-12-17T18:00",
  "controlloProvv": "2026-12-17T11:00"
 }
