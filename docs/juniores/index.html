@@ -1095,6 +1095,7 @@ async function renderNotifiche(errore){
   const el=$('#notifiche');
   el.innerHTML='<div class="card"><h2>🔔 Notifiche</h2><p class="muted">Controllo…</p></div>';
   const st=await statoN();
+  if(st.ok&&st.buona&&st.registrata&&st.perm==='granted'){try{localStorage.setItem('notifiche_attive_qui','1')}catch(e){}document.getElementById('avvisoNotif')?.remove()}
   if(!st.ok){el.innerHTML='<div class="card"><h2>🔔 Notifiche</h2><p>Questo browser non supporta le notifiche: apri l\'app da Chrome e aggiungila alla schermata Home.</p></div>';return}
   const perm=st.perm==='granted';
   const primaVolta=!st.pub&&st.locale&&st.sub&&perm;
@@ -1113,7 +1114,7 @@ async function renderNotifiche(errore){
       <p><button class="btn" id="nReg">Registra su GitHub</button> <button class="btn" id="nRic">Ricontrolla</button></p>`;
   else corpo=`<p>Tocca il pulsante e consenti le notifiche${st.pub?', poi su GitHub tocca <b>Create</b> (o <b>Crea</b>)':''}.</p><p><button class="btn" id="nAtt">Attiva notifiche</button></p>`;
   el.innerHTML=`<div class="card"><h2>🔔 Notifiche</h2>
-    <p class="muted">Ad ogni controllo (8, 11, 15, 18, 20) arriva una notifica se ci sono: aggiornamenti dei risultati di una giornata, sanzioni della Reno Centese, spostamenti di una partita della Reno Centese.</p>
+    <p class="muted">A ogni aggiornamento arriva una notifica se ci sono: aggiornamenti dei risultati di una giornata, sanzioni della Reno Centese, spostamenti di una partita della Reno Centese.</p>
     ${errore?`<p style="color:var(--red);font-weight:600">${esc(errore)}</p>`:''}${corpo}
     <p class="muted">Se cancelli i dati di Chrome o reinstalli l'app, torna qui e ripeti: bastano due tocchi. Funziona solo dal tuo account GitHub.</p></div>`;
   const err=e=>renderNotifiche('Errore: '+e.message);
@@ -1135,6 +1136,21 @@ function route(){
   ({squadra:renderSquadra,rosa:renderRosa,prossima:renderProssima,allenamenti:renderAllenamenti,classifica:renderClassifica,partite:renderPartite,sanzioni:renderSanzioni,tesserati:renderTesserati,notifiche:()=>renderNotifiche()})[v]();
 }
 addEventListener('hashchange',route);
+
+// all'apertura: se su questo telefono le notifiche erano attive e ora non lo sono più, avvisa
+async function controllaNotifiche(){
+  try{
+    if(!owner()||!localStorage.getItem('notifiche_attive_qui')||location.hash==='#notifiche')return;
+    const st=await statoN();
+    if(!st.ok||(st.buona&&st.registrata&&st.perm==='granted')){document.getElementById('avvisoNotif')?.remove();return}
+    if(document.getElementById('avvisoNotif'))return;
+    document.querySelector('main').insertAdjacentHTML('afterbegin',`<div class="card" id="avvisoNotif" style="border:2px solid #c62828">
+      <h2>🔔 Notifiche non più attive</h2><p>Su questo telefono le notifiche si sono disattivate (per esempio dopo una pulizia di Chrome): non ti arriveranno avvisi finché non le riattivi.</p>
+      <div class="bar"><button class="btn p" id="riattiva">Riattiva</button></div></div>`);
+    document.getElementById('riattiva').onclick=()=>{document.getElementById('avvisoNotif')?.remove();location.hash='#notifiche'};
+  }catch(e){}
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)controllaNotifiche()});
 // menu laterale: si apre con ☰, si chiude scegliendo una scheda, toccando fuori o scorrendo a sinistra
 function menu(apri){$('#nav').classList.toggle('on',apri);$('#velo').classList.toggle('on',apri);$('#menuBtn').setAttribute('aria-expanded',apri)}
 $('#menuBtn').onclick=()=>menu(true);
@@ -1155,6 +1171,7 @@ fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{
   document.querySelector('nav a').textContent=N[ME];
   $('#foot').innerHTML=`Dati dai comunicati ufficiali della Delegazione FIGC-LND di Ferrara, aggiornati al ${esc(fd(j.aggiornato))} (${esc(j.ultimoCU)}). Fonte: <a href="${esc(j.fonte)}">figcferrara.it/comunicati</a>. I risultati segnati come provvisori vengono da <a href="${esc(j.fonteProvv)}">emiliaromagnasport.com</a> (ultimo controllo ${esc(fd(j.aggiornatoProvv||j.aggiornato))}) e non sono ufficiali finché non li pubblica il comunicato. In caso di dubbio fa fede il comunicato.`;
   route();
+  controllaNotifiche();
 }).catch(()=>{$('#squadra').innerHTML='<div class="card"><h2>Dati non disponibili</h2><p class="muted">Non riesco a caricare i dati. Riprova tra poco.</p></div>'});
 }
 </script>
