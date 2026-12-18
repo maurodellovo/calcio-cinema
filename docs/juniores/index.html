@@ -378,8 +378,33 @@ async function decifra(e,pw){
 }
 const pwSalvata=()=>{try{return localStorage.getItem(KPW)||''}catch(e){return ''}};
 /** Legge un file pubblicato: se cifrato prova a decifrarlo con la password salvata. */
+// ---- file del repository letti e scritti direttamente (gestore e allenatore): pochi secondi invece di 1–3 minuti
+const REPO_API='https://api.github.com/repos/maurodellovo/calcio-cinema/contents/docs/juniores/';
+const tokenGh=()=>{try{return localStorage.getItem('gh_token_calcio_cinema')||''}catch(e){return ''}};
+const SHA={};          // ultima versione vista di ogni file (per scrivere senza sovrascrivere quella di un altro)
+async function leggiApi(file){
+  const r=await fetch(REPO_API+file+'?ref=main&t='+Date.now(),{headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+tokenGh()},cache:'no-store'});
+  if(!r.ok)throw new Error('api '+r.status);
+  const j=await r.json();SHA[file]=j.sha;
+  return JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g,'')))));
+}
+async function scriviApi(file,obj,msg){
+  const corpo=btoa(unescape(encodeURIComponent(JSON.stringify(obj,null,1)+'\n')));
+  for(let i=0;i<3;i++){
+    if(!SHA[file]){try{await leggiApi(file)}catch(e){}}
+    const r=await fetch(REPO_API+file,{method:'PUT',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+tokenGh()},
+      body:JSON.stringify({message:msg,content:corpo,sha:SHA[file],branch:'main'})});
+    if(r.ok){SHA[file]=(await r.json()).content.sha;return 'ok'}
+    if(r.status===401||r.status===403||r.status===404)return 'permesso';
+    if(r.status===409||r.status===422){delete SHA[file];continue} // qualcun altro ha appena salvato: si riprova sulla sua versione
+    return 'errore';
+  }
+  return 'errore';
+}
 async function leggiCifrato(file,vuoto){
-  let j;try{j=await (await fetch(file,{cache:'no-store'})).json()}catch(e){return {...vuoto}}
+  let j;
+  if(puoSegnare()&&tokenGh()){try{j=await leggiApi(file)}catch(e){j=undefined}}
+  if(j===undefined){try{j=await (await fetch(file,{cache:'no-store'})).json()}catch(e){return {...vuoto}}}
   if(!j||!('cifrato' in j))return {...vuoto,...j};       // vecchio formato in chiaro
   if(!j.cifrato)return {...vuoto,nonPubblicato:true};
   const pw=pwSalvata();
@@ -402,6 +427,48 @@ function collegaBlocco(){
   ok.onclick=vai;$('#pwIn').onkeydown=e=>{if(e.key==='Enter')vai()};
 }
 function esci(){if(confirm('Dimenticare la password su questo telefono?')){try{localStorage.removeItem(KPW)}catch(e){}PUB=null;PROS=null;ALL=null;route()}}
+const VIA={};
+// ---- salvataggio automatico: dopo una pausa di qualche secondo, e quando si esce dall'app
+const SALV={},TIMER={};const ATTESA_MS=15000;
+function salvaPresto(q){if(!puoSegnare())return;clearTimeout(TIMER[q]);SALV[q]='attesa';TIMER[q]=setTimeout(()=>salvaOra(q),ATTESA_MS);statoSalvataggio()}
+async function salvaOra(q){
+  clearTimeout(TIMER[q]);delete TIMER[q];
+  if(SALV[q]==='invio'){TIMER[q]=setTimeout(()=>salvaOra(q),3000);return}
+  SALV[q]='invio';statoSalvataggio();
+  let ok=false;try{ok=await ({allenamenti:salvaAllenamenti,prossima:salvaProssima,squadra:salvaSquadra})[q]()}catch(e){ok=false}
+  SALV[q]=ok?'fatto':'errore';SALV[q+'_t']=Date.now();statoSalvataggio();
+}
+function statoSalvataggio(){for(const el of document.querySelectorAll('[data-stato]'))el.innerHTML=testoStato(el.dataset.stato)}
+function testoStato(q){
+  const st=SALV[q],ora=t=>new Date(t).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});
+  const lento=VIA[q]==='workflow'||localStorage.getItem('solo_workflow')==='1';
+  if(st==='attesa')return `<span class="muted">✎ Modifiche da salvare: salvo tra pochi secondi</span> <button class="btn" data-ora="${q}" style="padding:4px 10px">Salva ora</button>`;
+  if(st==='invio')return '<span class="muted">⟳ Salvataggio…</span>';
+  if(st==='errore')return `<b style="color:var(--red)">Salvataggio non riuscito</b> <button class="btn" data-ora="${q}" style="padding:4px 10px">Riprova</button>`;
+  if(st==='fatto')return `<span class="muted">✓ Salvato alle ${ora(SALV[q+'_t'])}${lento?' · gli altri lo vedono tra 1–2 minuti':''}</span>`;
+  return '';
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ora]');if(b)salvaOra(b.dataset.ora)});
+// uscendo dall'app (o cambiando app) si salva subito quello che è in attesa
+document.addEventListener('visibilitychange',()=>{if(document.hidden)for(const q of Object.keys(TIMER))salvaOra(q)});
+addEventListener('pagehide',()=>{for(const q of Object.keys(TIMER))salvaOra(q)});
+function avvisoPermesso(){
+  if(!puoSegnare()||localStorage.getItem('solo_workflow')!=='1')return'';
+  return `<div class="card"><b>Salvataggio più veloce</b><p class="muted">Il token di questo telefono non può scrivere direttamente i file, quindi le modifiche arrivano agli altri in 1–2 minuti.
+    Per averle in pochi secondi: su GitHub apri <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">i tuoi token</a>, scegli quello usato qui,
+    <b>Edit</b> → Repository permissions → <b>Contents: Read and write</b> → Update. Poi tocca <a href="#" id="riprovaDiretto">riprova</a>.</p></div>`;
+}
+document.addEventListener('click',e=>{if(e.target.id==='riprovaDiretto'){e.preventDefault();try{localStorage.removeItem('solo_workflow')}catch(x){}route()}});
+// mentre Allenamenti o Prossima partita sono aperte, ogni 30 secondi si controlla se l'altro ha salvato
+setInterval(async()=>{
+  if(document.hidden||!puoSegnare()||!tokenGh())return;
+  const v=location.hash.slice(1);const q={allenamenti:'allenamenti',prossima:'prossima'}[v];if(!q||TIMER[q]||SALV[q]==='invio')return;
+  const prima=SHA[q+'.json'];if(!prima)return;
+  try{const r=await fetch(REPO_API+q+'.json?ref=main&t='+Date.now(),{method:'GET',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+tokenGh()},cache:'no-store'});
+    if(!r.ok)return;const j=await r.json();if(j.sha===prima)return;
+    if(q==='allenamenti'){ALL=null;const y=scrollY;await renderAllenamenti();scrollTo(0,y)}else{PROS=null;const y=scrollY;await renderProssima();scrollTo(0,y)}
+  }catch(e){}
+},30000);
 /** Pubblica squadra e/o prossima partita cifrate con la password del gestore. */
 async function pubblicaCifrato(quale,obj,pw){
   pw=pw||pwSalvata();
@@ -409,7 +476,14 @@ async function pubblicaCifrato(quale,obj,pw){
   if(!pw){alert('Prima imposta la password per gli altri nella scheda Tesserati');location.hash='#tesserati';return false}
   const dati={aggiornata:adessoLoc(),...obj};
   const env=await cifra(dati,pw);
+  // prima scelta: scrittura diretta del file (serve il permesso "Contents: Read and write" sul token)
+  if(tokenGh()&&localStorage.getItem('solo_workflow')!=='1'){
+    const esito=await scriviApi(quale+'.json',{cifrato:env},`Juniores: ${quale} (salvataggio automatico)`);
+    if(esito==='ok'){VIA[quale]='diretto';return true}
+    if(esito==='permesso')try{localStorage.setItem('solo_workflow','1')}catch(e){}
+  }
   const wf={squadra:'juniores-squadra.yml',prossima:'juniores-prossima.yml',allenamenti:'juniores-allenamenti.yml'}[quale];
+  VIA[quale]='workflow';
   return Aggiorna.pubblica(wf,{[quale]:JSON.stringify({cifrato:env})});
 }
 function adessoLoc(){const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`}
@@ -568,13 +642,13 @@ function renderTesserati(){
     <div class="bar"><button class="btn" id="sost">Sostituisci elenco</button><button class="btn" id="canc">Cancella elenco</button></div>
     <p class="muted">Dati salvati solo su questo dispositivo.</p></div>`+cardAggiungi()+cardPassword()+cardAllenatore();
   for(const c of el.querySelectorAll('input[type=checkbox]'))c.onchange=e=>{
-    const s=new Set(ld(KS,[]));e.target.checked?s.add(e.target.dataset.m):s.delete(e.target.dataset.m);sv(KS,[...s]);
+    const s=new Set(ld(KS,[]));e.target.checked?s.add(e.target.dataset.m):s.delete(e.target.dataset.m);sv(KS,[...s]);salvaPresto('squadra');
     e.target.closest('tr').classList.toggle('sel',e.target.checked);
     $('#cnt').textContent=`${T.length} tesserati · ${s.size} in squadra. Spunta chi va nella scheda Squadra.`;
     aggiornaBanner()};
   $('#tq').oninput=e=>{tq=e.target.value;const p=e.target.selectionStart;renderTesserati();const j=$('#tq');j.focus();j.setSelectionRange(p,p)};
-  $('#tutti').onclick=()=>{sv(KS,[...new Set([...ld(KS,[]),...vis.map(r=>r.mat)])]);renderTesserati()};
-  $('#nessuno').onclick=()=>{const v=new Set(vis.map(r=>r.mat));sv(KS,ld(KS,[]).filter(m=>!v.has(m)));renderTesserati()};
+  $('#tutti').onclick=()=>{sv(KS,[...new Set([...ld(KS,[]),...vis.map(r=>r.mat)])]);salvaPresto('squadra');renderTesserati()};
+  $('#nessuno').onclick=()=>{const v=new Set(vis.map(r=>r.mat));sv(KS,ld(KS,[]).filter(m=>!v.has(m)));salvaPresto('squadra');renderTesserati()};
   $('#sost').onclick=scegliFile;
   collegaAggiungi();
   collegaPassword();
@@ -623,8 +697,17 @@ function bannerPubblica(){
   const inv=ld(KP,null);
   if(inv&&inv.f===firma(L)&&Date.now()-inv.t<5*60000)
     return `<div class="card next"><b>Pubblicazione in corso…</b><p class="muted">Tra un paio di minuti la squadra sarà visibile a tutti. Ricarica la pagina per controllare.</p></div>`;
-  return `<div class="card next"><b>Modifiche non ancora pubblicate</b><p class="muted">Gli altri vedono ancora la squadra precedente (${PUB?PUB.giocatori.length:0} giocatori). La tua: ${L.length} giocatori (con i ruoli).</p>
-    <div class="bar"><button class="btn p" data-pub>Pubblica squadra</button></div></div>`;
+  return `<div class="card next"><p data-stato="squadra">${testoStato('squadra')||`<b>Modifiche non ancora salvate</b> <button class="btn" data-ora="squadra" style="padding:4px 10px">Salva ora</button>`}</p>
+    <p class="muted">Gli altri vedono ancora la squadra precedente (${PUB?PUB.giocatori.length:0} giocatori). La tua: ${L.length} giocatori (con i ruoli).</p></div>`;
+}
+/** Salva la squadra (dai Tesserati per il gestore, solo i ruoli per l'allenatore). */
+async function salvaSquadra(){
+  const L=rosaDaPubblicare();if(!L.length)return true;
+  if(PUB&&!PUB.bloccato&&firma(PUB.giocatori)===firma(L))return true;
+  const ok=await pubblicaCifrato('squadra',{giocatori:L});
+  if(ok){sv(KP,{f:firma(L),t:Date.now()});const rb={};for(const g of L)if(g.ruolo)rb[g.cognome+'|'+g.nome]=g.ruolo;sv('ruoli_base_v1',rb);PUB={...PUB,giocatori:L,bloccato:false,nonPubblicato:false}}
+  if(location.hash==='#rosa'){const y=scrollY;await renderRosa();scrollTo(0,y)}
+  return ok;
 }
 function collegaPubblica(dopo){
   for(const b of document.querySelectorAll('[data-pub]'))b.onclick=async()=>{
@@ -649,8 +732,8 @@ async function renderRosa(){
     ${R.map(r=>{const k=r.cognome+'|'+r.nome,ru=puoSegnare()?(ld('ruoli_v1',{})[k]??r.ruolo??''):(r.ruolo||'');
       return `<tr><td class="t"><b>${esc(r.cognome)}</b></td><td class="t">${esc(r.nome)}</td><td class="n">${esc(r.anno)}</td>
       <td>${puoSegnare()?`<select class="rl" data-k="${esc(k)}" aria-label="Ruolo">${['','P','D','C','A'].map(x=>`<option value="${x}" ${ru===x?'selected':''}>${x||'–'}</option>`).join('')}</select>`:esc(ru)}</td></tr>`}).join('')}
-    </tbody></table></div>${puoSegnare()?'<p class="muted">Ruoli: P portiere, D difensore, C centrocampista, A attaccante. Dopo averli cambiati, premi Pubblica squadra.</p>':''}</div>`);
-  for(const sel of el.querySelectorAll('select.rl'))sel.onchange=e=>{const r=ld('ruoli_v1',{});e.target.value?r[e.target.dataset.k]=e.target.value:delete r[e.target.dataset.k];sv('ruoli_v1',r);const y=scrollY;renderRosa().then(()=>scrollTo(0,y))};
+    </tbody></table></div>${puoSegnare()?'<p class="muted">Ruoli: P portiere, D difensore, C centrocampista, A attaccante. Le modifiche si salvano da sole dopo qualche secondo.</p>':''}</div>`);
+  for(const sel of el.querySelectorAll('select.rl'))sel.onchange=e=>{const r=ld('ruoli_v1',{});e.target.value?r[e.target.dataset.k]=e.target.value:delete r[e.target.dataset.k];sv('ruoli_v1',r);salvaPresto('squadra');const y=scrollY;renderRosa().then(()=>scrollTo(0,y))};
   collegaPubblica(renderRosa);
   if(!puoSegnare()&&pwSalvata()){el.insertAdjacentHTML('beforeend','<p class="muted" style="text-align:center"><a href="#" id="esci">Esci (dimentica la password)</a></p>');$('#esci').onclick=e=>{e.preventDefault();esci()}}
 }
@@ -891,6 +974,16 @@ function sposta(b,a,dest){
   } else if(dest.zona==='P'){ if(st(a)!=='P')inPanchina(a) }
   else if(dest.zona==='N'){ togli(a) }
 }
+/** Salva convocati e formazione della prossima partita (vale l'ultima salvata). */
+async function salvaProssima(){
+  const gara=prossimaGara();if(!gara)return true;
+  const b=bozza(gara),x=payload(gara,b);
+  const ts=Date.now();
+  const ok=await pubblicaCifrato('prossima',{...x,ts});
+  if(ok){sv(KPI,{f:firmaP(x),t:ts});const bb=ld(KB,null);if(bb){bb.base=ts;sv(KB,bb)}const m=ld(KM,{});for(const g of x.giocatori)if(g.num)m[pid(g)]=g.num;sv(KM,m);PROS={...x,ts}}
+  if(location.hash==='#prossima'){const y=scrollY;await renderProssima();scrollTo(0,y)}
+  return ok;
+}
 async function renderProssima(){
   const el=$('#prossima');
   if(!PUB||!PROS){el.innerHTML='<div class="card"><h2>Prossima partita</h2><p class="muted">Caricamento…</p></div>';await Promise.all([PUB?0:caricaPub(),PROS?0:caricaPros(),ALL?0:caricaAll()])}
@@ -934,11 +1027,9 @@ async function renderProssima(){
     </div>
     <div class="card"><h3 style="margin-top:0">Riepilogo</h3>${ALL&&!ALL.nonPubblicato||ld(KA,null)?'<p class="muted" style="margin-top:-6px">Accanto ai nomi: presenze agli allenamenti nelle ultime 6 sedute (es. 4 su 6 = 67%).</p>':''}${elencoFormazione(x.giocatori)}${x.giocatori.length?nonConvocati(x.giocatori):''}
       <div class="bar">${x.giocatori.length?'<button class="btn" id="shc">Condividi convocati</button>':''}${nT?'<button class="btn" id="shf">Condividi formazione</button>':''}</div></div>
-    ${pubOk?(PROS&&PROS.partita?'<p class="muted">Pubblicata: gli altri vedono questa versione.</p>':''):
-      inCorso?'<div class="card next"><b>Pubblicazione in corso…</b><p class="muted">Tra un paio di minuti la vedranno tutti.</p></div>':
-      '<div class="card next"><b>Modifiche non ancora pubblicate</b><div class="bar"><button class="btn p" id="pubp">Pubblica</button></div></div>'}`;
+    <p data-stato="prossima" style="text-align:center">${testoStato('prossima')||(pubOk?(PROS&&PROS.partita?'<span class="muted">✓ Tutto salvato: gli altri vedono questa versione.</span>':''):`<span class="muted">✎ Modifiche non ancora salvate</span> <button class="btn" data-ora="prossima" style="padding:4px 10px">Salva ora</button>`)}</p>${avvisoPermesso()}`;
   // eventi
-  const salva=()=>sv(KB,b);
+  const salva=()=>{sv(KB,b);salvaPresto('prossima')};
   const ridisegna=()=>{const y=scrollY;renderProssima().then(()=>scrollTo(0,y))};
   $('#mMod')&&($('#mMod').onclick=()=>{el.innerHTML=formManuale();collegaManuale()});
   $('#ro').onchange=e=>{b.ritrovo.ora=e.target.value;salva();ridisegna()};
@@ -970,15 +1061,6 @@ async function renderProssima(){
   const t=testi(x);
   $('#shc')&&($('#shc').onclick=()=>condividi(t.conv));
   $('#shf')&&($('#shf').onclick=()=>condividi(t.form));
-  $('#pubp')&&($('#pubp').onclick=async e=>{
-    if(err.length&&!confirm('Ci sono avvisi:\n'+err.join('\n')+'\n\nPubblicare lo stesso?'))return;
-    e.target.disabled=true;e.target.textContent='Invio…';
-    const ts=Date.now();
-    const ok=await pubblicaCifrato('prossima',{...x,ts});if(ok===false&&!pwSalvata())return;
-    if(ok){sv(KPI,{f:firmaP(x),t:ts});const bb=ld(KB,null);if(bb){bb.base=ts;sv(KB,bb)}const m=ld(KM,{});for(const g of x.giocatori)if(g.num)m[pid(g)]=g.num;sv(KM,m)}
-    else alert('GitHub non ha accettato la richiesta: riprova');
-    renderProssima();
-  });
 }
 // ---- Allenamenti: appello e statistiche (gestore modifica, pubblica cifrato; gli altri leggono)
 const KA='allenamenti_v1',KAI='allenamenti_inviati_v1';
@@ -1121,6 +1203,17 @@ function graficoSedute(a,R,selezionabile){
     <p class="muted" style="margin-top:4px"><span class="sa sS">✓</span>presenti <span class="sa sR">R</span>ritardo <span class="sa sG">G</span>giustificati <span class="sa sA">✗</span>assenti ·
     media ${media} in campo per ${settimane?'seduta (barre = settimane)':'seduta'}${selezionabile&&!settimane?' · tocca una barra per aprire la seduta':''}</p>`;
 }
+/** Salva le presenze: ultima versione salvata (anche dell'altro) + le modifiche di questo telefono. */
+async function salvaAllenamenti(){
+  const a=bozzaAll();
+  await caricaAll();const pub=pulitaAll(ALL);
+  const unita=pub?unisciAll(ld(KAB,null)||pub,a,pub):a;
+  const ts=Date.now();
+  const ok=await pubblicaCifrato('allenamenti',{r:unita.r,s:unita.s,note:unita.note,ann:unita.ann,ts,da:allenatore()?'allenatore':'gestore'});
+  if(ok){sv(KA,unita);sv(KAB,{...unita,ts});sv(KAI,{f:firmaA(unita),t:ts});ALL={...unita,ts}}
+  if(location.hash==='#allenamenti'){const y=scrollY;await renderAllenamenti();scrollTo(0,y)}
+  return ok;
+}
 async function renderAllenamenti(){
   const el=$('#allenamenti');
   if(!PUB||!ALL){el.innerHTML='<div class="card"><h2>Allenamenti</h2><p class="muted">Caricamento…</p></div>';await Promise.all([PUB?0:caricaPub(),ALL?0:caricaAll()])}
@@ -1158,10 +1251,9 @@ async function renderAllenamenti(){
       <div class="bar"><button class="btn p" id="aTutti">Tutti presenti</button><button class="btn" id="aAnn">${annullata?'Ripristina seduta':'Seduta annullata'}</button><button class="btn" id="aSh">Condividi</button></div>
       ${annullata?'<p class="muted">Seduta annullata: non conta nelle statistiche.</p>':ORD_R.map(r=>{const L=R.filter(g=>(g.ruolo||'')===r);return L.length?`<div class="ga">${RUOLI[r]}<span>${L.length}</span></div>${L.map(riga).join('')}`:''}).join('')}`}</div>
     <div class="card"><h3 style="margin-top:0">Statistiche</h3>${tabellaStats(a,R)}<div class="bar"><button class="btn" id="aCsv">Esporta per Excel</button></div></div>
-    ${pubOk?(ALL&&!ALL.nonPubblicato?'<p class="muted">Pubblicate: chi ha la password vede queste presenze.</p>':''):inCorso?'<div class="card next"><b>Pubblicazione in corso…</b></div>':
-      '<div class="card next"><b>Presenze non ancora pubblicate</b><div class="bar"><button class="btn p" id="aPub">Pubblica</button></div></div>'}`;
+    <p data-stato="allenamenti" style="text-align:center">${testoStato('allenamenti')||(pubOk?'<span class="muted">✓ Tutto salvato: chi ha la password vede queste presenze.</span>':`<span class="muted">✎ Modifiche non ancora salvate</span> <button class="btn" data-ora="allenamenti" style="padding:4px 10px">Salva ora</button>`)}</p>${avvisoPermesso()}`;
   const ridis=()=>{const y=scrollY;renderAllenamenti().then(()=>scrollTo(0,y))};
-  const salva=()=>sv(KA,a);
+  const salva=()=>{sv(KA,a);salvaPresto('allenamenti')};
   collegaStats(el,renderAllenamenti);
   for(const g of el.querySelectorAll('[data-sed]'))g.onclick=()=>{SEDUTA=g.dataset.sed;renderAllenamenti().then(()=>scrollTo({top:0,behavior:'smooth'}))};
   $('#aData').onchange=e=>{if(e.target.value){SEDUTA=e.target.value;ridis()}};
@@ -1184,14 +1276,7 @@ async function renderAllenamenti(){
     for(const g of R){const k=pid(g);righe.push([g.cognome,g.nome,statsAll(a,k).perc??'',...ds.map(x=>({S:'P',R:'R',G:'G',A:'A'})[statoDi(a,x,k)]||'')])}
     const csv='﻿'+righe.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(';')).join('\r\n');
     const u=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));const l=document.createElement('a');l.href=u;l.download=`presenze-${today}.csv`;l.click();setTimeout(()=>URL.revokeObjectURL(u),2000)};
-  $('#aPub')&&($('#aPub').onclick=async e=>{e.target.disabled=true;e.target.textContent='Invio…';
-    // prima di pubblicare: ultima versione pubblicata (anche di altri) + le modifiche di questo telefono
-    await caricaAll();const pub=pulitaAll(ALL);
-    const unita=pub?unisciAll(ld(KAB,null)||pub,a,pub):a;
-    const ts=Date.now();
-    const ok=await pubblicaCifrato('allenamenti',{r:unita.r,s:unita.s,note:unita.note,ann:unita.ann,ts,da:allenatore()?'allenatore':'gestore'});
-    if(ok){sv(KA,unita);sv(KAB,{...unita,ts});sv(KAI,{f:firmaA(unita),t:ts})}else if(pwSalvata())alert('GitHub non ha accettato la richiesta: riprova');
-    ridis()});
+
 }
 
 // ---- notifiche push (inviate da GitHub Actions quando cambia qualcosa) ----
