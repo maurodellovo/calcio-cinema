@@ -415,7 +415,7 @@ async function pubblicaCifrato(quale,obj,pw){
 function adessoLoc(){const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`}
 function cardAllenatore(){
   return `<div class="card"><h3 style="margin-top:0">Invita un allenatore</h3>
-    <p class="muted">Potrà segnare e pubblicare le presenze agli allenamenti. Non vedrà Tesserati e Notifiche e non potrà cambiare squadra né formazione.</p>
+    <p class="muted">Potrà segnare le presenze agli allenamenti, preparare convocati e formazione della Prossima partita e cambiare i ruoli in Squadra, e pubblicarli. Non vedrà Tesserati e Notifiche e non potrà aggiungere o togliere giocatori dalla squadra.</p>
     <ol class="muted" style="padding-left:18px;line-height:1.5"><li>Crea un token per lui: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com → nuovo token</a>,
       repository solo <b>calcio-cinema</b>, permesso <b>Actions: Read and write</b>, nome per esempio "Allenatore".</li>
       <li>Incollalo qui sotto e tocca <b>Crea invito</b>: si apre la condivisione con il link già pronto.</li></ol>
@@ -427,7 +427,7 @@ function collegaAllenatore(){
   $('#invCrea')&&($('#invCrea').onclick=()=>{
     const t=$('#invTok').value.trim();if(!/^(github_pat_|ghp_)/.test(t))return alert('Incolla il token (inizia con github_pat_)');
     const link=location.origin+location.pathname+'#allenatore='+encodeURIComponent(t);
-    condividi(`Juniores ${N[ME]}: accesso allenatore per le presenze\nApri questo link dal tuo telefono (con Chrome):\n${link}\nPoi inserisci la password della squadra che ti ho dato.`);
+    condividi(`Juniores ${N[ME]}: accesso allenatore\nApri questo link dal tuo telefono (con Chrome):\n${link}\nPoi inserisci la password della squadra che ti ho dato.`);
   });
 }
 /** Apertura del link d'invito: salva token e ruolo allenatore su questo telefono. */
@@ -437,7 +437,7 @@ function configuraAllenatore(){
   history.replaceState(null,'',location.pathname+'#allenamenti'); // il token non resta nell'indirizzo
   if(haToken()&&!allenatore()){alert('Su questo telefono c\'è già l\'accesso da gestore: invito ignorato.');return}
   try{localStorage.setItem('gh_token_calcio_cinema',t);localStorage.setItem(RUOLO_K,'allenatore')}catch(e){}
-  alert('Fatto: da questo telefono puoi segnare e pubblicare le presenze agli allenamenti.'+(pwSalvata()?'':' Ora inserisci la password della squadra.'));
+  alert('Fatto: da questo telefono puoi gestire allenamenti, prossima partita e ruoli della squadra.'+(pwSalvata()?'':' Ora inserisci la password della squadra.'));
 }
 function cardPassword(){
   const pw=pwSalvata();
@@ -457,7 +457,7 @@ function collegaPassword(){
     const sq=PUB&&!PUB.bloccato&&!PUB.nonPubblicato&&PUB.giocatori.length?PUB.giocatori:rosaLocale();
     PUB={...PUB,giocatori:sq,bloccato:false,nonPubblicato:false}; // la formazione si costruisce sulla squadra appena ripubblicata
     let pr=null;
-    if(PROS&&PROS.partita&&!PROS.bloccato&&PROS.giocatori.length)pr={partita:PROS.partita,ritrovo:PROS.ritrovo||{},modulo:PROS.modulo||'',giocatori:PROS.giocatori};
+    if(PROS&&PROS.partita&&!PROS.bloccato&&PROS.giocatori.length)pr={partita:PROS.partita,ritrovo:PROS.ritrovo||{},modulo:PROS.modulo||'',giocatori:PROS.giocatori,ts:PROS.ts||Date.now()};
     else{const g=prossimaGara();if(g){const b=bozza(g);if(Object.keys(b.stati).length)pr=payload(g,b)}}
     const ok1=sq.length?await pubblicaCifrato('squadra',{giocatori:sq},p1):true;
     const ok2=pr?await pubblicaCifrato('prossima',pr,p1):true;
@@ -587,7 +587,7 @@ const haToken=()=>!!(window.Aggiorna&&Aggiorna.proprietario());
 const RUOLO_K='ruolo_juniores';
 const allenatore=()=>{try{return haToken()&&localStorage.getItem(RUOLO_K)==='allenatore'}catch(e){return false}};
 const owner=()=>haToken()&&!allenatore();        // gestore: tutto
-const puoSegnare=()=>haToken();                  // gestore o allenatore: presenze agli allenamenti
+const puoSegnare=()=>haToken();                  // gestore o allenatore: presenze, prossima partita e ruoli della squadra
 const KP='rosa_inviata_v1';
 function rosaLocale(){
   const T=ld(KT,[]),S=new Set(ld(KS,[]));
@@ -598,11 +598,27 @@ function rosaLocale(){
 const firma=L=>JSON.stringify((L||[]).map(g=>[g.cognome,g.nome,g.anno,g.ruolo||'']));
 let PUB=null;
 async function caricaPub(){PUB=await leggiCifrato('squadra.json',{giocatori:[]});
-  if(owner()&&!PUB.bloccato&&localStorage.getItem('ruoli_v1')===null){const r={};for(const g of PUB.giocatori||[])if(g.ruolo)r[g.cognome+'|'+g.nome]=g.ruolo;sv('ruoli_v1',r)}
+  if(puoSegnare()&&!PUB.bloccato&&!PUB.nonPubblicato)sincronizzaRuoli();
   return PUB}
+/** Ruoli: le modifiche fatte su questo telefono (rispetto all'ultima squadra pubblicata vista) restano,
+ *  il resto si aggiorna con quello pubblicato da gestore o allenatore. */
+function ruoliPubblicati(){const r={};for(const g of (PUB&&PUB.giocatori)||[])if(g.ruolo)r[g.cognome+'|'+g.nome]=g.ruolo;return r}
+function sincronizzaRuoli(){
+  const pub=ruoliPubblicati(),base=ld('ruoli_base_v1',null),loc=localStorage.getItem('ruoli_v1')===null?null:ld('ruoli_v1',{});
+  if(loc===null||base===null){sv('ruoli_v1',{...pub,...(loc||{})});sv('ruoli_base_v1',pub);return}
+  const nuovo={...pub};
+  for(const k of new Set([...Object.keys(base),...Object.keys(loc)]))if(base[k]!==loc[k]){if(loc[k])nuovo[k]=loc[k];else delete nuovo[k]}
+  sv('ruoli_v1',nuovo);sv('ruoli_base_v1',pub);
+}
+/** Squadra da pubblicare: il gestore la compone dai Tesserati; l'allenatore cambia solo i ruoli di quella pubblicata. */
+function rosaDaPubblicare(){
+  if(owner())return rosaLocale();
+  const ru=ld('ruoli_v1',{});
+  return ((PUB&&PUB.giocatori)||[]).map(g=>({...g,ruolo:ru[g.cognome+'|'+g.nome]??g.ruolo??''}));
+}
 function bannerPubblica(){
-  if(!owner()||!ld(KT,[]).length)return'';
-  const L=rosaLocale();
+  if(owner()?!ld(KT,[]).length:!(allenatore()&&PUB&&!PUB.bloccato&&!PUB.nonPubblicato&&PUB.giocatori.length))return'';
+  const L=rosaDaPubblicare();
   if(PUB&&firma(PUB.giocatori)===firma(L))return'';
   const inv=ld(KP,null);
   if(inv&&inv.f===firma(L)&&Date.now()-inv.t<5*60000)
@@ -612,12 +628,12 @@ function bannerPubblica(){
 }
 function collegaPubblica(dopo){
   for(const b of document.querySelectorAll('[data-pub]'))b.onclick=async()=>{
-    const L=rosaLocale();
-    if(!pwSalvata()){alert('Prima imposta la password per gli altri (in fondo alla scheda Tesserati)');location.hash='#tesserati';return}
+    const L=rosaDaPubblicare();
+    if(!pwSalvata()&&owner()){alert('Prima imposta la password per gli altri (in fondo alla scheda Tesserati)');location.hash='#tesserati';return}
     if(!confirm(`Pubblicare la squadra (${L.length} giocatori: cognome, nome, anno e ruolo)? La vedrà chi ha la password.`))return;
     b.disabled=true;b.textContent='Invio…';
     const ok=await pubblicaCifrato('squadra',{giocatori:L});
-    if(ok){sv(KP,{f:firma(L),t:Date.now()})}else alert('GitHub non ha accettato la richiesta: riprova');
+    if(ok){sv(KP,{f:firma(L),t:Date.now()});const rb={};for(const g of L)if(g.ruolo)rb[g.cognome+'|'+g.nome]=g.ruolo;sv('ruoli_base_v1',rb)}else alert('GitHub non ha accettato la richiesta: riprova');
     dopo();
   };
 }
@@ -630,13 +646,13 @@ async function renderRosa(){
   el.innerHTML=bannerPubblica()+(!R.length?`<div class="card"><h2>Squadra</h2><p class="muted">La squadra non è ancora stata pubblicata.</p></div>`
    :`<div class="card"><h2>Squadra</h2><p class="muted">${R.length} giocatori${PUB.aggiornata?' · aggiornata il '+esc(dt(PUB.aggiornata)):''}</p>
     <div class="scroll"><table class="rosa"><thead><tr><th class="t">Cognome</th><th class="t">Nome</th><th>Anno</th><th>Ruolo</th></tr></thead><tbody>
-    ${R.map(r=>{const k=r.cognome+'|'+r.nome,ru=owner()?(ld('ruoli_v1',{})[k]??r.ruolo??''):(r.ruolo||'');
+    ${R.map(r=>{const k=r.cognome+'|'+r.nome,ru=puoSegnare()?(ld('ruoli_v1',{})[k]??r.ruolo??''):(r.ruolo||'');
       return `<tr><td class="t"><b>${esc(r.cognome)}</b></td><td class="t">${esc(r.nome)}</td><td class="n">${esc(r.anno)}</td>
-      <td>${owner()?`<select class="rl" data-k="${esc(k)}" aria-label="Ruolo">${['','P','D','C','A'].map(x=>`<option value="${x}" ${ru===x?'selected':''}>${x||'–'}</option>`).join('')}</select>`:esc(ru)}</td></tr>`}).join('')}
-    </tbody></table></div>${owner()?'<p class="muted">Ruoli: P portiere, D difensore, C centrocampista, A attaccante. Dopo averli cambiati, premi Pubblica squadra.</p>':''}</div>`);
+      <td>${puoSegnare()?`<select class="rl" data-k="${esc(k)}" aria-label="Ruolo">${['','P','D','C','A'].map(x=>`<option value="${x}" ${ru===x?'selected':''}>${x||'–'}</option>`).join('')}</select>`:esc(ru)}</td></tr>`}).join('')}
+    </tbody></table></div>${puoSegnare()?'<p class="muted">Ruoli: P portiere, D difensore, C centrocampista, A attaccante. Dopo averli cambiati, premi Pubblica squadra.</p>':''}</div>`);
   for(const sel of el.querySelectorAll('select.rl'))sel.onchange=e=>{const r=ld('ruoli_v1',{});e.target.value?r[e.target.dataset.k]=e.target.value:delete r[e.target.dataset.k];sv('ruoli_v1',r);const y=scrollY;renderRosa().then(()=>scrollTo(0,y))};
   collegaPubblica(renderRosa);
-  if(!owner()&&pwSalvata()){el.insertAdjacentHTML('beforeend','<p class="muted" style="text-align:center"><a href="#" id="esci">Esci (dimentica la password)</a></p>');$('#esci').onclick=e=>{e.preventDefault();esci()}}
+  if(!puoSegnare()&&pwSalvata()){el.insertAdjacentHTML('beforeend','<p class="muted" style="text-align:center"><a href="#" id="esci">Esci (dimentica la password)</a></p>');$('#esci').onclick=e=>{e.preventDefault();esci()}}
 }
 
 // ---- Prossima partita: convocati e formazione (modifica solo il proprietario, pubblica per tutti)
@@ -760,7 +776,8 @@ const MODULI={
 };
 const RUOLO_POSTO={P:'Portiere',D:'Difensore',C:'Centrocampista',A:'Attaccante'};
 let SEL=null; // giocatore selezionato (pid)
-function ruoloDi(k){return ld(KR,{})[k]||''}
+const ruoliTutti=()=>({...ruoliPubblicati(),...ld(KR,{})});
+function ruoloDi(k){return ruoliTutti()[k]||''}
 function primoPanchina(b,k){
   const usati=new Set(Object.keys(b.stati).filter(x=>x!==k).map(x=>b.num[x]).filter(Boolean));
   let n=12;while(usati.has(n))n++;return n;
@@ -796,9 +813,11 @@ function disponi(b){
 function bozza(gara){
   let b=ld(KB,null);
   const k=chiaveGara(gara);
+  const tsPub=PROS&&PROS.partita&&chiaveGara(PROS.partita)===k?(PROS.ts||0):0;
+  if(b&&b.k===k&&tsPub&&tsPub>(b.base||0))b=null; // pubblicata da qualcun altro dopo l'ultima volta: si riparte da quella
   if(!b||b.k!==k){
     // nuova partita: riparte vuota; se c'è già una pubblicazione per questa gara, la usa come base
-    b={k,ritrovo:{ora:'',luogo:''},stati:{},num:{},posti:{},modulo:'4-4-2'};
+    b={k,ritrovo:{ora:'',luogo:''},stati:{},num:{},posti:{},modulo:'4-4-2',base:tsPub};
     if(PROS&&PROS.partita&&chiaveGara(PROS.partita)===k){
       b.ritrovo={...b.ritrovo,...PROS.ritrovo};if(MODULI[PROS.modulo])b.modulo=PROS.modulo;
       for(const g of PROS.giocatori){b.stati[pid(g)]=g.stato;if(g.num)b.num[pid(g)]=g.num;if(g.posto!=null)b.posti[pid(g)]=g.posto}
@@ -809,7 +828,7 @@ function bozza(gara){
   return b;
 }
 function payload(gara,b){
-  const ruoli=ld(KR,{});
+  const ruoli=ruoliTutti();
   const giocatori=(PUB.giocatori||[]).filter(g=>b.stati[pid(g)]).map(g=>({cognome:g.cognome,nome:g.nome,anno:g.anno||'',
     ruolo:ruoli[pid(g)]||'',stato:b.stati[pid(g)],num:b.num[pid(g)]||null,posto:b.stati[pid(g)]==='T'?b.posti[pid(g)]:null}));
   return {partita:{g:gara.g,d:gara.d,o:gara.o||'',h:gara.h,a:gara.a},ritrovo:{ora:b.ritrovo.ora||'',luogo:b.ritrovo.luogo||''},modulo:b.modulo,giocatori};
@@ -876,8 +895,8 @@ async function renderProssima(){
   const el=$('#prossima');
   if(!PUB||!PROS){el.innerHTML='<div class="card"><h2>Prossima partita</h2><p class="muted">Caricamento…</p></div>';await Promise.all([PUB?0:caricaPub(),PROS?0:caricaPros(),ALL?0:caricaAll()])}
   const gara=prossimaGara();
-  if(PUB.bloccato||(!owner()&&PROS.bloccato)){el.innerHTML=bloccoHtml('Prossima partita',PUB.bloccato?PUB:PROS);collegaBlocco();return}
-  if(!owner()){ // sola lettura
+  if(PUB.bloccato||(!puoSegnare()&&PROS.bloccato)){el.innerHTML=bloccoHtml('Prossima partita',PUB.bloccato?PUB:PROS);collegaBlocco();return}
+  if(!puoSegnare()){ // sola lettura
     const x=PROS&&PROS.partita&&PROS.partita.d>=today?PROS:null;
     const rit=x&&(x.ritrovo.ora||x.ritrovo.luogo)?`<p>Ritrovo: <b>${esc([x.ritrovo.ora,x.ritrovo.luogo].filter(Boolean).join(' – '))}</b></p>`:'';
     const haCampo=x&&x.modulo&&x.giocatori.some(g=>g.stato==='T'&&g.posto!=null);
@@ -889,7 +908,7 @@ async function renderProssima(){
     return;
   }
   if(!gara){el.innerHTML=formManuale();collegaManuale();return}
-  const b=bozza(gara),ruoli=ld(KR,{});
+  const b=bozza(gara),ruoli=ruoliTutti();
   const R=(PUB.giocatori||[]);
   const x=payload(gara,b),{err}=controlli(x.giocatori);
   const nT=x.giocatori.filter(g=>g.stato==='T').length,nP=x.giocatori.length-nT;
@@ -954,8 +973,9 @@ async function renderProssima(){
   $('#pubp')&&($('#pubp').onclick=async e=>{
     if(err.length&&!confirm('Ci sono avvisi:\n'+err.join('\n')+'\n\nPubblicare lo stesso?'))return;
     e.target.disabled=true;e.target.textContent='Invio…';
-    const ok=await pubblicaCifrato('prossima',x);if(ok===false&&!pwSalvata())return;
-    if(ok){sv(KPI,{f:firmaP(x),t:Date.now()});const m=ld(KM,{});for(const g of x.giocatori)if(g.num)m[pid(g)]=g.num;sv(KM,m)}
+    const ts=Date.now();
+    const ok=await pubblicaCifrato('prossima',{...x,ts});if(ok===false&&!pwSalvata())return;
+    if(ok){sv(KPI,{f:firmaP(x),t:ts});const bb=ld(KB,null);if(bb){bb.base=ts;sv(KB,bb)}const m=ld(KM,{});for(const g of x.giocatori)if(g.num)m[pid(g)]=g.num;sv(KM,m)}
     else alert('GitHub non ha accettato la richiesta: riprova');
     renderProssima();
   });
