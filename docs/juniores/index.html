@@ -1129,9 +1129,10 @@ async function renderAllenamenti(){
   if(!puoSegnare()){
     const a=ALL.nonPubblicato?null:ALL;
     const ss=a?sedute(a):[];
-    el.innerHTML=`<div class="card"><h2>Allenamenti</h2>${!a||!ss.length?'<p class="muted">Presenze non ancora pubblicate.</p>':
+    el.innerHTML=(a&&ss.length?`<div class="card"><h3 style="margin-top:0">Andamento</h3>${graficoSedute(a,R,false)}</div>`:'')+
+      `<div class="card"><h2>Allenamenti</h2>${!a||!ss.length?'<p class="muted">Presenze non ancora pubblicate.</p>':
       `<p class="muted">${ss.length} sedute registrate · ultima ${esc(dataIt(ss[0]))}</p>`}</div>`+
-      (a&&ss.length?`<div class="card"><h3 style="margin-top:0">Andamento</h3>${graficoSedute(a,R,false)}</div><div class="card"><h3 style="margin-top:0">Statistiche</h3>${tabellaStats(a,R)}</div>`:'');
+      (a&&ss.length?`<div class="card"><h3 style="margin-top:0">Statistiche</h3>${tabellaStats(a,R)}</div>`:'');
     collegaStats(el,renderAllenamenti);
     return;
   }
@@ -1147,7 +1148,8 @@ async function renderAllenamenti(){
   const riga=g=>{const k=pid(g),c=statoDi(a,d,k),nota=(a.note[d]||{})[k];return `<div class="gio" data-k="${esc(k)}">
     <div class="nm"><b>${esc(g.cognome)}</b> ${esc(g.nome)}${tagFQ(g)}${nota?`<div class="muted" style="font-size:12px">📝 ${esc(nota)}</div>`:''}</div>
     <div class="ctl"><span class="seg sa4">${Object.keys(STATI_A).map(x=>`<button data-s="${x}" aria-pressed="${c===x}" aria-label="${STATI_A[x].n}" class="b${x}">${STATI_A[x].t}</button>`).join('')}</span><button class="btn nota" aria-label="Nota">✎</button></div></div>`};
-  el.innerHTML=`<div class="card next"><p class="muted">Seduta</p>
+  el.innerHTML=`${sedute(a).length?`<div class="card"><h3 style="margin-top:0">Andamento</h3>${graficoSedute(a,R,true)}</div>`:''}
+    <div class="card next"><p class="muted">Seduta</p>
       <div class="rit" style="grid-template-columns:1fr auto"><input id="aData" type="date" value="${d}" aria-label="Data della seduta"><button class="btn" id="aOggi">Oggi</button></div>
       <h2 style="margin:8px 0 2px">${esc(dataIt(d))}${GIORNI_ALL.includes(giornoSett(d))?'':' <span class="tag">extra</span>'}${annullata?' <span class="tag r">annullata</span>':''}</h2>
       ${recenti.length?`<div class="chips" style="margin-top:8px">${recenti.map(x=>`<button class="pc nc ${x===d?'sel':''}" data-d="${x}">${esc(dataIt(x))}</button>`).join('')}</div>`:''}</div>
@@ -1155,7 +1157,6 @@ async function renderAllenamenti(){
     <div class="card">${!R.length?'<p class="muted">Prima pubblica la squadra.</p>':`
       <div class="bar"><button class="btn p" id="aTutti">Tutti presenti</button><button class="btn" id="aAnn">${annullata?'Ripristina seduta':'Seduta annullata'}</button><button class="btn" id="aSh">Condividi</button></div>
       ${annullata?'<p class="muted">Seduta annullata: non conta nelle statistiche.</p>':ORD_R.map(r=>{const L=R.filter(g=>(g.ruolo||'')===r);return L.length?`<div class="ga">${RUOLI[r]}<span>${L.length}</span></div>${L.map(riga).join('')}`:''}).join('')}`}</div>
-    ${sedute(a).length?`<div class="card"><h3 style="margin-top:0">Andamento</h3>${graficoSedute(a,R,true)}</div>`:''}
     <div class="card"><h3 style="margin-top:0">Statistiche</h3>${tabellaStats(a,R)}<div class="bar"><button class="btn" id="aCsv">Esporta per Excel</button></div></div>
     ${pubOk?(ALL&&!ALL.nonPubblicato?'<p class="muted">Pubblicate: chi ha la password vede queste presenze.</p>':''):inCorso?'<div class="card next"><b>Pubblicazione in corso…</b></div>':
       '<div class="card next"><b>Presenze non ancora pubblicate</b><div class="bar"><button class="btn p" id="aPub">Pubblica</button></div></div>'}`;
