@@ -405,6 +405,7 @@ function esci(){if(confirm('Dimenticare la password su questo telefono?')){try{l
 /** Pubblica squadra e/o prossima partita cifrate con la password del gestore. */
 async function pubblicaCifrato(quale,obj,pw){
   pw=pw||pwSalvata();
+  if(!pw&&allenatore()){pw=prompt('Password della squadra (quella che ti ha dato il gestore)');if(!pw)return false;try{localStorage.setItem(KPW,pw)}catch(e){}}
   if(!pw){alert('Prima imposta la password per gli altri nella scheda Tesserati');location.hash='#tesserati';return false}
   const dati={aggiornata:adessoLoc(),...obj};
   const env=await cifra(dati,pw);
@@ -412,6 +413,32 @@ async function pubblicaCifrato(quale,obj,pw){
   return Aggiorna.pubblica(wf,{[quale]:JSON.stringify({cifrato:env})});
 }
 function adessoLoc(){const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`}
+function cardAllenatore(){
+  return `<div class="card"><h3 style="margin-top:0">Invita un allenatore</h3>
+    <p class="muted">Potrà segnare e pubblicare le presenze agli allenamenti. Non vedrà Tesserati e Notifiche e non potrà cambiare squadra né formazione.</p>
+    <ol class="muted" style="padding-left:18px;line-height:1.5"><li>Crea un token per lui: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com → nuovo token</a>,
+      repository solo <b>calcio-cinema</b>, permesso <b>Actions: Read and write</b>, nome per esempio "Allenatore".</li>
+      <li>Incollalo qui sotto e tocca <b>Crea invito</b>: si apre la condivisione con il link già pronto.</li></ol>
+    <input id="invTok" type="password" placeholder="github_pat_…" style="width:100%;font:inherit;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:inherit">
+    <div class="bar"><button class="btn" id="invCrea">Crea invito</button></div>
+    <p class="muted">Il link contiene il token: mandalo solo a lui. Per togliergli l'accesso basta eliminare quel token su GitHub.</p></div>`;
+}
+function collegaAllenatore(){
+  $('#invCrea')&&($('#invCrea').onclick=()=>{
+    const t=$('#invTok').value.trim();if(!/^(github_pat_|ghp_)/.test(t))return alert('Incolla il token (inizia con github_pat_)');
+    const link=location.origin+location.pathname+'#allenatore='+encodeURIComponent(t);
+    condividi(`Juniores ${N[ME]}: accesso allenatore per le presenze\nApri questo link dal tuo telefono (con Chrome):\n${link}\nPoi inserisci la password della squadra che ti ho dato.`);
+  });
+}
+/** Apertura del link d'invito: salva token e ruolo allenatore su questo telefono. */
+function configuraAllenatore(){
+  const m=location.hash.match(/^#allenatore=(.+)$/);if(!m)return;
+  const t=decodeURIComponent(m[1]);
+  history.replaceState(null,'',location.pathname+'#allenamenti'); // il token non resta nell'indirizzo
+  if(haToken()&&!allenatore()){alert('Su questo telefono c\'è già l\'accesso da gestore: invito ignorato.');return}
+  try{localStorage.setItem('gh_token_calcio_cinema',t);localStorage.setItem(RUOLO_K,'allenatore')}catch(e){}
+  alert('Fatto: da questo telefono puoi segnare e pubblicare le presenze agli allenamenti.'+(pwSalvata()?'':' Ora inserisci la password della squadra.'));
+}
 function cardPassword(){
   const pw=pwSalvata();
   return `<div class="card"><h3 style="margin-top:0">Password per gli altri</h3>
@@ -436,7 +463,7 @@ function collegaPassword(){
     const ok2=pr?await pubblicaCifrato('prossima',pr,p1):true;
     if(!ALL)await caricaAll();
     const al=ALL&&!ALL.bloccato&&!ALL.nonPubblicato?ALL:null;
-    if(al)await pubblicaCifrato('allenamenti',{r:al.r,s:al.s,note:al.note||{},ann:al.ann||[]},p1);
+    if(al)await pubblicaCifrato('allenamenti',{r:al.r,s:al.s,note:al.note||{},ann:al.ann||[],ts:al.ts||Date.now()},p1);
     if(ok1&&ok2){try{localStorage.setItem(KPW,p1)}catch(x){}
       sv(KP,{f:firma(sq),t:Date.now()});if(pr)sv(KPI,{f:firmaP(pr),t:Date.now()});
       alert('Password impostata. Tra un paio di minuti squadra e formazione saranno visibili solo con la nuova password.')}
@@ -528,7 +555,7 @@ function renderTesserati(){
     <p>Importa il tabulato atleti (file Excel scaricato dal portale FIGC).</p>
     <div class="bar"><button class="btn p" id="imp">Importa elenco (.xlsx)</button></div>
     <p class="muted">I dati restano solo su questo telefono, in questo browser: non vengono caricati su GitHub né condivisi. Codice fiscale e status non vengono salvati.</p></div>`;
-    $('#imp').onclick=scegliFile;el.insertAdjacentHTML('beforeend',cardAggiungi());collegaAggiungi();return}
+    $('#imp').onclick=scegliFile;el.insertAdjacentHTML('beforeend',cardAggiungi()+cardAllenatore());collegaAggiungi();collegaAllenatore();return}
   const vis=T.filter(r=>!tq||r.nome.toLowerCase().includes(tq.toLowerCase()));
   el.innerHTML=bannerPubblica()+`<div class="card"><h2>Tesserati</h2>
     <p class="muted" id="cnt">${T.length} tesserati · ${S.size} in squadra. Spunta chi va nella scheda Squadra.</p>
@@ -539,7 +566,7 @@ function renderTesserati(){
       <td class="t">${esc(r.nome)}</td><td>${esc(itD(r.nasc))}</td><td>${esc(r.mat)}</td><td>${esc(itD(r.scad))}</td></tr>`).join('')}
     </tbody></table></div>
     <div class="bar"><button class="btn" id="sost">Sostituisci elenco</button><button class="btn" id="canc">Cancella elenco</button></div>
-    <p class="muted">Dati salvati solo su questo dispositivo.</p></div>`+cardAggiungi()+cardPassword();
+    <p class="muted">Dati salvati solo su questo dispositivo.</p></div>`+cardAggiungi()+cardPassword()+cardAllenatore();
   for(const c of el.querySelectorAll('input[type=checkbox]'))c.onchange=e=>{
     const s=new Set(ld(KS,[]));e.target.checked?s.add(e.target.dataset.m):s.delete(e.target.dataset.m);sv(KS,[...s]);
     e.target.closest('tr').classList.toggle('sel',e.target.checked);
@@ -551,11 +578,16 @@ function renderTesserati(){
   $('#sost').onclick=scegliFile;
   collegaAggiungi();
   collegaPassword();
+  collegaAllenatore();
   collegaPubblica(renderTesserati);
   if(!PUB)caricaPub().then(()=>{if(location.hash==='#tesserati')renderTesserati()});
   $('#canc').onclick=()=>{if(confirm('Cancellare l\'elenco dei tesserati e la squadra da questo telefono?')){localStorage.removeItem(KT);localStorage.removeItem(KS);renderTesserati()}};
 }
-const owner=()=>!!(window.Aggiorna&&Aggiorna.proprietario());
+const haToken=()=>!!(window.Aggiorna&&Aggiorna.proprietario());
+const RUOLO_K='ruolo_juniores';
+const allenatore=()=>{try{return haToken()&&localStorage.getItem(RUOLO_K)==='allenatore'}catch(e){return false}};
+const owner=()=>haToken()&&!allenatore();        // gestore: tutto
+const puoSegnare=()=>haToken();                  // gestore o allenatore: presenze agli allenamenti
 const KP='rosa_inviata_v1';
 function rosaLocale(){
   const T=ld(KT,[]),S=new Set(ld(KS,[]));
@@ -945,6 +977,43 @@ function bozzaAll(){
     sv(KA,a)}
   return a;
 }
+/** Unione delle presenze tra più persone (gestore e allenatore).
+ * KAB = ultima versione pubblicata su cui si basa la bozza di questo telefono.
+ * Le modifiche locali = differenze bozza↔KAB; si applicano sopra l'ultima versione pubblicata. */
+const KAB='allenamenti_base_v1';
+function mappaAll(a){
+  const c={},n={};
+  for(const d in a.s||{})for(let i=0;i<(a.r||[]).length;i++){const x=(a.s[d]||'')[i];if(x&&x!=='-')c[d+'|'+a.r[i]]=x}
+  for(const d in a.note||{})for(const k in a.note[d])n[d+'|'+k]=a.note[d][k];
+  return {c,n,ann:new Set(a.ann||[])};
+}
+function daMappa(m,ordine){
+  const a={r:[...ordine],s:{},note:{},ann:[...m.ann].sort()};
+  for(const key in m.c){const [d,k]=[key.slice(0,10),key.slice(11)];setStato(a,d,k,m.c[key])}
+  for(const key in m.n){const [d,k]=[key.slice(0,10),key.slice(11)];(a.note[d]=a.note[d]||{})[k]=m.n[key]}
+  return a;
+}
+const pulitaAll=x=>x&&!x.bloccato&&!x.nonPubblicato?{r:x.r||[],s:x.s||{},note:x.note||{},ann:x.ann||[],ts:x.ts||0,aggiornata:x.aggiornata||''}:null;
+/** Applica a "sopra" le modifiche fatte in "bozza" rispetto a "base". */
+function unisciAll(base,bozza,sopra){
+  const B=mappaAll(base||{}),L=mappaAll(bozza),T=mappaAll(sopra||{});
+  for(const key of new Set([...Object.keys(B.c),...Object.keys(L.c)]))if(B.c[key]!==L.c[key]){if(L.c[key])T.c[key]=L.c[key];else delete T.c[key]}
+  for(const key of new Set([...Object.keys(B.n),...Object.keys(L.n)]))if(B.n[key]!==L.n[key]){if(L.n[key])T.n[key]=L.n[key];else delete T.n[key]}
+  for(const d of new Set([...B.ann,...L.ann]))if(B.ann.has(d)!==L.ann.has(d)){if(L.ann.has(d))T.ann.add(d);else T.ann.delete(d)}
+  const ordine=[...((sopra&&sopra.r)||[])];for(const k of bozza.r||[])if(!ordine.includes(k))ordine.push(k);
+  return daMappa(T,ordine);
+}
+const piuRecente=(x,y)=>(x.ts||0)>(y.ts||0)||(!(x.ts||y.ts)&&(x.aggiornata||'')>(y.aggiornata||''));
+/** All'apertura: se qualcun altro ha pubblicato dopo, porta le sue presenze nella bozza tenendo le proprie modifiche. */
+function sincronizzaAll(){
+  const pub=pulitaAll(ALL);if(!pub)return;
+  const base=ld(KAB,null),bozza=ld(KA,null);
+  if(!bozza){sv(KA,{r:pub.r,s:pub.s,note:pub.note,ann:pub.ann});sv(KAB,pub);return}
+  if(!base){ // prima volta con l'unione: la bozza attuale conta come modifiche sopra il pubblicato
+    sv(KA,unisciAll(pub,bozza,pub));sv(KAB,pub);return}
+  if(!piuRecente(pub,base))return;
+  sv(KA,unisciAll(base,bozza,pub));sv(KAB,pub);
+}
 function statoDi(a,data,k){const i=a.r.indexOf(k);const c=(a.s[data]||'')[i];return c&&c!=='-'?c:''}
 function setStato(a,data,k,c){
   let i=a.r.indexOf(k);if(i<0){a.r.push(k);i=a.r.length-1}
@@ -963,9 +1032,9 @@ function statsAll(a,k,daData){
 }
 /** Presenze (anche in ritardo) nelle ultime 6 sedute della squadra: {n, di}. */
 function ult6(a,k){const ss=sedute(a).slice(0,6);return {n:ss.filter(d=>['S','R'].includes(statoDi(a,d,k))).length,di:ss.length}}
-function ult6Di(k){const a=owner()?ld(KA,null):(ALL&&!ALL.bloccato&&!ALL.nonPubblicato?ALL:null);if(!a||!a.r)return null;const u=ult6(a,k);return u.di?u:null}
+function ult6Di(k){const a=puoSegnare()?ld(KA,null):(ALL&&!ALL.bloccato&&!ALL.nonPubblicato?ALL:null);if(!a||!a.r)return null;const u=ult6(a,k);return u.di?u:null}
 function percAll(k){ // per la Prossima partita
-  const a=owner()?ld(KA,null):(ALL&&!ALL.bloccato?ALL:null);if(!a||!a.r)return null;
+  const a=puoSegnare()?ld(KA,null):(ALL&&!ALL.bloccato?ALL:null);if(!a||!a.r)return null;
   return statsAll(a,k).perc;
 }
 const unMeseFa=()=>{const d=new Date();d.setMonth(d.getMonth()-1);return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
@@ -986,20 +1055,22 @@ function tabellaStats(a,R){
 async function renderAllenamenti(){
   const el=$('#allenamenti');
   if(!PUB||!ALL){el.innerHTML='<div class="card"><h2>Allenamenti</h2><p class="muted">Caricamento…</p></div>';await Promise.all([PUB?0:caricaPub(),ALL?0:caricaAll()])}
-  if(PUB.bloccato||(!owner()&&ALL.bloccato)){el.innerHTML=bloccoHtml('Allenamenti',PUB.bloccato?PUB:ALL);collegaBlocco();return}
+  if(PUB.bloccato||(!puoSegnare()&&ALL.bloccato)){el.innerHTML=bloccoHtml('Allenamenti',PUB.bloccato?PUB:ALL);collegaBlocco();return}
   const R=(PUB.giocatori||[]).slice().sort((x,y)=>ORD_R.indexOf(x.ruolo||'')-ORD_R.indexOf(y.ruolo||'')||x.cognome.localeCompare(y.cognome));
-  if(!owner()){
+  if(!puoSegnare()){
     const a=ALL.nonPubblicato?null:ALL;
     const ss=a?sedute(a):[];
     el.innerHTML=`<div class="card"><h2>Allenamenti</h2>${!a||!ss.length?'<p class="muted">Presenze non ancora pubblicate.</p>':
       `<p class="muted">${ss.length} sedute registrate · ultima ${esc(dataIt(ss[0]))}</p>${tabellaStats(a,R)}`}</div>`;
     return;
   }
+  sincronizzaAll();
   const a=bozzaAll();
   if(!SEDUTA)SEDUTA=prossimaSeduta();
   const d=SEDUTA,annullata=a.ann.includes(d);
   const cont={S:0,R:0,G:0,A:0,'':0};for(const g of R)cont[statoDi(a,d,pid(g))]++;
-  const pubOk=firmaA(ALL&&!ALL.bloccato&&!ALL.nonPubblicato?{r:ALL.r,s:ALL.s,ann:ALL.ann||[],note:ALL.note||{}}:null)===firmaA(a);
+  const pubOk=firmaA(ALL&&!ALL.bloccato&&!ALL.nonPubblicato?{r:ALL.r,s:ALL.s,ann:ALL.ann||[],note:ALL.note||{}}:null)===firmaA(a)
+    ||(ld(KAB,null)&&firmaA(ld(KAB,null))===firmaA(a)&&!piuRecente(pulitaAll(ALL)||{},ld(KAB,null)));
   const inv=ld(KAI,null),inCorso=!pubOk&&inv&&inv.f===firmaA(a)&&Date.now()-inv.t<5*60000;
   const recenti=sedute(a).slice(0,8);
   const riga=g=>{const k=pid(g),c=statoDi(a,d,k),nota=(a.note[d]||{})[k];return `<div class="gio" data-k="${esc(k)}">
@@ -1039,8 +1110,12 @@ async function renderAllenamenti(){
     const csv='﻿'+righe.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(';')).join('\r\n');
     const u=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));const l=document.createElement('a');l.href=u;l.download=`presenze-${today}.csv`;l.click();setTimeout(()=>URL.revokeObjectURL(u),2000)};
   $('#aPub')&&($('#aPub').onclick=async e=>{e.target.disabled=true;e.target.textContent='Invio…';
-    const ok=await pubblicaCifrato('allenamenti',{r:a.r,s:a.s,note:a.note,ann:a.ann});
-    if(ok){sv(KAI,{f:firmaA(a),t:Date.now()})}else if(pwSalvata())alert('GitHub non ha accettato la richiesta: riprova');
+    // prima di pubblicare: ultima versione pubblicata (anche di altri) + le modifiche di questo telefono
+    await caricaAll();const pub=pulitaAll(ALL);
+    const unita=pub?unisciAll(ld(KAB,null)||pub,a,pub):a;
+    const ts=Date.now();
+    const ok=await pubblicaCifrato('allenamenti',{r:unita.r,s:unita.s,note:unita.note,ann:unita.ann,ts,da:allenatore()?'allenatore':'gestore'});
+    if(ok){sv(KA,unita);sv(KAB,{...unita,ts});sv(KAI,{f:firmaA(unita),t:ts})}else if(pwSalvata())alert('GitHub non ha accettato la richiesta: riprova');
     ridis()});
 }
 
@@ -1170,6 +1245,7 @@ fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{
   $('#ultimo').textContent='Ultimo controllo: '+ul.join(' · ');
   document.querySelector('nav a').textContent=N[ME];
   $('#foot').innerHTML=`Dati dai comunicati ufficiali della Delegazione FIGC-LND di Ferrara, aggiornati al ${esc(fd(j.aggiornato))} (${esc(j.ultimoCU)}). Fonte: <a href="${esc(j.fonte)}">figcferrara.it/comunicati</a>. I risultati segnati come provvisori vengono da <a href="${esc(j.fonteProvv)}">emiliaromagnasport.com</a> (ultimo controllo ${esc(fd(j.aggiornatoProvv||j.aggiornato))}) e non sono ufficiali finché non li pubblica il comunicato. In caso di dubbio fa fede il comunicato.`;
+  configuraAllenatore();
   route();
   controllaNotifiche();
 }).catch(()=>{$('#squadra').innerHTML='<div class="card"><h2>Dati non disponibili</h2><p class="muted">Non riesco a caricare i dati. Riprova tra poco.</p></div>'});
