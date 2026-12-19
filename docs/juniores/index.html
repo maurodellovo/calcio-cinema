@@ -150,6 +150,10 @@ td.pt{font-weight:700;font-size:17px}
 .gio .nm{font-size:15px}.gio .nm b{font-weight:700}
 .gio .ctl{display:flex;gap:6px;align-items:center;flex-wrap:nowrap;justify-content:flex-end}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.schede{display:flex;gap:0;margin:0 0 12px;position:sticky;top:0;z-index:3;background:var(--bg);padding:6px 0}
+.schede button{flex:1;font:inherit;font-size:15px;font-weight:700;padding:10px 6px;border:1px solid var(--line);background:var(--card);color:inherit;cursor:pointer}
+.schede button:first-child{border-radius:999px 0 0 999px}.schede button:last-child{border-radius:0 999px 999px 0}.schede button+button{border-left:0}
+.schede button[aria-pressed=true]{background:var(--pitch);color:#fff;border-color:var(--pitch)}
 .seg button{font:inherit;font-size:15px;font-weight:700;border:0;background:transparent;color:inherit;width:38px;height:36px;padding:0;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--pitch);color:#fff}
 .seg button.p[aria-pressed=true]{background:#5b6b63}
@@ -1216,6 +1220,12 @@ async function salvaAllenamenti(){
   if(location.hash==='#allenamenti'){const y=scrollY;await renderAllenamenti();scrollTo(0,y)}
   return ok;
 }
+// schede della pagina Allenamenti (la scelta resta su questo telefono)
+const TAB_K='scheda_allenamenti_v1';
+function schedaAll(possibili){let t='';try{t=localStorage.getItem(TAB_K)||''}catch(e){}return possibili.includes(t)?t:possibili[0]}
+function barraSchede(possibili,att){const N_={seduta:'Seduta',andamento:'Andamento',stat:'Statistiche'};
+  return `<div class="schede">${possibili.map(x=>`<button data-tab="${x}" aria-pressed="${x===att}">${N_[x]}</button>`).join('')}</div>`}
+function collegaSchede(el){for(const b of el.querySelectorAll('[data-tab]'))b.onclick=()=>{try{localStorage.setItem(TAB_K,b.dataset.tab)}catch(e){}renderAllenamenti().then(()=>scrollTo(0,0))}}
 async function renderAllenamenti(){
   const el=$('#allenamenti');
   if(!PUB||!ALL){el.innerHTML='<div class="card"><h2>Allenamenti</h2><p class="muted">Caricamento…</p></div>';await Promise.all([PUB?0:caricaPub(),ALL?0:caricaAll()])}
@@ -1224,11 +1234,12 @@ async function renderAllenamenti(){
   if(!puoSegnare()){
     const a=ALL.nonPubblicato?null:ALL;
     const ss=a?sedute(a):[];
-    el.innerHTML=(a&&ss.length?`<div class="card"><h3 style="margin-top:0">Andamento</h3>${graficoSedute(a,R,false)}</div>`:'')+
-      `<div class="card"><h2>Allenamenti</h2>${!a||!ss.length?'<p class="muted">Presenze non ancora pubblicate.</p>':
-      `<p class="muted">${ss.length} sedute registrate · ultima ${esc(dataIt(ss[0]))}</p>`}</div>`+
-      (a&&ss.length?`<div class="card"><h3 style="margin-top:0">Statistiche</h3>${tabellaStats(a,R)}</div>`:'');
-    collegaStats(el,renderAllenamenti);
+    if(!a||!ss.length){el.innerHTML='<div class="card"><h2>Allenamenti</h2><p class="muted">Presenze non ancora pubblicate.</p></div>';return}
+    const tab=schedaAll(['andamento','stat']);
+    el.innerHTML=barraSchede(['andamento','stat'],tab)+`<p class="muted" style="margin:-4px 0 10px">${ss.length} sedute registrate · ultima ${esc(dataIt(ss[0]))}</p>`+
+      (tab==='andamento'?`<div class="card"><h3 style="margin-top:0">Andamento</h3>${graficoSedute(a,R,false)}</div>`
+        :`<div class="card"><h3 style="margin-top:0">Statistiche</h3>${tabellaStats(a,R)}</div>`);
+    collegaSchede(el);collegaStats(el,renderAllenamenti);
     return;
   }
   sincronizzaAll();
@@ -1243,23 +1254,26 @@ async function renderAllenamenti(){
   const riga=g=>{const k=pid(g),c=statoDi(a,d,k),nota=(a.note[d]||{})[k];return `<div class="gio" data-k="${esc(k)}">
     <div class="nm"><b>${esc(g.cognome)}</b> ${esc(g.nome)}${tagFQ(g)}${nota?`<div class="muted" style="font-size:12px">📝 ${esc(nota)}</div>`:''}</div>
     <div class="ctl"><span class="seg sa4">${Object.keys(STATI_A).map(x=>`<button data-s="${x}" aria-pressed="${c===x}" aria-label="${STATI_A[x].n}" class="b${x}">${STATI_A[x].t}</button>`).join('')}</span><button class="btn nota" aria-label="Nota">✎</button></div></div>`};
-  el.innerHTML=`${sedute(a).length?`<div class="card"><h3 style="margin-top:0">Andamento</h3>${graficoSedute(a,R,true)}</div>`:''}
-    <div class="card next"><p class="muted">Seduta</p>
+  const tab=schedaAll(['seduta','andamento','stat']);
+  const corpoSeduta=`<div class="card next"><p class="muted">Seduta</p>
       <div class="rit" style="grid-template-columns:1fr auto"><input id="aData" type="date" value="${d}" aria-label="Data della seduta"><button class="btn" id="aOggi">Oggi</button></div>
       <h2 style="margin:8px 0 2px">${esc(dataIt(d))}${GIORNI_ALL.includes(giornoSett(d))?'':' <span class="tag">extra</span>'}${annullata?' <span class="tag r">annullata</span>':''}</h2>
       ${recenti.length?`<div class="chips" style="margin-top:8px">${recenti.map(x=>`<button class="pc nc ${x===d?'sel':''}" data-d="${x}">${esc(dataIt(x))}</button>`).join('')}</div>`:''}</div>
     <div class="cont"><span>✓ ${cont.S}</span><span>R ${cont.R}</span><span>G ${cont.G}</span><span>✗ ${cont.A}</span><span class="muted">da segnare ${cont['']}</span></div>
     <div class="card">${!R.length?'<p class="muted">Prima pubblica la squadra.</p>':`
       <div class="bar"><button class="btn p" id="aTutti">Tutti presenti</button><button class="btn" id="aAnn">${annullata?'Ripristina seduta':'Seduta annullata'}</button><button class="btn" id="aSh">Condividi</button></div>
-      ${annullata?'<p class="muted">Seduta annullata: non conta nelle statistiche.</p>':ORD_R.map(r=>{const L=R.filter(g=>(g.ruolo||'')===r);return L.length?`<div class="ga">${RUOLI[r]}<span>${L.length}</span></div>${L.map(riga).join('')}`:''}).join('')}`}</div>
-    <div class="card"><h3 style="margin-top:0">Statistiche</h3>${tabellaStats(a,R)}<div class="bar"><button class="btn" id="aCsv">Esporta per Excel</button></div></div>
-    <p data-stato="allenamenti" style="text-align:center">${testoStato('allenamenti')||(pubOk?'<span class="muted">✓ Tutto salvato: chi ha la password vede queste presenze.</span>':`<span class="muted">✎ Modifiche non ancora salvate</span> <button class="btn" data-ora="allenamenti" style="padding:4px 10px">Salva ora</button>`)}</p>${avvisoPermesso()}`;
+      ${annullata?'<p class="muted">Seduta annullata: non conta nelle statistiche.</p>':ORD_R.map(r=>{const L=R.filter(g=>(g.ruolo||'')===r);return L.length?`<div class="ga">${RUOLI[r]}<span>${L.length}</span></div>${L.map(riga).join('')}`:''}).join('')}`}</div>`;
+  el.innerHTML=barraSchede(['seduta','andamento','stat'],tab)+
+    (tab==='seduta'?corpoSeduta
+     :tab==='andamento'?(sedute(a).length?`<div class="card"><h3 style="margin-top:0">Andamento</h3>${graficoSedute(a,R,true)}<p class="muted">Tocca una barra per aprire quella seduta.</p></div>`:'<div class="card"><p class="muted">Ancora nessuna seduta segnata.</p></div>')
+     :`<div class="card"><h3 style="margin-top:0">Statistiche</h3>${tabellaStats(a,R)}<div class="bar"><button class="btn" id="aCsv">Esporta per Excel</button></div></div>`)+
+    `<p data-stato="allenamenti" style="text-align:center">${testoStato('allenamenti')||(pubOk?'<span class="muted">✓ Tutto salvato: chi ha la password vede queste presenze.</span>':`<span class="muted">✎ Modifiche non ancora salvate</span> <button class="btn" data-ora="allenamenti" style="padding:4px 10px">Salva ora</button>`)}</p>${avvisoPermesso()}`;
   const ridis=()=>{const y=scrollY;renderAllenamenti().then(()=>scrollTo(0,y))};
   const salva=()=>{sv(KA,a);salvaPresto('allenamenti')};
-  collegaStats(el,renderAllenamenti);
-  for(const g of el.querySelectorAll('[data-sed]'))g.onclick=()=>{SEDUTA=g.dataset.sed;renderAllenamenti().then(()=>scrollTo({top:0,behavior:'smooth'}))};
-  $('#aData').onchange=e=>{if(e.target.value){SEDUTA=e.target.value;ridis()}};
-  $('#aOggi').onclick=()=>{SEDUTA=prossimaSeduta();ridis()};
+  collegaSchede(el);collegaStats(el,renderAllenamenti);
+  for(const g of el.querySelectorAll('[data-sed]'))g.onclick=()=>{SEDUTA=g.dataset.sed;try{localStorage.setItem(TAB_K,'seduta')}catch(e){}renderAllenamenti().then(()=>scrollTo({top:0,behavior:'smooth'}))};
+  $('#aData')&&($('#aData').onchange=e=>{if(e.target.value){SEDUTA=e.target.value;ridis()}});
+  $('#aOggi')&&($('#aOggi').onclick=()=>{SEDUTA=prossimaSeduta();ridis()});
   for(const b of el.querySelectorAll('[data-d]'))b.onclick=()=>{SEDUTA=b.dataset.d;ridis()};
   $('#aTutti')&&($('#aTutti').onclick=()=>{for(const g of R){const k=pid(g);if(!statoDi(a,d,k))setStato(a,d,k,'S')}salva();ridis()});
   $('#aAnn')&&($('#aAnn').onclick=()=>{a.ann=annullata?a.ann.filter(x=>x!==d):[...a.ann,d];salva();ridis()});
@@ -1272,12 +1286,12 @@ async function renderAllenamenti(){
     const per=c=>R.filter(g=>statoDi(a,d,pid(g))===c).map(g=>'• '+nomeBreve(g)).join('\n');
     const t=`🏃 Allenamento ${dataIt(d)} – ${N[ME]}\n`+(annullata?'\nAnnullato':['S','R','G','A'].map(c=>{const L=per(c);return L?`\n${STATI_A[c].n} (${L.split('\n').length}):\n${L}`:''}).join('\n'));
     condividi(t)});
-  $('#aCsv').onclick=()=>{
+  $('#aCsv')&&($('#aCsv').onclick=()=>{
     const ds=sedute(a).slice().reverse();
     const righe=[['Cognome','Nome','% stagione',...ds.map(x=>x.split('-').reverse().join('/'))]];
     for(const g of R){const k=pid(g);righe.push([g.cognome,g.nome,statsAll(a,k).perc??'',...ds.map(x=>({S:'P',R:'R',G:'G',A:'A'})[statoDi(a,x,k)]||'')])}
     const csv='﻿'+righe.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(';')).join('\r\n');
-    const u=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));const l=document.createElement('a');l.href=u;l.download=`presenze-${today}.csv`;l.click();setTimeout(()=>URL.revokeObjectURL(u),2000)};
+    const u=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));const l=document.createElement('a');l.href=u;l.download=`presenze-${today}.csv`;l.click();setTimeout(()=>URL.revokeObjectURL(u),2000)});
 
 }
 
