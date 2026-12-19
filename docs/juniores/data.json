@@ -470,10 +470,14 @@
   {
    "g": 8,
    "d": "2026-12-12",
-   "o": "16:00",
    "h": "COP",
    "a": "BON",
-   "n": "Sospesa (fonte non ufficiale) – in attesa del comunicato"
+   "n": "Sospesa (fonte non ufficiale) – in attesa del comunicato",
+   "r": [
+    1,
+    1
+   ],
+   "p": true
   },
   {
    "g": 8,
@@ -2350,5 +2354,5 @@
  ],
  "nomiCompleti": false,
  "controlloCU": "2026-12-19T18:00",
- "controlloProvv": "2026-12-19T18:00"
+ "controlloProvv": "2026-12-19T18:56"
 }
