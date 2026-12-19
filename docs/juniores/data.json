@@ -687,10 +687,14 @@
   {
    "g": 11,
    "d": "2026-12-19",
-   "o": "17:30",
    "h": "OST",
    "a": "BAL",
-   "n": "Rinviata (fonte non ufficiale) – in attesa del comunicato"
+   "n": "Rinviata (fonte non ufficiale) – in attesa del comunicato",
+   "r": [
+    1,
+    3
+   ],
+   "p": true
   }
  ],
  "sanzioni": [
@@ -2354,5 +2358,5 @@
  ],
  "nomiCompleti": false,
  "controlloCU": "2026-12-19T20:00",
- "controlloProvv": "2026-12-19T18:59"
+ "controlloProvv": "2026-12-19T20:00"
 }
