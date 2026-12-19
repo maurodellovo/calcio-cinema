@@ -1132,8 +1132,10 @@ function statsAll(a,k,daData){
     if(c==='S')p++;else if(c==='R')r++;else if(c==='G')g++;else as++;if(ult.length<3)ult.push(c)}
   const tot=p+r+g+as;return {p,r,g,a:as,tot,perc:tot?Math.round((p+r)/tot*100):null,ult};
 }
-/** Presenze (anche in ritardo) nelle ultime 6 sedute della squadra: {n, di}. */
-function ult6(a,k){const ss=sedute(a).slice(0,6);return {n:ss.filter(d=>['S','R'].includes(statoDi(a,d,k))).length,di:ss.length}}
+/** Presenze (anche in ritardo) nelle ultime 6 sedute della squadra, contando solo quelle dal primo allenamento
+ *  in cui il giocatore è segnato (chi arriva a stagione iniziata non viene penalizzato): {n, di}. */
+function ult6(a,k){const tutte=sedute(a),prima=tutte.filter(d=>statoDi(a,d,k)).pop();
+  const ss=prima?tutte.filter(d=>d>=prima).slice(0,6):[];return {n:ss.filter(d=>['S','R'].includes(statoDi(a,d,k))).length,di:ss.length}}
 function ult6Di(k){const a=puoSegnare()?ld(KA,null):(ALL&&!ALL.bloccato&&!ALL.nonPubblicato?ALL:null);if(!a||!a.r)return null;const u=ult6(a,k);return u.di?u:null}
 function percAll(k){ // per la Prossima partita
   const a=puoSegnare()?ld(KA,null):(ALL&&!ALL.bloccato?ALL:null);if(!a||!a.r)return null;
@@ -1159,8 +1161,8 @@ function tabellaStats(a,R){
     return ((vx??0)-(vy??0))*o.d||(y.s.perc??-1)-(x.s.perc??-1)||x.g.cognome.localeCompare(y.g.cognome)});
   const th=(c,t,cl='')=>`<th class="${cl}" data-ord="${c}" style="cursor:pointer;white-space:nowrap">${t}${o.c===c?(o.d<0?' ▼':' ▲'):''}</th>`;
   return `<table class="cls st"><thead><tr>${th('nome','Giocatore','t')}${th('stag','Stag.')}${th('mese','Mese')}${th('ult6','Ult. 6')}<th>Ultime</th></tr></thead><tbody>
-  ${righe.map(({g,s,m})=>`<tr><td class="t">${esc(cogn(g))} <small class="muted">${esc(g.nome)}</small></td><td><b>${s.perc??'–'}${s.perc!=null?'%':''}</b></td><td>${m.perc??'–'}${m.perc!=null?'%':''}</td><td>${ult6(a,pid(g)).n}/${ult6(a,pid(g)).di}</td><td style="white-space:nowrap">${s.ult.slice().reverse().map(pallinoA).join('')}</td></tr>`).join('')}
-  </tbody></table><p class="muted">Ult. 6 = allenamenti fatti (anche in ritardo) nelle ultime 6 sedute della squadra. Percentuale = presenze sulle sedute in cui il giocatore è segnato. Giustificati e assenti contano come non presenti. Tocca un'intestazione per ordinare.</p>`;
+  ${righe.map(({g,s,m})=>`<tr><td class="t">${esc(cogn(g))} <small class="muted">${esc(g.nome)}</small></td><td><b>${s.perc??'–'}${s.perc!=null?'%':''}</b></td><td>${m.perc??'–'}${m.perc!=null?'%':''}</td><td>${ult6(a,pid(g)).di?ult6(a,pid(g)).n+'/'+ult6(a,pid(g)).di:'–'}</td><td style="white-space:nowrap">${s.ult.slice().reverse().map(pallinoA).join('')}</td></tr>`).join('')}
+  </tbody></table><p class="muted">Ult. 6 = allenamenti fatti (anche in ritardo) nelle ultime 6 sedute della squadra (per chi è arrivato da poco, solo quelle dal suo primo allenamento). Percentuale = presenze sulle sedute in cui il giocatore è segnato. Giustificati e assenti contano come non presenti. Tocca un'intestazione per ordinare.</p>`;
 }
 /** Tocchi sulle intestazioni: stessa colonna = inverte, colonna nuova = dal più alto (A→Z per il nome). */
 function collegaStats(el,ridisegna){
