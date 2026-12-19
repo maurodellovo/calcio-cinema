@@ -686,7 +686,7 @@
    "o": "17:30",
    "h": "OST",
    "a": "BAL",
-   "n": "Spostata a sabato 19/12 – campo Gulinelli-Polet"
+   "n": "Rinviata (fonte non ufficiale) – in attesa del comunicato"
   }
  ],
  "sanzioni": [
@@ -2333,7 +2333,7 @@
   }
  ],
  "fonteProvv": "https://www.emiliaromagnasport.com/tuttocalcio/classifica.php?gir=388&anno=2026",
- "aggiornatoProvv": "2026-12-18",
+ "aggiornatoProvv": "2026-12-19",
  "zone": [
   {
    "da": 1,
@@ -2350,5 +2350,5 @@
  ],
  "nomiCompleti": false,
  "controlloCU": "2026-12-18T20:00",
- "controlloProvv": "2026-12-18T20:00"
+ "controlloProvv": "2026-12-19T08:00"
 }
