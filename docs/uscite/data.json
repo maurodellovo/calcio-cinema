@@ -1,6 +1,6 @@
 {
- "aggiornato": "2026-12-17",
- "controllato": "2026-12-17T00:07",
+ "aggiornato": "2026-12-19",
+ "controllato": "2026-12-19T18:56",
  "mesi": [
   {
    "id": "novembre-2026",
@@ -893,7 +893,7 @@
    "m": "dicembre-2026"
   },
   {
-   "t": "Nella Gioia e nel Dolore",
+   "t": "Nella gioia e nel dolore",
    "u": "https://www.mymovies.it/film/2026/nella-gioia-e-nel-dolore/",
    "y": 2026,
    "g": "Drammatico",
@@ -1055,6 +1055,15 @@
    "m": "gennaio-2027"
   },
   {
+   "t": "Fargo",
+   "u": "https://www.mymovies.it/film/1996/fargo/",
+   "y": 1996,
+   "g": "Drammatico",
+   "c": "USA",
+   "d": "2027-01-11",
+   "m": "gennaio-2027"
+  },
+  {
    "t": "Asterix e il Regno di Nubia",
    "u": "https://www.mymovies.it/film/2026/asterix-e-il-regno-di-nubia/",
    "y": 2026,
@@ -1136,15 +1145,6 @@
    "m": "gennaio-2027"
   },
   {
-   "t": "Fargo",
-   "u": "https://www.mymovies.it/film/1996/fargo/",
-   "y": 1996,
-   "g": "Drammatico",
-   "c": "USA",
-   "d": "2027-01-18",
-   "m": "gennaio-2027"
-  },
-  {
    "t": "Lucio",
    "u": "https://www.mymovies.it/film/2027/lucio/",
    "y": 2027,
@@ -1154,12 +1154,12 @@
    "m": "gennaio-2027"
   },
   {
-   "t": "Artificial",
-   "u": "https://www.mymovies.it/film/2026/artificial/",
+   "t": "La stanza degli altri",
+   "u": "https://www.mymovies.it/film/2026/la-stanza-degli-altri/",
    "y": 2026,
-   "g": "Biografico, Commedia, Drammatico",
-   "c": "Gran Bretagna, Italia, USA",
-   "d": "2027-01-20",
+   "g": "Documentario",
+   "c": "Italia",
+   "d": "2027-01-19",
    "m": "gennaio-2027"
   },
   {
@@ -1226,20 +1226,20 @@
    "m": "gennaio-2027"
   },
   {
-   "t": "Animal Friends",
-   "u": "https://www.mymovies.it/film/2027/animal-friends/",
-   "y": 2027,
-   "g": "Animazione, Avventura, Azione",
-   "c": "USA",
-   "d": "2027-01-22",
-   "m": "gennaio-2027"
-  },
-  {
    "t": "'O Sang - Il miracolo di San Gennaro",
    "u": "https://www.mymovies.it/film/2026/o-sang-il-miracolo-di-san-gennaro/",
    "y": 2026,
    "g": "Documentario",
    "c": "Italia",
+   "d": "2027-01-25",
+   "m": "gennaio-2027"
+  },
+  {
+   "t": "La terza notte",
+   "u": "https://www.mymovies.it/film/2026/la-terza-notte/",
+   "y": 2026,
+   "g": "Drammatico, Storico",
+   "c": "",
    "d": "2027-01-25",
    "m": "gennaio-2027"
   },
