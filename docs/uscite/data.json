@@ -1,6 +1,6 @@
 {
- "aggiornato": "2026-12-21",
- "controllato": "2026-12-21T01:00",
+ "aggiornato": "2026-12-23",
+ "controllato": "2026-12-23T08:57",
  "mesi": [
   {
    "id": "novembre-2026",
@@ -974,7 +974,7 @@
    "m": "dicembre-2026"
   },
   {
-   "t": "Angry Birds 3 - Terremoto in Famiglia",
+   "t": "Angry Birds 3 - Terremoto in famiglia",
    "u": "https://www.mymovies.it/film/2026/angry-birds-3-terremoto-in-famiglia/",
    "y": 2026,
    "g": "Animazione",
@@ -1040,7 +1040,7 @@
    "t": "Uno si distrae al bivio",
    "u": "https://www.mymovies.it/film/2026/uno-si-distrae-al-bivio/",
    "y": 2026,
-   "g": "Western",
+   "g": "Documentario",
    "c": "Italia",
    "d": "2027-01-08",
    "m": "gennaio-2027"
@@ -1301,6 +1301,6 @@
  "dichiaratiCinema": {
   "novembre-2026": 58,
   "dicembre-2026": 36,
-  "gennaio-2027": 36
+  "gennaio-2027": 38
  }
 }
