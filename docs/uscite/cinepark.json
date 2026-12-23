@@ -16,10 +16,6 @@
    "s": [
     [
      "2026-12-23",
-     "18:15"
-    ],
-    [
-     "2026-12-23",
      "20:45"
     ],
     [
@@ -143,10 +139,6 @@
    "s": [
     [
      "2026-12-23",
-     "18:15"
-    ],
-    [
-     "2026-12-23",
      "21:00"
     ],
     [
@@ -216,10 +208,6 @@
    "prezzo": "",
    "img": "https://secure.webtic.it/api/HandlerLocandinaEx.ashx?idcinema=5105&idevento=5472&i=jpg-m&t=151220261415",
    "s": [
-    [
-     "2026-12-23",
-     "18:15"
-    ],
     [
      "2026-12-23",
      "21:00"
@@ -307,6 +295,25 @@
    ]
   },
   {
+   "t": "Exit 8",
+   "u": "https://www.cinepark.it/cento/scheda-film.php?id_film=2582",
+   "g": "Horror, Mistero",
+   "regia": "Genki Kawamura",
+   "durata": "01:34",
+   "prezzo": "",
+   "img": "https://secure.webtic.it/api/HandlerLocandinaEx.ashx?idcinema=5105&idevento=5468&i=jpg-m&t=081220261509",
+   "s": [
+    [
+     "2026-12-23",
+     "21:30"
+    ],
+    [
+     "2026-12-24",
+     "21:30"
+    ]
+   ]
+  },
+  {
    "t": "Il Re Dei Re - La Piu' Grande Storia",
    "u": "https://www.cinepark.it/cento/scheda-film.php?id_film=2598",
    "g": "Avventura, Animazione, Famiglia, Fantasy",
@@ -315,10 +322,6 @@
    "prezzo": "BIGLIETTO INTERO 10€ RIDOTTO 8€",
    "img": "https://secure.webtic.it/api/HandlerLocandinaEx.ashx?idcinema=5105&idevento=5473&i=jpg-m&t=151220261419",
    "s": [
-    [
-     "2026-12-23",
-     "18:30"
-    ],
     [
      "2026-12-24",
      "18:30"
@@ -335,10 +338,6 @@
    "img": "https://secure.webtic.it/api/HandlerLocandinaEx.ashx?idcinema=5105&idevento=5454&i=jpg-m&t=241120261539",
    "s": [
     [
-     "2026-12-23",
-     "19:30"
-    ],
-    [
      "2026-12-24",
      "19:30"
     ]
@@ -354,31 +353,8 @@
    "img": "https://secure.webtic.it/api/HandlerLocandinaEx.ashx?idcinema=5105&idevento=5466&i=jpg-m&t=301120262027",
    "s": [
     [
-     "2026-12-23",
-     "19:30"
-    ],
-    [
      "2026-12-24",
      "19:30"
-    ]
-   ]
-  },
-  {
-   "t": "Exit 8",
-   "u": "https://www.cinepark.it/cento/scheda-film.php?id_film=2582",
-   "g": "Horror, Mistero",
-   "regia": "Genki Kawamura",
-   "durata": "01:34",
-   "prezzo": "",
-   "img": "https://secure.webtic.it/api/HandlerLocandinaEx.ashx?idcinema=5105&idevento=5468&i=jpg-m&t=081220261509",
-   "s": [
-    [
-     "2026-12-23",
-     "21:30"
-    ],
-    [
-     "2026-12-24",
-     "21:30"
     ]
    ]
   },
@@ -764,6 +740,6 @@
    ]
   }
  ],
- "aggiornato": "2026-12-23T08:58",
- "controllato": "2026-12-23T14:01"
+ "aggiornato": "2026-12-23T20:08",
+ "controllato": "2026-12-23T20:08"
 }
