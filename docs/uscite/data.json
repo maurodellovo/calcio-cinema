@@ -1,6 +1,6 @@
 {
  "aggiornato": "2026-12-23",
- "controllato": "2026-12-23T08:57",
+ "controllato": "2026-12-23T14:00",
  "mesi": [
   {
    "id": "novembre-2026",
@@ -1145,6 +1145,15 @@
    "m": "gennaio-2027"
   },
   {
+   "t": "La luce del mondo",
+   "u": "https://www.mymovies.it/film/2025/la-luce-del-mondo/",
+   "y": 2025,
+   "g": "Animazione",
+   "c": "USA",
+   "d": "2027-01-16",
+   "m": "gennaio-2027"
+  },
+  {
    "t": "Lucio",
    "u": "https://www.mymovies.it/film/2027/lucio/",
    "y": 2027,
@@ -1213,6 +1222,15 @@
    "y": 2026,
    "g": "Biografico",
    "c": "USA",
+   "d": "2027-01-21",
+   "m": "gennaio-2027"
+  },
+  {
+   "t": "Momo - La Storia del Tempo Perduto",
+   "u": "https://www.mymovies.it/film/2025/momo/",
+   "y": 2025,
+   "g": "Fantastico",
+   "c": "Germania",
    "d": "2027-01-21",
    "m": "gennaio-2027"
   },
