@@ -1,0 +1,58 @@
+name: Raccolta differenziata
+
+on:
+  # Nessun orario programmato su GitHub: l'aggiornamento lo avvia l'app Automazioni sul telefono
+  # (giorni e orari scelti in Aggiornamenti → Raccolta) o il widget "Aggiorna".
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  aggiorna:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      - name: Calendari della raccolta (Geovest, Massa Finalese zona 4)
+        id: rd
+        working-directory: scripts
+        run: python raccolta.py
+
+      - name: Salva i calendari
+        run: |
+          git config user.name "aggiornamento-automatico"
+          git config user.email "actions@users.noreply.github.com"
+          for tentativo in 1 2 3; do
+            git add docs/raccolta
+            if git diff --cached --quiet; then echo "Nessuna modifica"; exit 0; fi
+            git commit -q -m "Raccolta differenziata $(date -u +%Y-%m-%d)"
+            if git pull --rebase -q && git push -q; then echo "Salvato"; exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            git fetch -q origin main && git reset -q --hard origin/main
+            (cd scripts && python raccolta.py)
+            sleep $((tentativo * 5))
+          done
+          exit 1
+
+      - name: Avviso se qualcosa non torna
+        if: steps.rd.outputs.problemi == 'si'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TESTO: ${{ steps.rd.outputs.testo }}
+        run: |
+          titolo="Problema nell'aggiornamento: Raccolta differenziata"
+          n=$(gh issue list --state open --search "in:title \"$titolo\"" --json number -q '.[0].number')
+          corpo=$(printf "%s\n\nEsecuzione: %s/%s/actions/runs/%s" "$TESTO" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID")
+          if [ -n "$n" ]; then gh issue comment "$n" --body "$corpo"; else gh issue create --title "$titolo" --body "$corpo"; fi
