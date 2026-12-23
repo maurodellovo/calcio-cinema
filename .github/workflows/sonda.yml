@@ -5,4 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q beautifulsoup4 && python3 sonda/cento.py
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q -r requirements.txt
+      - run: cd scripts && python cinepark.py && python -c "import json;d=json.load(open('../docs/uscite/cinepark.json'));print('OUT',json.dumps(d,ensure_ascii=False)[:6000])"
