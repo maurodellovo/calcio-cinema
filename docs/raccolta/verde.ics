@@ -1,0 +1,661 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//maurodellovo//raccolta Massa Finalese//IT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Raccolta Verde leggero
+NAME:Raccolta Verde leggero
+X-WR-CALDESC:Geovest Finale Emilia zona 4 (Massa Finalese): verde leggero, la sera prima del ritiro
+X-WR-TIMEZONE:Europe/Rome
+COLOR:#2E7D32
+X-APPLE-CALENDAR-COLOR:#2E7D32
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VTIMEZONE
+TZID:Europe/Rome
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:raccolta-z4-verde-2026-01-15@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20260114T181000
+DTEND;TZID=Europe/Rome:20260114T183000
+SUMMARY:🌿 Verde leggero: esporre per domani
+DESCRIPTION:Ritiro verde leggero 15/01/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#2E7D32
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verde leggero: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-verde-2026-02-05@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20260204T181000
+DTEND;TZID=Europe/Rome:20260204T183000
+SUMMARY:🌿 Verde leggero: esporre per domani
+DESCRIPTION:Ritiro verde leggero 05/02/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#2E7D32
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verde leggero: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-verde-2026-02-26@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20260225T181000
+DTEND;TZID=Europe/Rome:20260225T183000
+SUMMARY:🌿 Verde leggero: esporre per domani
+DESCRIPTION:Ritiro verde leggero 26/02/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#2E7D32
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verde leggero: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-verde-2026-03-19@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20260318T181000
+DTEND;TZID=Europe/Rome:20260318T183000
+SUMMARY:🌿 Verde leggero: esporre per domani
+DESCRIPTION:Ritiro verde leggero 19/03/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#2E7D32
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verde leggero: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-verde-2026-03-26@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20260325T181000
+DTEND;TZID=Europe/Rome:20260325T183000
+SUMMARY:🌿 Verde leggero: esporre per domani
+DESCRIPTION:Ritiro verde leggero 26/03/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#2E7D32
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verde leggero: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-verde-2026-04-02@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20260401T181000
+DTEND;TZID=Europe/Rome:20260401T183000
+SUMMARY:🌿 Verde leggero: esporre per domani
+DESCRIPTION:Ritiro verde leggero 02/04/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#2E7D32
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verde leggero: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-verde-2026-04-09@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20260408T181000
+DTEND;TZID=Europe/Rome:20260408T183000
+SUMMARY:🌿 Verde leggero: esporre per domani
+DESCRIPTION:Ritiro verde leggero 09/04/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#2E7D32
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verde leggero: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-verde-2026-04-16@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20260415T181000
+DTEND;TZID=Europe/Rome:20260415T183000
+SUMMARY:🌿 Verde leggero: esporre per domani
+DESCRIPTION:Ritiro verde leggero 16/04/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#2E7D32
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verde leggero: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-verde-2026-04-23@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20260422T181000
+DTEND;TZID=Europe/Rome:20260422T183000
+SUMMARY:🌿 Verde leggero: esporre per domani
+DESCRIPTION:Ritiro verde leggero 23/04/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#2E7D32
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verde leggero: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-verde-2026-04-30@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20260429T181000
+DTEND;TZID=Europe/Rome:20260429T183000
+SUMMARY:🌿 Verde leggero: esporre per domani
+DESCRIPTION:Ritiro verde leggero 30/04/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#2E7D32
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verde leggero: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-verde-2026-05-07@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20260506T181000
+DTEND;TZID=Europe/Rome:20260506T183000
+SUMMARY:🌿 Verde leggero: esporre per domani
+DESCRIPTION:Ritiro verde leggero 07/05/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#2E7D32
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verde leggero: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-verde-2026-05-14@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20260513T181000
+DTEND;TZID=Europe/Rome:20260513T183000
+SUMMARY:🌿 Verde leggero: esporre per domani
+DESCRIPTION:Ritiro verde leggero 14/05/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#2E7D32
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verde leggero: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-verde-2026-05-21@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20260520T181000
+DTEND;TZID=Europe/Rome:20260520T183000
+SUMMARY:🌿 Verde leggero: esporre per domani
+DESCRIPTION:Ritiro verde leggero 21/05/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#2E7D32
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verde leggero: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-verde-2026-05-28@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20260527T181000
+DTEND;TZID=Europe/Rome:20260527T183000
+SUMMARY:🌿 Verde leggero: esporre per domani
+DESCRIPTION:Ritiro verde leggero 28/05/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#2E7D32
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verde leggero: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-verde-2026-06-04@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20260603T181000
+DTEND;TZID=Europe/Rome:20260603T183000
+SUMMARY:🌿 Verde leggero: esporre per domani
+DESCRIPTION:Ritiro verde leggero 04/06/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#2E7D32
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verde leggero: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-verde-2026-06-11@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20260610T181000
+DTEND;TZID=Europe/Rome:20260610T183000
+SUMMARY:🌿 Verde leggero: esporre per domani
+DESCRIPTION:Ritiro verde leggero 11/06/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#2E7D32
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verde leggero: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-verde-2026-06-18@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20260617T181000
+DTEND;TZID=Europe/Rome:20260617T183000
+SUMMARY:🌿 Verde leggero: esporre per domani
+DESCRIPTION:Ritiro verde leggero 18/06/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#2E7D32
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verde leggero: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-verde-2026-06-25@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20260624T181000
+DTEND;TZID=Europe/Rome:20260624T183000
+SUMMARY:🌿 Verde leggero: esporre per domani
+DESCRIPTION:Ritiro verde leggero 25/06/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#2E7D32
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verde leggero: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-verde-2026-07-02@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20260701T181000
+DTEND;TZID=Europe/Rome:20260701T183000
+SUMMARY:🌿 Verde leggero: esporre per domani
+DESCRIPTION:Ritiro verde leggero 02/07/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#2E7D32
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verde leggero: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-verde-2026-07-09@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20260708T181000
+DTEND;TZID=Europe/Rome:20260708T183000
+SUMMARY:🌿 Verde leggero: esporre per domani
+DESCRIPTION:Ritiro verde leggero 09/07/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#2E7D32
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verde leggero: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-verde-2026-07-16@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20260715T181000
+DTEND;TZID=Europe/Rome:20260715T183000
+SUMMARY:🌿 Verde leggero: esporre per domani
+DESCRIPTION:Ritiro verde leggero 16/07/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#2E7D32
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verde leggero: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-verde-2026-07-23@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20260722T181000
+DTEND;TZID=Europe/Rome:20260722T183000
+SUMMARY:🌿 Verde leggero: esporre per domani
+DESCRIPTION:Ritiro verde leggero 23/07/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#2E7D32
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verde leggero: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-verde-2026-07-30@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20260729T181000
+DTEND;TZID=Europe/Rome:20260729T183000
+SUMMARY:🌿 Verde leggero: esporre per domani
+DESCRIPTION:Ritiro verde leggero 30/07/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#2E7D32
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verde leggero: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-verde-2026-08-13@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20260812T181000
+DTEND;TZID=Europe/Rome:20260812T183000
+SUMMARY:🌿 Verde leggero: esporre per domani
+DESCRIPTION:Ritiro verde leggero 13/08/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#2E7D32
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verde leggero: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-verde-2026-08-27@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20260826T181000
+DTEND;TZID=Europe/Rome:20260826T183000
+SUMMARY:🌿 Verde leggero: esporre per domani
+DESCRIPTION:Ritiro verde leggero 27/08/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#2E7D32
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verde leggero: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-verde-2026-09-03@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20260902T181000
+DTEND;TZID=Europe/Rome:20260902T183000
+SUMMARY:🌿 Verde leggero: esporre per domani
+DESCRIPTION:Ritiro verde leggero 03/09/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#2E7D32
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verde leggero: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-verde-2026-09-10@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20260909T181000
+DTEND;TZID=Europe/Rome:20260909T183000
+SUMMARY:🌿 Verde leggero: esporre per domani
+DESCRIPTION:Ritiro verde leggero 10/09/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#2E7D32
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verde leggero: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-verde-2026-09-17@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20260916T181000
+DTEND;TZID=Europe/Rome:20260916T183000
+SUMMARY:🌿 Verde leggero: esporre per domani
+DESCRIPTION:Ritiro verde leggero 17/09/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#2E7D32
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verde leggero: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-verde-2026-09-24@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20260923T181000
+DTEND;TZID=Europe/Rome:20260923T183000
+SUMMARY:🌿 Verde leggero: esporre per domani
+DESCRIPTION:Ritiro verde leggero 24/09/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#2E7D32
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verde leggero: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-verde-2026-10-01@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20260930T181000
+DTEND;TZID=Europe/Rome:20260930T183000
+SUMMARY:🌿 Verde leggero: esporre per domani
+DESCRIPTION:Ritiro verde leggero 01/10/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#2E7D32
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verde leggero: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-verde-2026-10-08@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20261007T181000
+DTEND;TZID=Europe/Rome:20261007T183000
+SUMMARY:🌿 Verde leggero: esporre per domani
+DESCRIPTION:Ritiro verde leggero 08/10/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#2E7D32
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verde leggero: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-verde-2026-10-15@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20261014T181000
+DTEND;TZID=Europe/Rome:20261014T183000
+SUMMARY:🌿 Verde leggero: esporre per domani
+DESCRIPTION:Ritiro verde leggero 15/10/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#2E7D32
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verde leggero: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-verde-2026-10-22@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20261021T181000
+DTEND;TZID=Europe/Rome:20261021T183000
+SUMMARY:🌿 Verde leggero: esporre per domani
+DESCRIPTION:Ritiro verde leggero 22/10/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#2E7D32
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verde leggero: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-verde-2026-10-29@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20261028T181000
+DTEND;TZID=Europe/Rome:20261028T183000
+SUMMARY:🌿 Verde leggero: esporre per domani
+DESCRIPTION:Ritiro verde leggero 29/10/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#2E7D32
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verde leggero: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-verde-2026-11-05@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20261104T181000
+DTEND;TZID=Europe/Rome:20261104T183000
+SUMMARY:🌿 Verde leggero: esporre per domani
+DESCRIPTION:Ritiro verde leggero 05/11/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#2E7D32
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verde leggero: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-verde-2026-11-12@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20261111T181000
+DTEND;TZID=Europe/Rome:20261111T183000
+SUMMARY:🌿 Verde leggero: esporre per domani
+DESCRIPTION:Ritiro verde leggero 12/11/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#2E7D32
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verde leggero: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-verde-2026-11-19@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20261118T181000
+DTEND;TZID=Europe/Rome:20261118T183000
+SUMMARY:🌿 Verde leggero: esporre per domani
+DESCRIPTION:Ritiro verde leggero 19/11/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#2E7D32
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verde leggero: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-verde-2026-11-26@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20261125T181000
+DTEND;TZID=Europe/Rome:20261125T183000
+SUMMARY:🌿 Verde leggero: esporre per domani
+DESCRIPTION:Ritiro verde leggero 26/11/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#2E7D32
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verde leggero: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-verde-2026-12-03@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20261202T181000
+DTEND;TZID=Europe/Rome:20261202T183000
+SUMMARY:🌿 Verde leggero: esporre per domani
+DESCRIPTION:Ritiro verde leggero 03/12/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#2E7D32
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verde leggero: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-verde-2026-12-10@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20261209T181000
+DTEND;TZID=Europe/Rome:20261209T183000
+SUMMARY:🌿 Verde leggero: esporre per domani
+DESCRIPTION:Ritiro verde leggero 10/12/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#2E7D32
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verde leggero: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-verde-2026-12-17@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20261216T181000
+DTEND;TZID=Europe/Rome:20261216T183000
+SUMMARY:🌿 Verde leggero: esporre per domani
+DESCRIPTION:Ritiro verde leggero 17/12/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#2E7D32
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verde leggero: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-verde-2026-12-24@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20261223T181000
+DTEND;TZID=Europe/Rome:20261223T183000
+SUMMARY:🌿 Verde leggero: esporre per domani
+DESCRIPTION:Ritiro verde leggero 24/12/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#2E7D32
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verde leggero: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

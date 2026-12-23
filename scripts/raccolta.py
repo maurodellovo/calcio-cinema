@@ -1,0 +1,164 @@
+"""Calendari della raccolta differenziata Geovest - Finale Emilia, ZONA 4 (Massa Finalese, via per Modena 224).
+
+Scarica il PDF ufficiale dell'anno in corso e del successivo (se già pubblicato), legge la griglia
+giorno per giorno (già comprensiva di giorni spostati e sospesi) e scrive in docs/raccolta/:
+  - un calendario .ics per ogni tipo di raccolta (così in Google Calendar ognuno ha il suo colore),
+    con l'evento la sera prima alle 18:10 e un avviso 10 minuti prima;
+  - date.json con tutte le date lette (gli anni già letti restano anche se il PDF sparisce).
+
+Uso:  python scripts/raccolta.py [--pdf FILE ANNO]   (--pdf per provare su un file locale)
+"""
+import datetime as dt
+import io
+import json
+import re
+import sys
+from pathlib import Path
+
+import pdfplumber
+import requests
+
+from comune import DOCS, UA, chiudi, oggi, problema
+
+OUT = DOCS / "raccolta"
+DATE = OUT / "date.json"
+ZONA = 4
+TIPI = {  # codice nel PDF -> file, nome, emoji, colore suggerito
+    "C": ("carta", "Carta", "📦", "#1E63B5"),
+    "P": ("plastica", "Plastica", "🟡", "#F2B705"),
+    "I": ("indifferenziato", "Indifferenziato", "⚫", "#616161"),
+    "VL": ("verde", "Verde leggero", "🌿", "#2E7D32"),
+    "V": ("vetro", "Vetro e lattine", "🍾", "#00897B"),
+}
+GS = ["LU", "MA", "ME", "GI", "VE", "SA", "DO"]
+CELLA = re.compile(r"(\d{1,2})\s*(LU|MA|ME|GI|VE|SA|DO)\b((?:\s+(?:VL|C|P|I|V)\b)*)")
+
+
+def url_candidati(anno: int) -> list[str]:
+    base = "https://www.geovest.it/wp-content/uploads"
+    nomi = [f"A4_Finale_{anno}-ZONA{ZONA}.pdf", f"A4_Finale_{anno}-ZONA-{ZONA}.pdf",
+            f"FINALE-EMILIA-ZONA-{ZONA}-MASSA-FINALESE.pdf", f"A4_Finale_{anno}_ZONA{ZONA}.pdf"]
+    mesi = [(anno - 1, 12), (anno - 1, 11), (anno, 1), (anno, 2)]
+    return [f"{base}/{a}/{m:02d}/{n}" for a, m in mesi for n in nomi]
+
+
+def scarica_pdf(anno: int) -> bytes | None:
+    for u in url_candidati(anno):
+        try:
+            r = requests.get(u, headers=UA, timeout=30)
+            if r.status_code == 200 and r.content[:4] == b"%PDF":
+                print(f"{anno}: PDF {u}")
+                return r.content
+        except Exception:  # noqa: BLE001
+            pass
+    return None
+
+
+def leggi_pdf(dati: bytes, anno: int) -> dict[str, list[str]]:
+    """{data ISO: [codici]} dalla griglia: 2 pagine da 6 mesi, una riga per giorno del mese."""
+    out: dict[str, list[str]] = {}
+    with pdfplumber.open(io.BytesIO(dati)) as pdf:
+        testo = "\n".join((p.extract_text() or "") for p in pdf.pages[:2])
+    if f"ZONA {ZONA}" not in testo.upper().replace("ZONA  ", "ZONA "):
+        raise ValueError(f"il PDF non è della zona {ZONA}")
+    if str(anno) not in testo[:200]:
+        raise ValueError(f"il PDF non è del {anno}")
+    semestre = -1
+    for riga in testo.splitlines():
+        if riga.startswith("GENNAIO"):
+            semestre = 0
+            continue
+        if riga.startswith("LUGLIO"):
+            semestre = 1
+            continue
+        if semestre < 0 or riga.startswith("LEGENDA"):
+            if riga.startswith("LEGENDA"):
+                semestre = -1
+            continue
+        col = 0  # le celle della riga vanno da sinistra a destra: si cerca il mese col giorno della settimana giusto
+        for m in CELLA.finditer(riga):
+            g, gs, codici = int(m.group(1)), m.group(2), m.group(3).split()
+            while col < 6:
+                mese = semestre * 6 + col + 1
+                col += 1
+                try:
+                    d = dt.date(anno, mese, g)
+                except ValueError:
+                    continue
+                if GS[d.weekday()] == gs:
+                    if codici:
+                        out[d.isoformat()] = codici
+                    break
+    return out
+
+
+def ics(codice: str, date: list[str]) -> str:
+    file, nome, emoji, colore = TIPI[codice]
+    ora = "20260101T000000Z"  # fisso: il file cambia solo se cambiano le date
+    righe = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//maurodellovo//raccolta Massa Finalese//IT",
+             "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+             f"X-WR-CALNAME:Raccolta {nome}", f"NAME:Raccolta {nome}",
+             f"X-WR-CALDESC:Geovest Finale Emilia zona {ZONA} (Massa Finalese): {nome.lower()}, la sera prima del ritiro",
+             "X-WR-TIMEZONE:Europe/Rome", f"COLOR:{colore}", f"X-APPLE-CALENDAR-COLOR:{colore}",
+             "REFRESH-INTERVAL;VALUE=DURATION:PT12H", "X-PUBLISHED-TTL:PT12H",
+             "BEGIN:VTIMEZONE", "TZID:Europe/Rome",
+             "BEGIN:DAYLIGHT", "TZOFFSETFROM:+0100", "TZOFFSETTO:+0200", "TZNAME:CEST",
+             "DTSTART:19700329T020000", "RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU", "END:DAYLIGHT",
+             "BEGIN:STANDARD", "TZOFFSETFROM:+0200", "TZOFFSETTO:+0100", "TZNAME:CET",
+             "DTSTART:19701025T030000", "RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU", "END:STANDARD",
+             "END:VTIMEZONE"]
+    for giorno in date:
+        d = dt.date.fromisoformat(giorno)
+        sera = d - dt.timedelta(days=1)
+        s = sera.strftime("%Y%m%d")
+        righe += ["BEGIN:VEVENT", f"UID:raccolta-z{ZONA}-{file}-{giorno}@maurodellovo.github.io",
+                  f"DTSTAMP:{ora}", f"DTSTART;TZID=Europe/Rome:{s}T181000", f"DTEND;TZID=Europe/Rome:{s}T183000",
+                  f"SUMMARY:{emoji} {nome}: esporre per domani",
+                  f"DESCRIPTION:Ritiro {nome.lower()} {d.strftime('%d/%m/%Y')} (Geovest\\, zona {ZONA} Massa Finalese). "
+                  "Esporre la sera prima.",
+                  f"COLOR:{colore}", "TRANSP:TRANSPARENT",
+                  "BEGIN:VALARM", "ACTION:DISPLAY", f"DESCRIPTION:{nome}: esporre per domani",
+                  "TRIGGER:-PT10M", "END:VALARM", "END:VEVENT"]
+    righe.append("END:VCALENDAR")
+    return "\r\n".join(righe) + "\r\n"
+
+
+def main():
+    OUT.mkdir(parents=True, exist_ok=True)
+    archivio = json.loads(DATE.read_text(encoding="utf-8")) if DATE.exists() else {"anni": {}}
+    if "--pdf" in sys.argv:
+        i = sys.argv.index("--pdf")
+        f, anno = Path(sys.argv[i + 1]), int(sys.argv[i + 2])
+        archivio["anni"][str(anno)] = leggi_pdf(f.read_bytes(), anno)
+    else:
+        a = oggi().year
+        for anno in (a, a + 1):
+            pdf = scarica_pdf(anno)
+            if not pdf:
+                if anno == a and str(anno) not in archivio["anni"]:
+                    problema(f"Raccolta: calendario {anno} della zona {ZONA} non trovato sul sito Geovest")
+                else:
+                    print(f"{anno}: PDF non ancora pubblicato")
+                continue
+            try:
+                letto = leggi_pdf(pdf, anno)
+            except Exception as e:  # noqa: BLE001
+                problema(f"Raccolta {anno}: PDF non leggibile ({e})")
+                continue
+            if len(letto) < 100:
+                problema(f"Raccolta {anno}: solo {len(letto)} giorni letti, forse il PDF è cambiato")
+                continue
+            archivio["anni"][str(anno)] = letto
+    tutte = {d: c for anno in sorted(archivio["anni"]) for d, c in archivio["anni"][anno].items()}
+    for codice, (file, nome, _e, _c) in TIPI.items():
+        date = sorted(d for d, cc in tutte.items() if codice in cc)
+        if not date:  # es. il vetro: in zona 4 non c'è il ritiro a domicilio
+            continue
+        (OUT / f"{file}.ics").write_text(ics(codice, date), encoding="utf-8", newline="")
+        print(f"{nome}: {len(date)} ritiri")
+    DATE.write_text(json.dumps(archivio, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    chiudi("raccolta")
+
+
+if __name__ == "__main__":
+    main()

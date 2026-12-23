@@ -1,0 +1,811 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//maurodellovo//raccolta Massa Finalese//IT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Raccolta Plastica
+NAME:Raccolta Plastica
+X-WR-CALDESC:Geovest Finale Emilia zona 4 (Massa Finalese): plastica, la sera prima del ritiro
+X-WR-TIMEZONE:Europe/Rome
+COLOR:#F2B705
+X-APPLE-CALENDAR-COLOR:#F2B705
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VTIMEZONE
+TZID:Europe/Rome
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:raccolta-z4-plastica-2026-01-07@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20260106T181000
+DTEND;TZID=Europe/Rome:20260106T183000
+SUMMARY:🟡 Plastica: esporre per domani
+DESCRIPTION:Ritiro plastica 07/01/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#F2B705
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Plastica: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-plastica-2026-01-13@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20260112T181000
+DTEND;TZID=Europe/Rome:20260112T183000
+SUMMARY:🟡 Plastica: esporre per domani
+DESCRIPTION:Ritiro plastica 13/01/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#F2B705
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Plastica: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-plastica-2026-01-20@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20260119T181000
+DTEND;TZID=Europe/Rome:20260119T183000
+SUMMARY:🟡 Plastica: esporre per domani
+DESCRIPTION:Ritiro plastica 20/01/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#F2B705
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Plastica: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-plastica-2026-01-27@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20260126T181000
+DTEND;TZID=Europe/Rome:20260126T183000
+SUMMARY:🟡 Plastica: esporre per domani
+DESCRIPTION:Ritiro plastica 27/01/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#F2B705
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Plastica: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-plastica-2026-02-03@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20260202T181000
+DTEND;TZID=Europe/Rome:20260202T183000
+SUMMARY:🟡 Plastica: esporre per domani
+DESCRIPTION:Ritiro plastica 03/02/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#F2B705
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Plastica: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-plastica-2026-02-10@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20260209T181000
+DTEND;TZID=Europe/Rome:20260209T183000
+SUMMARY:🟡 Plastica: esporre per domani
+DESCRIPTION:Ritiro plastica 10/02/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#F2B705
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Plastica: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-plastica-2026-02-17@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20260216T181000
+DTEND;TZID=Europe/Rome:20260216T183000
+SUMMARY:🟡 Plastica: esporre per domani
+DESCRIPTION:Ritiro plastica 17/02/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#F2B705
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Plastica: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-plastica-2026-02-24@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20260223T181000
+DTEND;TZID=Europe/Rome:20260223T183000
+SUMMARY:🟡 Plastica: esporre per domani
+DESCRIPTION:Ritiro plastica 24/02/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#F2B705
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Plastica: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-plastica-2026-03-03@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20260302T181000
+DTEND;TZID=Europe/Rome:20260302T183000
+SUMMARY:🟡 Plastica: esporre per domani
+DESCRIPTION:Ritiro plastica 03/03/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#F2B705
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Plastica: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-plastica-2026-03-10@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20260309T181000
+DTEND;TZID=Europe/Rome:20260309T183000
+SUMMARY:🟡 Plastica: esporre per domani
+DESCRIPTION:Ritiro plastica 10/03/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#F2B705
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Plastica: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-plastica-2026-03-17@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20260316T181000
+DTEND;TZID=Europe/Rome:20260316T183000
+SUMMARY:🟡 Plastica: esporre per domani
+DESCRIPTION:Ritiro plastica 17/03/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#F2B705
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Plastica: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-plastica-2026-03-24@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20260323T181000
+DTEND;TZID=Europe/Rome:20260323T183000
+SUMMARY:🟡 Plastica: esporre per domani
+DESCRIPTION:Ritiro plastica 24/03/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#F2B705
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Plastica: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-plastica-2026-03-31@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20260330T181000
+DTEND;TZID=Europe/Rome:20260330T183000
+SUMMARY:🟡 Plastica: esporre per domani
+DESCRIPTION:Ritiro plastica 31/03/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#F2B705
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Plastica: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-plastica-2026-04-07@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20260406T181000
+DTEND;TZID=Europe/Rome:20260406T183000
+SUMMARY:🟡 Plastica: esporre per domani
+DESCRIPTION:Ritiro plastica 07/04/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#F2B705
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Plastica: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-plastica-2026-04-14@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20260413T181000
+DTEND;TZID=Europe/Rome:20260413T183000
+SUMMARY:🟡 Plastica: esporre per domani
+DESCRIPTION:Ritiro plastica 14/04/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#F2B705
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Plastica: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-plastica-2026-04-21@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20260420T181000
+DTEND;TZID=Europe/Rome:20260420T183000
+SUMMARY:🟡 Plastica: esporre per domani
+DESCRIPTION:Ritiro plastica 21/04/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#F2B705
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Plastica: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-plastica-2026-04-28@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20260427T181000
+DTEND;TZID=Europe/Rome:20260427T183000
+SUMMARY:🟡 Plastica: esporre per domani
+DESCRIPTION:Ritiro plastica 28/04/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#F2B705
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Plastica: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-plastica-2026-05-05@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20260504T181000
+DTEND;TZID=Europe/Rome:20260504T183000
+SUMMARY:🟡 Plastica: esporre per domani
+DESCRIPTION:Ritiro plastica 05/05/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#F2B705
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Plastica: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-plastica-2026-05-12@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20260511T181000
+DTEND;TZID=Europe/Rome:20260511T183000
+SUMMARY:🟡 Plastica: esporre per domani
+DESCRIPTION:Ritiro plastica 12/05/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#F2B705
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Plastica: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-plastica-2026-05-19@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20260518T181000
+DTEND;TZID=Europe/Rome:20260518T183000
+SUMMARY:🟡 Plastica: esporre per domani
+DESCRIPTION:Ritiro plastica 19/05/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#F2B705
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Plastica: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-plastica-2026-05-26@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20260525T181000
+DTEND;TZID=Europe/Rome:20260525T183000
+SUMMARY:🟡 Plastica: esporre per domani
+DESCRIPTION:Ritiro plastica 26/05/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#F2B705
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Plastica: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-plastica-2026-06-02@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20260601T181000
+DTEND;TZID=Europe/Rome:20260601T183000
+SUMMARY:🟡 Plastica: esporre per domani
+DESCRIPTION:Ritiro plastica 02/06/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#F2B705
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Plastica: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-plastica-2026-06-09@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20260608T181000
+DTEND;TZID=Europe/Rome:20260608T183000
+SUMMARY:🟡 Plastica: esporre per domani
+DESCRIPTION:Ritiro plastica 09/06/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#F2B705
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Plastica: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-plastica-2026-06-16@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20260615T181000
+DTEND;TZID=Europe/Rome:20260615T183000
+SUMMARY:🟡 Plastica: esporre per domani
+DESCRIPTION:Ritiro plastica 16/06/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#F2B705
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Plastica: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-plastica-2026-06-23@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20260622T181000
+DTEND;TZID=Europe/Rome:20260622T183000
+SUMMARY:🟡 Plastica: esporre per domani
+DESCRIPTION:Ritiro plastica 23/06/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#F2B705
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Plastica: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-plastica-2026-06-30@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20260629T181000
+DTEND;TZID=Europe/Rome:20260629T183000
+SUMMARY:🟡 Plastica: esporre per domani
+DESCRIPTION:Ritiro plastica 30/06/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#F2B705
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Plastica: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-plastica-2026-07-07@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20260706T181000
+DTEND;TZID=Europe/Rome:20260706T183000
+SUMMARY:🟡 Plastica: esporre per domani
+DESCRIPTION:Ritiro plastica 07/07/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#F2B705
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Plastica: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-plastica-2026-07-14@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20260713T181000
+DTEND;TZID=Europe/Rome:20260713T183000
+SUMMARY:🟡 Plastica: esporre per domani
+DESCRIPTION:Ritiro plastica 14/07/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#F2B705
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Plastica: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-plastica-2026-07-21@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20260720T181000
+DTEND;TZID=Europe/Rome:20260720T183000
+SUMMARY:🟡 Plastica: esporre per domani
+DESCRIPTION:Ritiro plastica 21/07/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#F2B705
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Plastica: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-plastica-2026-07-28@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20260727T181000
+DTEND;TZID=Europe/Rome:20260727T183000
+SUMMARY:🟡 Plastica: esporre per domani
+DESCRIPTION:Ritiro plastica 28/07/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#F2B705
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Plastica: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-plastica-2026-08-04@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20260803T181000
+DTEND;TZID=Europe/Rome:20260803T183000
+SUMMARY:🟡 Plastica: esporre per domani
+DESCRIPTION:Ritiro plastica 04/08/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#F2B705
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Plastica: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-plastica-2026-08-11@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20260810T181000
+DTEND;TZID=Europe/Rome:20260810T183000
+SUMMARY:🟡 Plastica: esporre per domani
+DESCRIPTION:Ritiro plastica 11/08/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#F2B705
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Plastica: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-plastica-2026-08-18@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20260817T181000
+DTEND;TZID=Europe/Rome:20260817T183000
+SUMMARY:🟡 Plastica: esporre per domani
+DESCRIPTION:Ritiro plastica 18/08/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#F2B705
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Plastica: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-plastica-2026-08-25@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20260824T181000
+DTEND;TZID=Europe/Rome:20260824T183000
+SUMMARY:🟡 Plastica: esporre per domani
+DESCRIPTION:Ritiro plastica 25/08/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#F2B705
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Plastica: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-plastica-2026-09-01@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20260831T181000
+DTEND;TZID=Europe/Rome:20260831T183000
+SUMMARY:🟡 Plastica: esporre per domani
+DESCRIPTION:Ritiro plastica 01/09/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#F2B705
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Plastica: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-plastica-2026-09-08@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20260907T181000
+DTEND;TZID=Europe/Rome:20260907T183000
+SUMMARY:🟡 Plastica: esporre per domani
+DESCRIPTION:Ritiro plastica 08/09/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#F2B705
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Plastica: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-plastica-2026-09-15@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20260914T181000
+DTEND;TZID=Europe/Rome:20260914T183000
+SUMMARY:🟡 Plastica: esporre per domani
+DESCRIPTION:Ritiro plastica 15/09/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#F2B705
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Plastica: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-plastica-2026-09-22@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20260921T181000
+DTEND;TZID=Europe/Rome:20260921T183000
+SUMMARY:🟡 Plastica: esporre per domani
+DESCRIPTION:Ritiro plastica 22/09/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#F2B705
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Plastica: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-plastica-2026-09-29@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20260928T181000
+DTEND;TZID=Europe/Rome:20260928T183000
+SUMMARY:🟡 Plastica: esporre per domani
+DESCRIPTION:Ritiro plastica 29/09/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#F2B705
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Plastica: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-plastica-2026-10-06@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20261005T181000
+DTEND;TZID=Europe/Rome:20261005T183000
+SUMMARY:🟡 Plastica: esporre per domani
+DESCRIPTION:Ritiro plastica 06/10/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#F2B705
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Plastica: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-plastica-2026-10-13@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20261012T181000
+DTEND;TZID=Europe/Rome:20261012T183000
+SUMMARY:🟡 Plastica: esporre per domani
+DESCRIPTION:Ritiro plastica 13/10/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#F2B705
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Plastica: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-plastica-2026-10-20@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20261019T181000
+DTEND;TZID=Europe/Rome:20261019T183000
+SUMMARY:🟡 Plastica: esporre per domani
+DESCRIPTION:Ritiro plastica 20/10/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#F2B705
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Plastica: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-plastica-2026-10-27@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20261026T181000
+DTEND;TZID=Europe/Rome:20261026T183000
+SUMMARY:🟡 Plastica: esporre per domani
+DESCRIPTION:Ritiro plastica 27/10/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#F2B705
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Plastica: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-plastica-2026-11-03@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20261102T181000
+DTEND;TZID=Europe/Rome:20261102T183000
+SUMMARY:🟡 Plastica: esporre per domani
+DESCRIPTION:Ritiro plastica 03/11/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#F2B705
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Plastica: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-plastica-2026-11-10@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20261109T181000
+DTEND;TZID=Europe/Rome:20261109T183000
+SUMMARY:🟡 Plastica: esporre per domani
+DESCRIPTION:Ritiro plastica 10/11/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#F2B705
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Plastica: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-plastica-2026-11-17@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20261116T181000
+DTEND;TZID=Europe/Rome:20261116T183000
+SUMMARY:🟡 Plastica: esporre per domani
+DESCRIPTION:Ritiro plastica 17/11/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#F2B705
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Plastica: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-plastica-2026-11-24@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20261123T181000
+DTEND;TZID=Europe/Rome:20261123T183000
+SUMMARY:🟡 Plastica: esporre per domani
+DESCRIPTION:Ritiro plastica 24/11/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#F2B705
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Plastica: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-plastica-2026-12-01@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20261130T181000
+DTEND;TZID=Europe/Rome:20261130T183000
+SUMMARY:🟡 Plastica: esporre per domani
+DESCRIPTION:Ritiro plastica 01/12/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#F2B705
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Plastica: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-plastica-2026-12-08@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20261207T181000
+DTEND;TZID=Europe/Rome:20261207T183000
+SUMMARY:🟡 Plastica: esporre per domani
+DESCRIPTION:Ritiro plastica 08/12/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#F2B705
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Plastica: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-plastica-2026-12-15@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20261214T181000
+DTEND;TZID=Europe/Rome:20261214T183000
+SUMMARY:🟡 Plastica: esporre per domani
+DESCRIPTION:Ritiro plastica 15/12/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#F2B705
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Plastica: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-plastica-2026-12-22@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20261221T181000
+DTEND;TZID=Europe/Rome:20261221T183000
+SUMMARY:🟡 Plastica: esporre per domani
+DESCRIPTION:Ritiro plastica 22/12/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#F2B705
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Plastica: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-plastica-2026-12-29@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20261228T181000
+DTEND;TZID=Europe/Rome:20261228T183000
+SUMMARY:🟡 Plastica: esporre per domani
+DESCRIPTION:Ritiro plastica 29/12/2026 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#F2B705
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Plastica: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
