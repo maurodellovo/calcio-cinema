@@ -161,6 +161,9 @@ function route(){
   view=location.hash==='#dvd'?'dvd':location.hash==='#cinepark'?'cinepark':'cinema';
   const cp=view==='cinepark';
   $('#barra').style.display=cp?'none':'';$('#stats').style.display=cp?'none':'';
+  if(!window._h1)window._h1=[$('#h1').textContent,$('#intro').textContent];
+  $('#h1').textContent=cp?'Cinepark Cento':(M.length?'Uscite di '+M.map(x=>x.nome.split(' ')[0].toLowerCase()).join(', '):window._h1[0]);
+  $('#intro').textContent=cp?'La programmazione della settimana a partire da oggi: scegli il giorno e trovi i film con gli orari. Tocca un titolo per la scheda con il trailer.':window._h1[1];
   if(cp){for(const a of document.querySelectorAll('nav a')){if(a.hash==='#cinepark')a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}renderCinepark();return}
   head();chips();render();
 }
