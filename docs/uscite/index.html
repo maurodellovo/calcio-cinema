@@ -41,7 +41,7 @@ nav a[aria-current=page]{opacity:1;border-color:var(--acc)}
 <p id="intro">I film in uscita del mese scorso, di questo e del prossimo secondo MYmovies. Tocca un titolo per aprire la scheda con locandina e trama.</p>
 <p id="ultimo" style="margin:6px 0 0;font-size:14px"></p>
 <div class="stats" id="stats"></div>
-<nav><a href="#cinema">Al cinema</a><a href="#dvd">DVD e Blu-ray</a></nav>
+<nav><a href="#cinema">Al cinema</a><a href="#dvd">DVD e Blu-ray</a><a href="#cinepark">Cinepark</a></nav>
 </div></header>
 
 <style>
@@ -53,7 +53,7 @@ nav a[aria-current=page]{opacity:1;border-color:var(--acc)}
 .row2 input,.row2 select{min-height:44px;font:16px Inter,sans-serif;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:0 12px}
 .row2 input{flex:1 1 auto}.row2 select{flex:0 1 150px}
 </style>
-<div class="bar"><div class="wrap">
+<div class="bar" id="barra"><div class="wrap">
 <div class="chips" id="mesi"></div>
 <div class="chips" id="tipi"></div>
 <div class="row2"><input id="q" type="search" placeholder="Cerca un titolo" aria-label="Cerca un titolo"><select id="gen" aria-label="Genere"></select></div>
@@ -73,6 +73,16 @@ h2 span{font:500 14px Inter,sans-serif;color:var(--mut);margin-left:6px}
 .film .tag.new{background:var(--acc);color:#fff}
 .note,.empty{color:var(--mut);font-size:14px}
 footer{color:var(--mut);font-size:13px;padding-bottom:30px}
+.cp{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px}
+.cp img{flex:none;width:64px;height:92px;object-fit:cover;border-radius:8px;background:var(--line)}
+.cp b{display:block;font-weight:600;line-height:1.3}
+.cp small{color:var(--mut);font-size:13px;display:block}
+.ore{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ore span{font:700 16px "Archivo Narrow",Inter,sans-serif;border:1px solid var(--acc);color:var(--acc);border-radius:8px;padding:3px 9px}
+.ore span.passato{border-color:var(--line);color:var(--mut);text-decoration:line-through}
+.giorni{position:sticky;top:0;z-index:2;background:var(--bg);padding:12px 0 8px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.cpinfo{color:var(--mut);font-size:14px;margin:4px 0 12px}
+.cpinfo a{color:var(--acc);font-weight:600}
 </style>
 <main class="wrap" id="list"></main>
 <footer class="wrap" id="foot"></footer>
@@ -121,8 +131,37 @@ function render(){
     return `<h2>${esc(mm.nome)}<span>${l.length} ${l.length===1?'titolo':'titoli'}</span></h2>`+(ql||gen||tipo!=='Tutti'?'':part)+l.map(row).join('')}).join('');
   $('#list').innerHTML=html||'<p class="empty">Nessun titolo con questi filtri.</p>';
 }
+// ---- Cinepark di Cento: programmazione della settimana a partire da oggi
+const GS=['dom','lun','mar','mer','gio','ven','sab'];
+let CP=null,cpGiorno='';
+const isoDi=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+function settimana(){const o=new Date(),out=[];for(let i=0;i<7;i++){const d=new Date(o.getFullYear(),o.getMonth(),o.getDate()+i);out.push({iso:isoDi(d),et:i===0?'Oggi':i===1?'Domani':`${GS[d.getDay()]} ${d.getDate()}`})}return out}
+function renderCinepark(){
+  const L=$('#list');
+  if(!CP){L.innerHTML='<p class="empty">Caricamento della programmazione…</p>';
+    fetch('cinepark.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{CP=d;if(view==='cinepark')renderCinepark()})
+      .catch(()=>{L.innerHTML='<p class="empty">Programmazione del Cinepark non ancora disponibile. Riprova dopo il prossimo aggiornamento.</p>'});return}
+  const W=settimana(),conSpett=new Set(CP.film.flatMap(f=>f.s.map(x=>x[0])));
+  if(!W.some(w=>w.iso===cpGiorno))cpGiorno=(W.find(w=>conSpett.has(w.iso))||W[0]).iso;
+  const ora=new Date(),oggiIso=isoDi(ora),hm=`${String(ora.getHours()).padStart(2,'0')}:${String(ora.getMinutes()).padStart(2,'0')}`;
+  const giorno=CP.film.map(f=>({f,ore:f.s.filter(x=>x[0]===cpGiorno).map(x=>x[1]).sort()})).filter(x=>x.ore.length).sort((a,b)=>a.ore[0].localeCompare(b.ore[0])||a.f.t.localeCompare(b.f.t));
+  const [y,m,g]=(CP.controllato||'').split('T')[0].split('-');
+  L.innerHTML=`<div class="giorni"><div class="chips">${W.map(w=>`<button data-g="${w.iso}" aria-pressed="${w.iso===cpGiorno}" ${conSpett.has(w.iso)?'':'style="opacity:.5"'}>${esc(w.et)}</button>`).join('')}</div></div>
+    <p class="cpinfo">${esc(CP.cinema)} · ${esc(CP.indirizzo)} · tel. ${esc(CP.telefono)} · <a href="${esc(CP.biglietti)}" target="_blank" rel="noopener">Biglietti</a></p>`+
+    (giorno.length?giorno.map(({f,ore})=>`<div class="cp">${f.img?`<img src="${esc(f.img)}" alt="" loading="lazy">`:''}<div style="flex:1">
+      <a href="${esc(f.u)}" target="_blank" rel="noopener" style="text-decoration:none"><b>${esc(f.t)}</b></a>
+      <small>${[f.g,f.durata&&f.durata!=='00:00'?f.durata.replace(/^0?(\d+):(\d+)$/,(_,h,mm)=>`${+h} h ${mm} min`):'',f.regia?'di '+f.regia:''].filter(Boolean).map(esc).join(' · ')}</small>
+      ${f.prezzo?`<small style="color:var(--acc)">${esc(f.prezzo.toLowerCase())}</small>`:''}
+      <div class="ore">${ore.map(o=>`<span class="${cpGiorno===oggiIso&&o<hm?'passato':''}">${esc(o)}</span>`).join('')}</div></div></div>`).join('')
+      :'<p class="empty">Nessuno spettacolo pubblicato per questo giorno. Il Cinepark di solito pubblica la settimana successiva il martedì.</p>')+
+    `<p class="note">Dal sito del <a href="${esc(CP.fonte)}">Cinepark</a>${g?` · controllato il ${g}/${m}/${y}`:''}. Tocca un titolo per la scheda con trailer.</p>`;
+  for(const b of L.querySelectorAll('[data-g]'))b.onclick=()=>{cpGiorno=b.dataset.g;renderCinepark();scrollTo(0,0)};
+}
 function route(){
-  view=location.hash==='#dvd'?'dvd':'cinema';
+  view=location.hash==='#dvd'?'dvd':location.hash==='#cinepark'?'cinepark':'cinema';
+  const cp=view==='cinepark';
+  $('#barra').style.display=cp?'none':'';$('#stats').style.display=cp?'none':'';
+  if(cp){for(const a of document.querySelectorAll('nav a')){if(a.hash==='#cinepark')a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}renderCinepark();return}
   head();chips();render();
 }
 $('#mesi').onclick=e=>{const b=e.target.closest('button');if(!b)return;mese=b.dataset.m;chips();render()};

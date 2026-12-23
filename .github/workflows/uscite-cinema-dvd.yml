@@ -1,4 +1,5 @@
 name: Uscite cinema e DVD
+# + programmazione della settimana del Cinepark di Cento (scripts/cinepark.py)
 
 on:
   # Nessun orario programmato su GitHub: gli aggiornamenti li avvia l'app Automazioni sul telefono
@@ -30,6 +31,12 @@ jobs:
         working-directory: scripts
         run: python uscite.py
 
+      - name: Programmazione del Cinepark di Cento
+        id: cp
+        continue-on-error: true
+        working-directory: scripts
+        run: python cinepark.py
+
       - name: Salva i dati aggiornati
         run: |
           git config user.name "aggiornamento-automatico"
@@ -42,16 +49,16 @@ jobs:
             echo "Conflitto con un altro aggiornamento: riprovo sui dati più recenti"
             git rebase --abort 2>/dev/null || true
             git fetch -q origin main && git reset -q --hard origin/main
-            (cd scripts && python uscite.py)
+            (cd scripts && python uscite.py && python cinepark.py)
             sleep $((tentativo * 5))
           done
           exit 1
 
       - name: Avviso se qualcosa non torna
-        if: steps.agg.outputs.problemi == 'si'
+        if: steps.agg.outputs.problemi == 'si' || steps.cp.outputs.problemi == 'si'
         env:
           GH_TOKEN: ${{ github.token }}
-          TESTO: ${{ steps.agg.outputs.testo }}
+          TESTO: ${{ steps.agg.outputs.testo }}${{ steps.cp.outputs.testo }}
         run: |
           titolo="Problema nell'aggiornamento: Uscite cinema e DVD"
           n=$(gh issue list --state open --search "in:title \"$titolo\"" --json number -q '.[0].number')
