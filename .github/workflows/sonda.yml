@@ -5,6 +5,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 sonda/cento.py
-      - uses: actions/upload-artifact@v4
-        with: {name: pagine, path: /tmp/*.html}
+      - run: pip install -q beautifulsoup4 && python3 sonda/cento.py

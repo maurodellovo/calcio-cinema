@@ -1,10 +1,12 @@
-import re, urllib.request, html
+import re, urllib.request
+from bs4 import BeautifulSoup
 UA={'User-Agent':'Mozilla/5.0 (compatible; app-personale)'}
-def get(u):
-    try:
-        r=urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=30); return r.status,r.read().decode('utf-8','replace')
-    except Exception as e: return str(e),''
-for u in ['https://www.mymovies.it/cinema/ferrara/cento/','https://www.comingsoon.it/cinema/ferrara/cento/']:
-    s,t=get(u); print('URL',u,s,len(t))
-    open('/tmp/'+('mm' if 'mymovies' in u else 'cs')+'.html','w').write(t)
-    for l in sorted(set(re.findall(r'href="([^"]*(?:cinema|programmazione)[^"]*cento[^"]*)"',t,re.I)))[:20]: print('  L',l)
+u='https://www.mymovies.it/cinema/ferrara/cento/20875/'
+t=urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=30).read().decode('utf-8','replace')
+print('LEN',len(t))
+soup=BeautifulSoup(t,'html.parser')
+for x in soup(['script','style','noscript','svg']): x.decompose()
+toks=[s.strip() for s in soup.get_text('\n').split('\n') if s.strip()]
+i=next((k for k,s in enumerate(toks) if 'Cinepark' in s),0)
+for k,s in enumerate(toks[i:i+260]): print('T',i+k,s[:110])
+print('LINKS',sorted(set(re.findall(r'href="([^"]*20875[^"]*)"',t)))[:30])
