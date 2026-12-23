@@ -98,6 +98,32 @@ def leggi_pdf(dati: bytes, anno: int) -> dict[str, list[str]]:
     return out
 
 
+def centro_di_raccolta(dati: bytes) -> dict | None:
+    """Orari del Centro di Raccolta di Massa Finalese (Via Monte Rosa) dalla colonna "CENTRO DI RACCOLTA" del PDF."""
+    with pdfplumber.open(io.BytesIO(dati)) as pdf:
+        for p in pdf.pages[2:]:
+            ws = p.extract_words(keep_blank_chars=True, x_tolerance=1.5)
+            testa = next((w for w in ws if "Monte Rosa" in w["text"]), None)
+            if not testa:
+                continue
+            righe = sorted((w for w in ws if abs(w["x0"] - testa["x0"]) < 4 and testa["top"] <= w["top"] < testa["top"] + 80),
+                           key=lambda w: w["top"])
+            orari, nota = [], ""
+            for w in righe[1:]:
+                t = re.sub(r"\s+", " ", w["text"]).strip()
+                if t.lower().startswith("chius"):
+                    nota = t
+                    break
+                if re.search(r"\d{1,2}[.:]\d{2}", t):
+                    orari.append(t.replace(".", ":"))
+                elif orari:
+                    break
+            if orari:
+                return {"nome": "Centro di Raccolta di Massa Finalese", "indirizzo": "Via Monte Rosa, Massa Finalese",
+                        "orari": orari, "nota": nota}
+    return None
+
+
 def ics(codice: str, date: list[str]) -> str:
     file, nome, emoji, colore = TIPI[codice]
     ora = "20260101T000000Z"  # fisso: il file cambia solo se cambiano le date
@@ -136,6 +162,9 @@ def main():
         i = sys.argv.index("--pdf")
         f, anno = Path(sys.argv[i + 1]), int(sys.argv[i + 2])
         archivio["anni"][str(anno)] = leggi_pdf(f.read_bytes(), anno)
+        c = centro_di_raccolta(f.read_bytes())
+        if c:
+            archivio["centro"] = c
     else:
         a = oggi().year
         for anno in (a, a + 1):
@@ -155,6 +184,12 @@ def main():
                 problema(f"Raccolta {anno}: solo {len(letto)} giorni letti, forse il PDF è cambiato")
                 continue
             archivio["anni"][str(anno)] = letto
+            if anno == a:
+                c = centro_di_raccolta(pdf)
+                if c:
+                    archivio["centro"] = c
+                else:
+                    print("Orari del centro di raccolta non trovati nel PDF: tengo quelli di prima")
     tutte = {d: c for anno in sorted(archivio["anni"]) for d, c in archivio["anni"][anno].items()}
     for codice, (file, nome, _e, _c) in TIPI.items():
         date = sorted(d for d, cc in tutte.items() if codice in cc)

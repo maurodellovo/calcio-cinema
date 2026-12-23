@@ -390,5 +390,15 @@
     "P"
    ]
   }
+ },
+ "centro": {
+  "indirizzo": "Via Monte Rosa, Massa Finalese",
+  "nome": "Centro di Raccolta di Massa Finalese",
+  "nota": "Chiusi nei giorni festivi e il 31/12",
+  "orari": [
+   "Mar - Gio - Ven: 14:00 - 17:00",
+   "Mer: 8:00 - 13:00",
+   "Sab: 8:00 - 16:00"
+  ]
  }
 }
