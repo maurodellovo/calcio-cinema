@@ -36,21 +36,27 @@ CELLA = re.compile(r"(\d{1,2})\s*(LU|MA|ME|GI|VE|SA|DO)\b((?:\s+(?:VL|C|P|I|V)\b
 
 def url_candidati(anno: int) -> list[str]:
     base = "https://www.geovest.it/wp-content/uploads"
-    nomi = [f"A4_Finale_{anno}-ZONA{ZONA}.pdf", f"A4_Finale_{anno}-ZONA-{ZONA}.pdf",
-            f"FINALE-EMILIA-ZONA-{ZONA}-MASSA-FINALESE.pdf", f"A4_Finale_{anno}_ZONA{ZONA}.pdf"]
-    mesi = [(anno - 1, 12), (anno - 1, 11), (anno, 1), (anno, 2)]
+    nomi = [f"A4_Finale_{anno}-ZONA{ZONA}.pdf", f"FINALE-EMILIA-ZONA-{ZONA}-MASSA-FINALESE.pdf"]
+    mesi = [(anno - 1, 12), (anno - 1, 11), (anno, 1)]
     return [f"{base}/{a}/{m:02d}/{n}" for a, m in mesi for n in nomi]
 
 
 def scarica_pdf(anno: int) -> bytes | None:
+    import time
     for u in url_candidati(anno):
+        t0 = time.time()
         try:
-            r = requests.get(u, headers=UA, timeout=30)
+            # HEAD prima: le pagine "non trovato" del sito sono lente da scaricare
+            h = requests.head(u, headers=UA, timeout=(5, 10), allow_redirects=True)
+            print(f"  {h.status_code} in {time.time() - t0:.1f}s {u}")
+            if h.status_code != 200:
+                continue
+            r = requests.get(u, headers=UA, timeout=(5, 30))
             if r.status_code == 200 and r.content[:4] == b"%PDF":
                 print(f"{anno}: PDF {u}")
                 return r.content
-        except Exception:  # noqa: BLE001
-            pass
+        except Exception as e:  # noqa: BLE001
+            print(f"  errore in {time.time() - t0:.1f}s {u}: {e.__class__.__name__}")
     return None
 
 
