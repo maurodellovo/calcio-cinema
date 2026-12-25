@@ -15,22 +15,6 @@
    "img": "https://secure.webtic.it/api/HandlerLocandinaEx.ashx?idcinema=5105&idevento=5408&i=jpg-m&t=061020261837",
    "s": [
     [
-     "2026-12-24",
-     "18:15"
-    ],
-    [
-     "2026-12-24",
-     "20:45"
-    ],
-    [
-     "2026-12-24",
-     "21:15"
-    ],
-    [
-     "2026-12-24",
-     "21:30"
-    ],
-    [
      "2026-12-25",
      "15:30"
     ],
@@ -113,224 +97,6 @@
     [
      "2026-12-31",
      "20:30"
-    ]
-   ]
-  },
-  {
-   "t": "Dune- Parte Tre",
-   "u": "https://www.cinepark.it/cento/scheda-film.php?id_film=2341",
-   "g": "Avventura, Fantascienza",
-   "regia": "Denis Villeneuve",
-   "durata": "02:20",
-   "prezzo": "",
-   "img": "https://secure.webtic.it/api/HandlerLocandinaEx.ashx?idcinema=5105&idevento=5388&i=jpg-m&t=160920261934",
-   "s": [
-    [
-     "2026-12-24",
-     "18:15"
-    ],
-    [
-     "2026-12-24",
-     "21:00"
-    ],
-    [
-     "2026-12-25",
-     "15:30"
-    ],
-    [
-     "2026-12-25",
-     "19:45"
-    ],
-    [
-     "2026-12-25",
-     "22:45"
-    ],
-    [
-     "2026-12-26",
-     "15:30"
-    ],
-    [
-     "2026-12-26",
-     "19:45"
-    ],
-    [
-     "2026-12-26",
-     "22:45"
-    ],
-    [
-     "2026-12-27",
-     "15:15"
-    ],
-    [
-     "2026-12-27",
-     "21:00"
-    ],
-    [
-     "2026-12-28",
-     "21:00"
-    ],
-    [
-     "2026-12-29",
-     "21:00"
-    ],
-    [
-     "2026-12-30",
-     "21:00"
-    ],
-    [
-     "2026-12-31",
-     "17:45"
-    ]
-   ]
-  },
-  {
-   "t": "Nella Gioia E Nel Dolore",
-   "u": "https://www.cinepark.it/cento/scheda-film.php?id_film=2599",
-   "g": "Dramma",
-   "regia": "Ferzan Özpetek",
-   "durata": "02:15",
-   "prezzo": "",
-   "img": "https://secure.webtic.it/api/HandlerLocandinaEx.ashx?idcinema=5105&idevento=5472&i=jpg-m&t=151220261415",
-   "s": [
-    [
-     "2026-12-24",
-     "18:15"
-    ],
-    [
-     "2026-12-24",
-     "21:00"
-    ],
-    [
-     "2026-12-25",
-     "15:30"
-    ],
-    [
-     "2026-12-25",
-     "18:15"
-    ],
-    [
-     "2026-12-25",
-     "21:00"
-    ],
-    [
-     "2026-12-26",
-     "15:30"
-    ],
-    [
-     "2026-12-26",
-     "18:15"
-    ],
-    [
-     "2026-12-26",
-     "21:00"
-    ],
-    [
-     "2026-12-27",
-     "10:00"
-    ],
-    [
-     "2026-12-27",
-     "15:30"
-    ],
-    [
-     "2026-12-27",
-     "18:15"
-    ],
-    [
-     "2026-12-27",
-     "21:00"
-    ],
-    [
-     "2026-12-28",
-     "18:15"
-    ],
-    [
-     "2026-12-28",
-     "21:00"
-    ],
-    [
-     "2026-12-29",
-     "18:15"
-    ],
-    [
-     "2026-12-29",
-     "21:00"
-    ],
-    [
-     "2026-12-30",
-     "18:15"
-    ],
-    [
-     "2026-12-30",
-     "21:00"
-    ],
-    [
-     "2026-12-31",
-     "20:00"
-    ],
-    [
-     "2026-12-31",
-     "22:30"
-    ]
-   ]
-  },
-  {
-   "t": "Il Re Dei Re - La Piu' Grande Storia",
-   "u": "https://www.cinepark.it/cento/scheda-film.php?id_film=2598",
-   "g": "Avventura, Animazione, Famiglia, Fantasy",
-   "regia": "Seong-ho Jang",
-   "durata": "01:44",
-   "prezzo": "BIGLIETTO INTERO 10€ RIDOTTO 8€",
-   "img": "https://secure.webtic.it/api/HandlerLocandinaEx.ashx?idcinema=5105&idevento=5473&i=jpg-m&t=151220261419",
-   "s": [
-    [
-     "2026-12-24",
-     "18:30"
-    ]
-   ]
-  },
-  {
-   "t": "La Notte Delle Fragole",
-   "u": "https://www.cinepark.it/cento/scheda-film.php?id_film=2540",
-   "g": "Commedia",
-   "regia": "Alessandro Genovesi",
-   "durata": "01:31",
-   "prezzo": "",
-   "img": "https://secure.webtic.it/api/HandlerLocandinaEx.ashx?idcinema=5105&idevento=5454&i=jpg-m&t=241120261539",
-   "s": [
-    [
-     "2026-12-24",
-     "19:30"
-    ]
-   ]
-  },
-  {
-   "t": "Succedea' Questa Notte",
-   "u": "https://www.cinepark.it/cento/scheda-film.php?id_film=2560",
-   "g": "Commedia, Dramma, Romance",
-   "regia": "Nanni Moretti",
-   "durata": "01:42",
-   "prezzo": "",
-   "img": "https://secure.webtic.it/api/HandlerLocandinaEx.ashx?idcinema=5105&idevento=5466&i=jpg-m&t=301120262027",
-   "s": [
-    [
-     "2026-12-24",
-     "19:30"
-    ]
-   ]
-  },
-  {
-   "t": "Exit 8",
-   "u": "https://www.cinepark.it/cento/scheda-film.php?id_film=2582",
-   "g": "Horror, Mistero",
-   "regia": "Genki Kawamura",
-   "durata": "01:34",
-   "prezzo": "",
-   "img": "https://secure.webtic.it/api/HandlerLocandinaEx.ashx?idcinema=5105&idevento=5468&i=jpg-m&t=081220261509",
-   "s": [
-    [
-     "2026-12-24",
-     "21:30"
     ]
    ]
   },
@@ -434,6 +200,65 @@
    ]
   },
   {
+   "t": "Dune- Parte Tre",
+   "u": "https://www.cinepark.it/cento/scheda-film.php?id_film=2341",
+   "g": "Avventura, Fantascienza",
+   "regia": "Denis Villeneuve",
+   "durata": "02:20",
+   "prezzo": "",
+   "img": "https://secure.webtic.it/api/HandlerLocandinaEx.ashx?idcinema=5105&idevento=5388&i=jpg-m&t=160920261934",
+   "s": [
+    [
+     "2026-12-25",
+     "15:30"
+    ],
+    [
+     "2026-12-25",
+     "19:45"
+    ],
+    [
+     "2026-12-25",
+     "22:45"
+    ],
+    [
+     "2026-12-26",
+     "15:30"
+    ],
+    [
+     "2026-12-26",
+     "19:45"
+    ],
+    [
+     "2026-12-26",
+     "22:45"
+    ],
+    [
+     "2026-12-27",
+     "15:15"
+    ],
+    [
+     "2026-12-27",
+     "21:00"
+    ],
+    [
+     "2026-12-28",
+     "21:00"
+    ],
+    [
+     "2026-12-29",
+     "21:00"
+    ],
+    [
+     "2026-12-30",
+     "21:00"
+    ],
+    [
+     "2026-12-31",
+     "17:45"
+    ]
+   ]
+  },
+  {
    "t": "Jumanji: Open World",
    "u": "https://www.cinepark.it/cento/scheda-film.php?id_film=2610",
    "g": "Avventura, Commedia, Fantasy",
@@ -521,6 +346,89 @@
     [
      "2026-12-31",
      "20:15"
+    ],
+    [
+     "2026-12-31",
+     "22:30"
+    ]
+   ]
+  },
+  {
+   "t": "Nella Gioia E Nel Dolore",
+   "u": "https://www.cinepark.it/cento/scheda-film.php?id_film=2599",
+   "g": "Dramma",
+   "regia": "Ferzan Özpetek",
+   "durata": "02:15",
+   "prezzo": "",
+   "img": "https://secure.webtic.it/api/HandlerLocandinaEx.ashx?idcinema=5105&idevento=5472&i=jpg-m&t=151220261415",
+   "s": [
+    [
+     "2026-12-25",
+     "15:30"
+    ],
+    [
+     "2026-12-25",
+     "18:15"
+    ],
+    [
+     "2026-12-25",
+     "21:00"
+    ],
+    [
+     "2026-12-26",
+     "15:30"
+    ],
+    [
+     "2026-12-26",
+     "18:15"
+    ],
+    [
+     "2026-12-26",
+     "21:00"
+    ],
+    [
+     "2026-12-27",
+     "10:00"
+    ],
+    [
+     "2026-12-27",
+     "15:30"
+    ],
+    [
+     "2026-12-27",
+     "18:15"
+    ],
+    [
+     "2026-12-27",
+     "21:00"
+    ],
+    [
+     "2026-12-28",
+     "18:15"
+    ],
+    [
+     "2026-12-28",
+     "21:00"
+    ],
+    [
+     "2026-12-29",
+     "18:15"
+    ],
+    [
+     "2026-12-29",
+     "21:00"
+    ],
+    [
+     "2026-12-30",
+     "18:15"
+    ],
+    [
+     "2026-12-30",
+     "21:00"
+    ],
+    [
+     "2026-12-31",
+     "20:00"
     ],
     [
      "2026-12-31",
@@ -716,6 +624,6 @@
    ]
   }
  ],
- "aggiornato": "2026-12-24T14:02",
- "controllato": "2026-12-24T14:02"
+ "aggiornato": "2026-12-25T14:01",
+ "controllato": "2026-12-25T14:01"
 }
