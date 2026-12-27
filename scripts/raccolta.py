@@ -41,6 +41,47 @@ def url_candidati(anno: int) -> list[str]:
     return [f"{base}/{a}/{m:02d}/{n}" for a, m in mesi for n in nomi]
 
 
+def _valido(dati: bytes, anno: int) -> bool:
+    """Controllo veloce che il PDF sia della zona giusta e dell'anno giusto."""
+    try:
+        if dati[:4] != b"%PDF":
+            return False
+        with pdfplumber.open(io.BytesIO(dati)) as pdf:
+            testo = "\n".join((pg.extract_text() or "") for pg in pdf.pages[:2])
+        t = testo.upper().replace("ZONA  ", "ZONA ")
+        return f"ZONA {ZONA}" in t and str(anno) in testo[:300]
+    except Exception:  # noqa: BLE001
+        return False
+
+
+def scopri_url(anno: int) -> list[str]:
+    """Cerca il link al PDF del calendario sulle pagine di Geovest (il nome del file cambia ogni anno)."""
+    pagine = [
+        "https://www.geovest.it/finale-emilia-cittadini/",
+        "https://www.geovest.it/finale-emilia/",
+        f"https://www.geovest.it/?s=finale+{anno}",
+    ]
+    trovati: list[str] = []
+    for pag in pagine:
+        try:
+            r = requests.get(pag, headers=UA, timeout=(5, 15))
+            if not r.ok:
+                continue
+            for href in re.findall(r'href="([^"]+?\.pdf)"', r.text, re.I):
+                u = href if href.startswith("http") else "https://www.geovest.it" + (href if href.startswith("/") else "/" + href)
+                low = u.lower()
+                if "finale" in low and str(anno) in low and "z.i" not in low and "_zi" not in low \
+                        and "lingua" not in low and "lingue" not in low and u not in trovati:
+                    trovati.append(u)
+        except Exception as e:  # noqa: BLE001
+            print(f"  indice {pag}: {e.__class__.__name__}")
+    # prima quelli che citano la zona 4 / Massa nel nome
+    trovati.sort(key=lambda u: 0 if re.search(r"zona[ _-]?4|zona4|massa", u.lower()) else 1)
+    if trovati:
+        print(f"  dal sito ({anno}): " + ", ".join(trovati))
+    return trovati
+
+
 def scarica_pdf(anno: int) -> bytes | None:
     import time
     for u in url_candidati(anno):
@@ -57,6 +98,15 @@ def scarica_pdf(anno: int) -> bytes | None:
                 return r.content
         except Exception as e:  # noqa: BLE001
             print(f"  errore in {time.time() - t0:.1f}s {u}: {e.__class__.__name__}")
+    # nomi-file standard non trovati: cerco il link sulle pagine del sito
+    for u in scopri_url(anno):
+        try:
+            r = requests.get(u, headers=UA, timeout=(5, 30))
+            if r.status_code == 200 and _valido(r.content, anno):
+                print(f"{anno}: PDF (dal sito) {u}")
+                return r.content
+        except Exception as e:  # noqa: BLE001
+            print(f"  errore {u}: {e.__class__.__name__}")
     return None
 
 
