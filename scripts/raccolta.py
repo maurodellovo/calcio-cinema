@@ -31,7 +31,7 @@ TIPI = {  # codice nel PDF -> file, nome, emoji, colore suggerito
     "V": ("vetro", "Vetro e lattine", "🍾", "#00897B"),
 }
 GS = ["LU", "MA", "ME", "GI", "VE", "SA", "DO"]
-CELLA = re.compile(r"(\d{1,2})\s+(LU|MA|ME|GI|VE|SA|DO)((?:\s+[A-Z]+)*)")
+CELLA = re.compile(r"(\d{1,2})\s*(LU|MA|ME|GI|VE|SA|DO)\b((?:\s+(?:VL|C|P|I|V)\b)*)")
 
 
 def url_candidati(anno: int) -> list[str]:
@@ -110,14 +110,37 @@ def scarica_pdf(anno: int) -> bytes | None:
     return None
 
 
-def _codici(blob: str) -> list[str]:
-    """Dalle lettere di una cella ricava i codici, anche quando due raccolte sono lette attaccate
-    (es. 'VPL' = VL+P, 'VCL' = VL+C, 'PC' = P+C). 'V' compare solo dentro VL."""
-    out = []
-    if "C" in blob: out.append("C")
-    if "P" in blob: out.append("P")
-    if "I" in blob: out.append("I")
-    if "V" in blob: out.append("VL")
+def _leggi_testo(dati: bytes, anno: int) -> dict[str, list[str]]:
+    """Lettura dal testo (per i PDF vecchio stile, dove le sigle hanno spazi affidabili)."""
+    out: dict[str, list[str]] = {}
+    with pdfplumber.open(io.BytesIO(dati)) as pdf:
+        testo = "\n".join((p.extract_text() or "") for p in pdf.pages[:2])
+    semestre = -1
+    for riga in testo.splitlines():
+        if riga.startswith("GENNAIO"):
+            semestre = 0
+            continue
+        if riga.startswith("LUGLIO"):
+            semestre = 1
+            continue
+        if semestre < 0 or riga.startswith("LEGENDA"):
+            if riga.startswith("LEGENDA"):
+                semestre = -1
+            continue
+        col = 0
+        for m in CELLA.finditer(riga):
+            g, gs, codici = int(m.group(1)), m.group(2), m.group(3).split()
+            while col < 6:
+                mese = semestre * 6 + col + 1
+                col += 1
+                try:
+                    d = dt.date(anno, mese, g)
+                except ValueError:
+                    continue
+                if GS[d.weekday()] == gs:
+                    if codici:
+                        out[d.isoformat()] = codici
+                    break
     return out
 
 
@@ -139,15 +162,26 @@ def _codice_colore(col) -> str | None:
 
 
 def leggi_pdf(dati: bytes, anno: int) -> dict[str, list[str]]:
+    """Prova dai riquadri colorati; se il PDF usa colori non riconoscibili (pochi riquadri),
+    ripiega sul testo."""
+    with pdfplumber.open(io.BytesIO(dati)) as pdf:
+        testo = "\n".join((p.extract_text() or "") for p in pdf.pages[:2])
+    if f"ZONA {ZONA}" not in testo.upper().replace("ZONA  ", "ZONA "):
+        raise ValueError(f"il PDF non è della zona {ZONA}")
+    if str(anno) not in testo[:300]:
+        raise ValueError(f"il PDF non è del {anno}")
+    colori = _leggi_colori(dati, anno)
+    if len(colori) >= 100:
+        return colori
+    print(f"{anno}: pochi riquadri colorati ({len(colori)}), leggo dal testo")
+    return _leggi_testo(dati, anno)
+
+
+def _leggi_colori(dati: bytes, anno: int) -> dict[str, list[str]]:
     """{data ISO: [codici]} dai RIQUADRI COLORATI della griglia (il testo estratto mescola le sigle
     quando due raccolte cadono lo stesso giorno). Giallo=P, verde=VL, azzurro=C, grigio=I."""
     out: dict[str, set] = {}
     with pdfplumber.open(io.BytesIO(dati)) as pdf:
-        testo = "\n".join((p.extract_text() or "") for p in pdf.pages[:2])
-        if f"ZONA {ZONA}" not in testo.upper().replace("ZONA  ", "ZONA "):
-            raise ValueError(f"il PDF non è della zona {ZONA}")
-        if str(anno) not in testo[:300]:
-            raise ValueError(f"il PDF non è del {anno}")
         for sem, pg in enumerate(pdf.pages[:2]):
             # numeri-giorno con posizione: ancorano righe (y) e colonne-mese (x)
             giorni = [(int(w["text"]), w["x0"], (w["top"] + w["bottom"]) / 2)
