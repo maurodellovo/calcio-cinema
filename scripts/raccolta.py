@@ -31,7 +31,7 @@ TIPI = {  # codice nel PDF -> file, nome, emoji, colore suggerito
     "V": ("vetro", "Vetro e lattine", "🍾", "#00897B"),
 }
 GS = ["LU", "MA", "ME", "GI", "VE", "SA", "DO"]
-CELLA = re.compile(r"(\d{1,2})\s*(LU|MA|ME|GI|VE|SA|DO)\b((?:\s+(?:VL|C|P|I|V)\b)*)")
+CELLA = re.compile(r"(\d{1,2})\s+(LU|MA|ME|GI|VE|SA|DO)((?:\s+[A-Z]+)*)")
 
 
 def url_candidati(anno: int) -> list[str]:
@@ -110,42 +110,74 @@ def scarica_pdf(anno: int) -> bytes | None:
     return None
 
 
+def _codici(blob: str) -> list[str]:
+    """Dalle lettere di una cella ricava i codici, anche quando due raccolte sono lette attaccate
+    (es. 'VPL' = VL+P, 'VCL' = VL+C, 'PC' = P+C). 'V' compare solo dentro VL."""
+    out = []
+    if "C" in blob: out.append("C")
+    if "P" in blob: out.append("P")
+    if "I" in blob: out.append("I")
+    if "V" in blob: out.append("VL")
+    return out
+
+
+COLORI_CODICE = {
+    "P":  (0.988235, 0.760784, 0.086275),   # giallo
+    "VL": (0.662745, 0.784314, 0.07451),    # verde
+    "C":  (0.227451, 0.666667, 0.933333),   # azzurro
+    "I":  (0.4, 0.4, 0.411765),             # grigio
+}
+
+
+def _codice_colore(col) -> str | None:
+    if not isinstance(col, (list, tuple)) or len(col) != 3:
+        return None
+    for cod, rgb in COLORI_CODICE.items():
+        if all(abs(col[i] - rgb[i]) < 0.06 for i in range(3)):
+            return cod
+    return None
+
+
 def leggi_pdf(dati: bytes, anno: int) -> dict[str, list[str]]:
-    """{data ISO: [codici]} dalla griglia: 2 pagine da 6 mesi, una riga per giorno del mese."""
-    out: dict[str, list[str]] = {}
+    """{data ISO: [codici]} dai RIQUADRI COLORATI della griglia (il testo estratto mescola le sigle
+    quando due raccolte cadono lo stesso giorno). Giallo=P, verde=VL, azzurro=C, grigio=I."""
+    out: dict[str, set] = {}
     with pdfplumber.open(io.BytesIO(dati)) as pdf:
         testo = "\n".join((p.extract_text() or "") for p in pdf.pages[:2])
-    if f"ZONA {ZONA}" not in testo.upper().replace("ZONA  ", "ZONA "):
-        raise ValueError(f"il PDF non è della zona {ZONA}")
-    if str(anno) not in testo[:200]:
-        raise ValueError(f"il PDF non è del {anno}")
-    semestre = -1
-    for riga in testo.splitlines():
-        if riga.startswith("GENNAIO"):
-            semestre = 0
-            continue
-        if riga.startswith("LUGLIO"):
-            semestre = 1
-            continue
-        if semestre < 0 or riga.startswith("LEGENDA"):
-            if riga.startswith("LEGENDA"):
-                semestre = -1
-            continue
-        col = 0  # le celle della riga vanno da sinistra a destra: si cerca il mese col giorno della settimana giusto
-        for m in CELLA.finditer(riga):
-            g, gs, codici = int(m.group(1)), m.group(2), m.group(3).split()
-            while col < 6:
-                mese = semestre * 6 + col + 1
-                col += 1
+        if f"ZONA {ZONA}" not in testo.upper().replace("ZONA  ", "ZONA "):
+            raise ValueError(f"il PDF non è della zona {ZONA}")
+        if str(anno) not in testo[:300]:
+            raise ValueError(f"il PDF non è del {anno}")
+        for sem, pg in enumerate(pdf.pages[:2]):
+            # numeri-giorno con posizione: ancorano righe (y) e colonne-mese (x)
+            giorni = [(int(w["text"]), w["x0"], (w["top"] + w["bottom"]) / 2)
+                      for w in pg.extract_words()
+                      if w["text"].isdigit() and 1 <= int(w["text"]) <= 31]
+            xs = sorted({round(x) for _, x, _ in giorni})
+            centri: list[int] = []
+            for x in xs:
+                if not centri or x - centri[-1] > 40:
+                    centri.append(x)      # x di partenza delle 6 colonne-mese
+            for r in pg.rects:
+                if (r["bottom"] - r["top"]) < 15:      # salta i quadratini della legenda
+                    continue
+                cod = _codice_colore(r.get("non_stroking_color"))
+                if not cod:
+                    continue
+                ymid = (r["top"] + r["bottom"]) / 2
+                # il giorno della stessa riga col numero più vicino a sinistra del riquadro
+                cand = [(g, x) for g, x, y in giorni if abs(y - ymid) < 8 and x < r["x0"]]
+                if not cand:
+                    continue
+                g, x = max(cand, key=lambda t: t[1])
+                col = max((i for i, c in enumerate(centri) if c <= x + 5), default=0)
                 try:
-                    d = dt.date(anno, mese, g)
+                    d = dt.date(anno, sem * 6 + col + 1, g).isoformat()
                 except ValueError:
                     continue
-                if GS[d.weekday()] == gs:
-                    if codici:
-                        out[d.isoformat()] = codici
-                    break
-    return out
+                out.setdefault(d, set()).add(cod)
+    ordine = ["C", "P", "I", "VL"]
+    return {d: [c for c in ordine if c in cods] for d, cods in sorted(out.items())}
 
 
 def centro_di_raccolta(dati: bytes) -> dict | None:

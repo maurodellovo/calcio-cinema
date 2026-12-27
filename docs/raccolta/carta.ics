@@ -418,4 +418,394 @@ DESCRIPTION:Carta: esporre per domani
 TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-carta-2027-01-04@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20270103T181000
+DTEND;TZID=Europe/Rome:20270103T183000
+SUMMARY:📦 Carta: esporre per domani
+DESCRIPTION:Ritiro carta 04/01/2027 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#1E63B5
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Carta: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-carta-2027-01-15@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20270114T181000
+DTEND;TZID=Europe/Rome:20270114T183000
+SUMMARY:📦 Carta: esporre per domani
+DESCRIPTION:Ritiro carta 15/01/2027 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#1E63B5
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Carta: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-carta-2027-01-29@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20270128T181000
+DTEND;TZID=Europe/Rome:20270128T183000
+SUMMARY:📦 Carta: esporre per domani
+DESCRIPTION:Ritiro carta 29/01/2027 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#1E63B5
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Carta: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-carta-2027-02-12@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20270211T181000
+DTEND;TZID=Europe/Rome:20270211T183000
+SUMMARY:📦 Carta: esporre per domani
+DESCRIPTION:Ritiro carta 12/02/2027 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#1E63B5
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Carta: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-carta-2027-02-26@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20270225T181000
+DTEND;TZID=Europe/Rome:20270225T183000
+SUMMARY:📦 Carta: esporre per domani
+DESCRIPTION:Ritiro carta 26/02/2027 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#1E63B5
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Carta: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-carta-2027-03-12@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20270311T181000
+DTEND;TZID=Europe/Rome:20270311T183000
+SUMMARY:📦 Carta: esporre per domani
+DESCRIPTION:Ritiro carta 12/03/2027 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#1E63B5
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Carta: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-carta-2027-03-26@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20270325T181000
+DTEND;TZID=Europe/Rome:20270325T183000
+SUMMARY:📦 Carta: esporre per domani
+DESCRIPTION:Ritiro carta 26/03/2027 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#1E63B5
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Carta: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-carta-2027-04-09@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20270408T181000
+DTEND;TZID=Europe/Rome:20270408T183000
+SUMMARY:📦 Carta: esporre per domani
+DESCRIPTION:Ritiro carta 09/04/2027 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#1E63B5
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Carta: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-carta-2027-04-23@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20270422T181000
+DTEND;TZID=Europe/Rome:20270422T183000
+SUMMARY:📦 Carta: esporre per domani
+DESCRIPTION:Ritiro carta 23/04/2027 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#1E63B5
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Carta: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-carta-2027-05-07@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20270506T181000
+DTEND;TZID=Europe/Rome:20270506T183000
+SUMMARY:📦 Carta: esporre per domani
+DESCRIPTION:Ritiro carta 07/05/2027 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#1E63B5
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Carta: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-carta-2027-05-21@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20270520T181000
+DTEND;TZID=Europe/Rome:20270520T183000
+SUMMARY:📦 Carta: esporre per domani
+DESCRIPTION:Ritiro carta 21/05/2027 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#1E63B5
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Carta: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-carta-2027-06-04@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20270603T181000
+DTEND;TZID=Europe/Rome:20270603T183000
+SUMMARY:📦 Carta: esporre per domani
+DESCRIPTION:Ritiro carta 04/06/2027 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#1E63B5
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Carta: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-carta-2027-06-18@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20270617T181000
+DTEND;TZID=Europe/Rome:20270617T183000
+SUMMARY:📦 Carta: esporre per domani
+DESCRIPTION:Ritiro carta 18/06/2027 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#1E63B5
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Carta: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-carta-2027-07-02@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20270701T181000
+DTEND;TZID=Europe/Rome:20270701T183000
+SUMMARY:📦 Carta: esporre per domani
+DESCRIPTION:Ritiro carta 02/07/2027 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#1E63B5
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Carta: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-carta-2027-07-16@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20270715T181000
+DTEND;TZID=Europe/Rome:20270715T183000
+SUMMARY:📦 Carta: esporre per domani
+DESCRIPTION:Ritiro carta 16/07/2027 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#1E63B5
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Carta: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-carta-2027-08-13@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20270812T181000
+DTEND;TZID=Europe/Rome:20270812T183000
+SUMMARY:📦 Carta: esporre per domani
+DESCRIPTION:Ritiro carta 13/08/2027 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#1E63B5
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Carta: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-carta-2027-08-27@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20270826T181000
+DTEND;TZID=Europe/Rome:20270826T183000
+SUMMARY:📦 Carta: esporre per domani
+DESCRIPTION:Ritiro carta 27/08/2027 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#1E63B5
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Carta: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-carta-2027-09-10@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20270909T181000
+DTEND;TZID=Europe/Rome:20270909T183000
+SUMMARY:📦 Carta: esporre per domani
+DESCRIPTION:Ritiro carta 10/09/2027 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#1E63B5
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Carta: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-carta-2027-09-24@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20270923T181000
+DTEND;TZID=Europe/Rome:20270923T183000
+SUMMARY:📦 Carta: esporre per domani
+DESCRIPTION:Ritiro carta 24/09/2027 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#1E63B5
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Carta: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-carta-2027-10-08@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20271007T181000
+DTEND;TZID=Europe/Rome:20271007T183000
+SUMMARY:📦 Carta: esporre per domani
+DESCRIPTION:Ritiro carta 08/10/2027 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#1E63B5
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Carta: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-carta-2027-10-22@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20271021T181000
+DTEND;TZID=Europe/Rome:20271021T183000
+SUMMARY:📦 Carta: esporre per domani
+DESCRIPTION:Ritiro carta 22/10/2027 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#1E63B5
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Carta: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-carta-2027-11-05@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20271104T181000
+DTEND;TZID=Europe/Rome:20271104T183000
+SUMMARY:📦 Carta: esporre per domani
+DESCRIPTION:Ritiro carta 05/11/2027 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#1E63B5
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Carta: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-carta-2027-11-19@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20271118T181000
+DTEND;TZID=Europe/Rome:20271118T183000
+SUMMARY:📦 Carta: esporre per domani
+DESCRIPTION:Ritiro carta 19/11/2027 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#1E63B5
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Carta: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-carta-2027-12-03@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20271202T181000
+DTEND;TZID=Europe/Rome:20271202T183000
+SUMMARY:📦 Carta: esporre per domani
+DESCRIPTION:Ritiro carta 03/12/2027 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#1E63B5
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Carta: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-carta-2027-12-17@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20271216T181000
+DTEND;TZID=Europe/Rome:20271216T183000
+SUMMARY:📦 Carta: esporre per domani
+DESCRIPTION:Ritiro carta 17/12/2027 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#1E63B5
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Carta: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raccolta-z4-carta-2027-12-31@maurodellovo.github.io
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Rome:20271230T181000
+DTEND;TZID=Europe/Rome:20271230T183000
+SUMMARY:📦 Carta: esporre per domani
+DESCRIPTION:Ritiro carta 31/12/2027 (Geovest\, zona 4 Massa Finalese). Esporre la sera prima.
+COLOR:#1E63B5
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Carta: esporre per domani
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
 END:VCALENDAR
