@@ -6,120 +6,6 @@
  "biglietti": "https://www.webtic.it/#/shopping?action=loadLocal&localId=5105",
  "film": [
   {
-   "t": "Bentornati Al Sud",
-   "u": "https://www.cinepark.it/cento/scheda-film.php?id_film=2609",
-   "g": "Commedia",
-   "regia": "Luca Miniero",
-   "durata": "01:45",
-   "prezzo": "",
-   "img": "https://secure.webtic.it/api/HandlerLocandinaEx.ashx?idcinema=5105&idevento=5476&i=jpg-m&t=221220261415",
-   "s": [
-    [
-     "2026-12-27",
-     "17:20"
-    ],
-    [
-     "2026-12-27",
-     "19:30"
-    ],
-    [
-     "2026-12-27",
-     "21:30"
-    ],
-    [
-     "2026-12-28",
-     "18:45"
-    ],
-    [
-     "2026-12-28",
-     "21:30"
-    ],
-    [
-     "2026-12-29",
-     "18:45"
-    ],
-    [
-     "2026-12-29",
-     "21:30"
-    ],
-    [
-     "2026-12-30",
-     "18:45"
-    ],
-    [
-     "2026-12-30",
-     "21:30"
-    ],
-    [
-     "2026-12-31",
-     "18:00"
-    ],
-    [
-     "2026-12-31",
-     "20:15"
-    ],
-    [
-     "2026-12-31",
-     "22:30"
-    ]
-   ]
-  },
-  {
-   "t": "Salute !",
-   "u": "https://www.cinepark.it/cento/scheda-film.php?id_film=2612",
-   "g": "Commedia",
-   "regia": "Riccardo Milani",
-   "durata": "01:36",
-   "prezzo": "",
-   "img": "https://secure.webtic.it/api/HandlerLocandinaEx.ashx?idcinema=5105&idevento=5475&i=jpg-m&t=221220261410",
-   "s": [
-    [
-     "2026-12-27",
-     "17:30"
-    ],
-    [
-     "2026-12-27",
-     "19:30"
-    ],
-    [
-     "2026-12-27",
-     "21:30"
-    ],
-    [
-     "2026-12-28",
-     "19:00"
-    ],
-    [
-     "2026-12-28",
-     "21:30"
-    ],
-    [
-     "2026-12-29",
-     "19:00"
-    ],
-    [
-     "2026-12-29",
-     "21:30"
-    ],
-    [
-     "2026-12-30",
-     "19:00"
-    ],
-    [
-     "2026-12-30",
-     "21:30"
-    ],
-    [
-     "2026-12-31",
-     "20:30"
-    ],
-    [
-     "2026-12-31",
-     "22:30"
-    ]
-   ]
-  },
-  {
    "t": "Avengers : Doomsday",
    "u": "https://www.cinepark.it/cento/scheda-film.php?id_film=2398",
    "g": "Avventura, Azione, Fantascienza",
@@ -128,18 +14,6 @@
    "prezzo": "",
    "img": "https://secure.webtic.it/api/HandlerLocandinaEx.ashx?idcinema=5105&idevento=5408&i=jpg-m&t=061020261837",
    "s": [
-    [
-     "2026-12-27",
-     "18:00"
-    ],
-    [
-     "2026-12-27",
-     "18:30"
-    ],
-    [
-     "2026-12-27",
-     "21:30"
-    ],
     [
      "2026-12-28",
      "18:15"
@@ -184,14 +58,6 @@
    "img": "https://secure.webtic.it/api/HandlerLocandinaEx.ashx?idcinema=5105&idevento=5472&i=jpg-m&t=151220261415",
    "s": [
     [
-     "2026-12-27",
-     "18:15"
-    ],
-    [
-     "2026-12-27",
-     "21:00"
-    ],
-    [
      "2026-12-28",
      "18:15"
     ],
@@ -226,6 +92,76 @@
    ]
   },
   {
+   "t": "Hexe - Il Regno Delle Streghe",
+   "u": "https://www.cinepark.it/cento/scheda-film.php?id_film=2538",
+   "g": "Animazione, Avventura, Commedia, Famiglia, Fantasy",
+   "regia": "Jason Hand, ?? ?????????",
+   "durata": "01:39",
+   "prezzo": "",
+   "img": "https://secure.webtic.it/api/HandlerLocandinaEx.ashx?idcinema=5105&idevento=5453&i=jpg-m&t=241120261538",
+   "s": [
+    [
+     "2026-12-28",
+     "18:30"
+    ],
+    [
+     "2026-12-29",
+     "18:30"
+    ],
+    [
+     "2026-12-30",
+     "18:30"
+    ]
+   ]
+  },
+  {
+   "t": "Bentornati Al Sud",
+   "u": "https://www.cinepark.it/cento/scheda-film.php?id_film=2609",
+   "g": "Commedia",
+   "regia": "Luca Miniero",
+   "durata": "01:45",
+   "prezzo": "",
+   "img": "https://secure.webtic.it/api/HandlerLocandinaEx.ashx?idcinema=5105&idevento=5476&i=jpg-m&t=221220261415",
+   "s": [
+    [
+     "2026-12-28",
+     "18:45"
+    ],
+    [
+     "2026-12-28",
+     "21:30"
+    ],
+    [
+     "2026-12-29",
+     "18:45"
+    ],
+    [
+     "2026-12-29",
+     "21:30"
+    ],
+    [
+     "2026-12-30",
+     "18:45"
+    ],
+    [
+     "2026-12-30",
+     "21:30"
+    ],
+    [
+     "2026-12-31",
+     "18:00"
+    ],
+    [
+     "2026-12-31",
+     "20:15"
+    ],
+    [
+     "2026-12-31",
+     "22:30"
+    ]
+   ]
+  },
+  {
    "t": "Jumanji: Open World",
    "u": "https://www.cinepark.it/cento/scheda-film.php?id_film=2610",
    "g": "Avventura, Commedia, Fantasy",
@@ -234,14 +170,6 @@
    "prezzo": "",
    "img": "https://secure.webtic.it/api/HandlerLocandinaEx.ashx?idcinema=5105&idevento=5478&i=jpg-m&t=221220261417",
    "s": [
-    [
-     "2026-12-27",
-     "18:45"
-    ],
-    [
-     "2026-12-27",
-     "21:15"
-    ],
     [
      "2026-12-28",
      "18:45"
@@ -281,6 +209,49 @@
    ]
   },
   {
+   "t": "Salute !",
+   "u": "https://www.cinepark.it/cento/scheda-film.php?id_film=2612",
+   "g": "Commedia",
+   "regia": "Riccardo Milani",
+   "durata": "01:36",
+   "prezzo": "",
+   "img": "https://secure.webtic.it/api/HandlerLocandinaEx.ashx?idcinema=5105&idevento=5475&i=jpg-m&t=221220261410",
+   "s": [
+    [
+     "2026-12-28",
+     "19:00"
+    ],
+    [
+     "2026-12-28",
+     "21:30"
+    ],
+    [
+     "2026-12-29",
+     "19:00"
+    ],
+    [
+     "2026-12-29",
+     "21:30"
+    ],
+    [
+     "2026-12-30",
+     "19:00"
+    ],
+    [
+     "2026-12-30",
+     "21:30"
+    ],
+    [
+     "2026-12-31",
+     "20:30"
+    ],
+    [
+     "2026-12-31",
+     "22:30"
+    ]
+   ]
+  },
+  {
    "t": "Dune- Parte Tre",
    "u": "https://www.cinepark.it/cento/scheda-film.php?id_film=2341",
    "g": "Avventura, Fantascienza",
@@ -289,10 +260,6 @@
    "prezzo": "",
    "img": "https://secure.webtic.it/api/HandlerLocandinaEx.ashx?idcinema=5105&idevento=5388&i=jpg-m&t=160920261934",
    "s": [
-    [
-     "2026-12-27",
-     "21:00"
-    ],
     [
      "2026-12-28",
      "21:00"
@@ -308,29 +275,6 @@
     [
      "2026-12-31",
      "17:45"
-    ]
-   ]
-  },
-  {
-   "t": "Hexe - Il Regno Delle Streghe",
-   "u": "https://www.cinepark.it/cento/scheda-film.php?id_film=2538",
-   "g": "Animazione, Avventura, Commedia, Famiglia, Fantasy",
-   "regia": "Jason Hand, ?? ?????????",
-   "durata": "01:39",
-   "prezzo": "",
-   "img": "https://secure.webtic.it/api/HandlerLocandinaEx.ashx?idcinema=5105&idevento=5453&i=jpg-m&t=241120261538",
-   "s": [
-    [
-     "2026-12-28",
-     "18:30"
-    ],
-    [
-     "2026-12-29",
-     "18:30"
-    ],
-    [
-     "2026-12-30",
-     "18:30"
     ]
    ]
   },
@@ -392,6 +336,6 @@
    ]
   }
  ],
- "aggiornato": "2026-12-27T16:42",
- "controllato": "2026-12-27T16:42"
+ "aggiornato": "2026-12-28T14:01",
+ "controllato": "2026-12-28T14:01"
 }
