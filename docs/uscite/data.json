@@ -1,6 +1,6 @@
 {
- "aggiornato": "2026-12-29",
- "controllato": "2026-12-29T14:00",
+ "aggiornato": "2026-12-30",
+ "controllato": "2026-12-30T14:00",
  "mesi": [
   {
    "id": "novembre-2026",
@@ -938,6 +938,15 @@
    "m": "dicembre-2026"
   },
   {
+   "t": "Bts World Tour Arirang - Live Jakarta",
+   "u": "https://www.mymovies.it/film/2026/bts-world-tour-arirang-live-jakarta/",
+   "y": 2026,
+   "g": "Musicale",
+   "c": "Corea del sud",
+   "d": "2026-12-29",
+   "m": "dicembre-2026"
+  },
+  {
    "t": "La venere elettrica",
    "u": "https://www.mymovies.it/film/2026/la-venere-elettrica/",
    "y": 2026,
@@ -1280,6 +1289,15 @@
    "m": "gennaio-2027"
   },
   {
+   "t": "Perfetta",
+   "u": "https://www.mymovies.it/film/2027/perfetta/",
+   "y": 2027,
+   "g": "Commedia",
+   "c": "Italia",
+   "d": "2027-01-28",
+   "m": "gennaio-2027"
+  },
+  {
    "t": "Scherzetto",
    "u": "https://www.mymovies.it/film/2026/scherzetto/",
    "y": 2026,
@@ -1319,6 +1337,6 @@
  "dichiaratiCinema": {
   "novembre-2026": 58,
   "dicembre-2026": 36,
-  "gennaio-2027": 39
+  "gennaio-2027": 40
  }
 }
