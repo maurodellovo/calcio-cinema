@@ -1,6 +1,6 @@
 {
- "aggiornato": "2026-12-30",
- "controllato": "2026-12-30T14:00",
+ "aggiornato": "2026-12-31",
+ "controllato": "2026-12-31T14:00",
  "mesi": [
   {
    "id": "novembre-2026",
@@ -90,22 +90,6 @@
    "g": "Avventura",
    "c": "Taiwan, USA",
    "m": "novembre-2026"
-  },
-  {
-   "t": "Spongebob - Un'avventura da Pirati",
-   "u": "https://www.mymovies.it/film/2025/spongebob-unavventura-da-pirati/",
-   "y": 2025,
-   "g": "Animazione",
-   "c": "USA",
-   "m": "dicembre-2026"
-  },
-  {
-   "t": "Ben - Rabbia animale",
-   "u": "https://www.mymovies.it/film/2025/ben-rabbia-animale/",
-   "y": 2025,
-   "g": "Horror",
-   "c": "USA",
-   "m": "dicembre-2026"
   }
  ],
  "cinema": [
@@ -1336,7 +1320,7 @@
  ],
  "dichiaratiCinema": {
   "novembre-2026": 58,
-  "dicembre-2026": 36,
-  "gennaio-2027": 40
+  "dicembre-2026": 37,
+  "gennaio-2027": 41
  }
 }
