@@ -6,171 +6,45 @@
  "biglietti": "https://www.webtic.it/#/shopping?action=loadLocal&localId=5105",
  "film": [
   {
-   "t": "Avengers : Doomsday",
-   "u": "https://www.cinepark.it/cento/scheda-film.php?id_film=2398",
-   "g": "Avventura, Azione, Fantascienza",
-   "regia": "Anthony Russo, Joe Russo",
-   "durata": "02:50",
+   "t": "Angry Birds 3 - Terremoto In Famiglia",
+   "u": "https://www.cinepark.it/cento/scheda-film.php?id_film=2613",
+   "g": "Animazione, Avventura, Commedia, Famiglia",
+   "regia": "John Rice",
+   "durata": "01:38",
    "prezzo": "",
-   "img": "https://secure.webtic.it/api/HandlerLocandinaEx.ashx?idcinema=5105&idevento=5408&i=jpg-m&t=061020261837",
+   "img": "https://secure.webtic.it/api/HandlerLocandinaEx.ashx?idcinema=5105&idevento=5479&i=jpg-m&t=221220261419",
    "s": [
     [
-     "2026-12-31",
-     "17:30"
-    ],
-    [
-     "2026-12-31",
-     "20:30"
+     "2027-01-01",
+     "15:30"
     ],
     [
      "2027-01-01",
-     "18:30"
-    ],
-    [
-     "2027-01-01",
-     "21:30"
+     "16:30"
     ],
     [
      "2027-01-02",
-     "18:30"
+     "15:30"
     ],
     [
      "2027-01-02",
-     "21:30"
+     "16:30"
     ],
     [
      "2027-01-03",
      "15:30"
     ],
     [
-     "2027-01-03",
-     "21:30"
-    ],
-    [
-     "2027-01-04",
-     "21:30"
-    ],
-    [
-     "2027-01-05",
-     "21:30"
-    ],
-    [
-     "2027-01-06",
-     "21:30"
-    ]
-   ]
-  },
-  {
-   "t": "Rocky Son Io",
-   "u": "https://www.cinepark.it/cento/scheda-film.php?id_film=2611",
-   "g": "Dramma, Storia",
-   "regia": "Peter Farrelly",
-   "durata": "02:07",
-   "prezzo": "",
-   "img": "https://secure.webtic.it/api/HandlerLocandinaEx.ashx?idcinema=5105&idevento=5477&i=jpg-m&t=221220261416",
-   "s": [
-    [
-     "2026-12-31",
-     "17:30"
-    ],
-    [
-     "2026-12-31",
-     "20:00"
-    ],
-    [
-     "2026-12-31",
-     "22:30"
-    ],
-    [
-     "2027-01-01",
-     "17:30"
-    ],
-    [
-     "2027-01-01",
-     "20:00"
-    ],
-    [
-     "2027-01-01",
-     "22:30"
-    ],
-    [
-     "2027-01-02",
-     "17:30"
-    ],
-    [
-     "2027-01-02",
-     "20:00"
-    ],
-    [
-     "2027-01-02",
-     "22:30"
-    ],
-    [
-     "2027-01-03",
-     "18:30"
-    ],
-    [
-     "2027-01-03",
-     "21:00"
-    ],
-    [
      "2027-01-04",
      "18:30"
     ],
     [
-     "2027-01-04",
-     "21:00"
-    ],
-    [
      "2027-01-05",
      "17:30"
     ],
     [
-     "2027-01-05",
-     "20:00"
-    ],
-    [
-     "2027-01-05",
-     "22:30"
-    ],
-    [
      "2027-01-06",
-     "18:30"
-    ],
-    [
-     "2027-01-06",
-     "21:00"
-    ]
-   ]
-  },
-  {
-   "t": "Dune- Parte Tre",
-   "u": "https://www.cinepark.it/cento/scheda-film.php?id_film=2341",
-   "g": "Avventura, Fantascienza",
-   "regia": "Denis Villeneuve",
-   "durata": "02:20",
-   "prezzo": "",
-   "img": "https://secure.webtic.it/api/HandlerLocandinaEx.ashx?idcinema=5105&idevento=5388&i=jpg-m&t=160920261934",
-   "s": [
-    [
-     "2026-12-31",
-     "17:45"
-    ],
-    [
-     "2027-01-01",
-     "22:30"
-    ],
-    [
-     "2027-01-02",
-     "22:30"
-    ],
-    [
-     "2027-01-03",
-     "21:30"
-    ],
-    [
-     "2027-01-05",
-     "22:30"
+     "15:30"
     ]
    ]
   },
@@ -183,18 +57,6 @@
    "prezzo": "",
    "img": "https://secure.webtic.it/api/HandlerLocandinaEx.ashx?idcinema=5105&idevento=5478&i=jpg-m&t=221220261417",
    "s": [
-    [
-     "2026-12-31",
-     "17:45"
-    ],
-    [
-     "2026-12-31",
-     "20:15"
-    ],
-    [
-     "2026-12-31",
-     "22:30"
-    ],
     [
      "2027-01-01",
      "15:30"
@@ -274,37 +136,37 @@
    ]
   },
   {
-   "t": "Angry Birds 3 - Terremoto In Famiglia",
-   "u": "https://www.cinepark.it/cento/scheda-film.php?id_film=2613",
-   "g": "Animazione, Avventura, Commedia, Famiglia",
-   "regia": "John Rice",
-   "durata": "01:38",
+   "t": "Nella Gioia E Nel Dolore",
+   "u": "https://www.cinepark.it/cento/scheda-film.php?id_film=2599",
+   "g": "Dramma",
+   "regia": "Ferzan Özpetek",
+   "durata": "02:15",
    "prezzo": "",
-   "img": "https://secure.webtic.it/api/HandlerLocandinaEx.ashx?idcinema=5105&idevento=5479&i=jpg-m&t=221220261419",
+   "img": "https://secure.webtic.it/api/HandlerLocandinaEx.ashx?idcinema=5105&idevento=5472&i=jpg-m&t=151220261415",
    "s": [
     [
-     "2026-12-31",
+     "2027-01-01",
+     "15:30"
+    ],
+    [
+     "2027-01-01",
      "18:00"
     ],
     [
-     "2027-01-01",
-     "15:30"
-    ],
-    [
-     "2027-01-01",
-     "16:30"
-    ],
-    [
      "2027-01-02",
      "15:30"
     ],
     [
      "2027-01-02",
-     "16:30"
+     "18:00"
     ],
     [
      "2027-01-03",
-     "15:30"
+     "16:00"
+    ],
+    [
+     "2027-01-03",
+     "18:30"
     ],
     [
      "2027-01-04",
@@ -312,11 +174,11 @@
     ],
     [
      "2027-01-05",
-     "17:30"
+     "18:00"
     ],
     [
      "2027-01-06",
-     "15:30"
+     "16:00"
     ]
    ]
   },
@@ -329,18 +191,6 @@
    "prezzo": "",
    "img": "https://secure.webtic.it/api/HandlerLocandinaEx.ashx?idcinema=5105&idevento=5476&i=jpg-m&t=221220261415",
    "s": [
-    [
-     "2026-12-31",
-     "18:00"
-    ],
-    [
-     "2026-12-31",
-     "20:15"
-    ],
-    [
-     "2026-12-31",
-     "22:30"
-    ],
     [
      "2027-01-01",
      "15:45"
@@ -428,61 +278,6 @@
    ]
   },
   {
-   "t": "Nella Gioia E Nel Dolore",
-   "u": "https://www.cinepark.it/cento/scheda-film.php?id_film=2599",
-   "g": "Dramma",
-   "regia": "Ferzan Özpetek",
-   "durata": "02:15",
-   "prezzo": "",
-   "img": "https://secure.webtic.it/api/HandlerLocandinaEx.ashx?idcinema=5105&idevento=5472&i=jpg-m&t=151220261415",
-   "s": [
-    [
-     "2026-12-31",
-     "20:00"
-    ],
-    [
-     "2026-12-31",
-     "22:30"
-    ],
-    [
-     "2027-01-01",
-     "15:30"
-    ],
-    [
-     "2027-01-01",
-     "18:00"
-    ],
-    [
-     "2027-01-02",
-     "15:30"
-    ],
-    [
-     "2027-01-02",
-     "18:00"
-    ],
-    [
-     "2027-01-03",
-     "16:00"
-    ],
-    [
-     "2027-01-03",
-     "18:30"
-    ],
-    [
-     "2027-01-04",
-     "18:30"
-    ],
-    [
-     "2027-01-05",
-     "18:00"
-    ],
-    [
-     "2027-01-06",
-     "16:00"
-    ]
-   ]
-  },
-  {
    "t": "Salute !",
    "u": "https://www.cinepark.it/cento/scheda-film.php?id_film=2612",
    "g": "Commedia",
@@ -491,14 +286,6 @@
    "prezzo": "",
    "img": "https://secure.webtic.it/api/HandlerLocandinaEx.ashx?idcinema=5105&idevento=5475&i=jpg-m&t=221220261410",
    "s": [
-    [
-     "2026-12-31",
-     "20:30"
-    ],
-    [
-     "2026-12-31",
-     "22:30"
-    ],
     [
      "2027-01-01",
      "15:45"
@@ -542,6 +329,77 @@
     [
      "2027-01-06",
      "19:30"
+    ]
+   ]
+  },
+  {
+   "t": "Rocky Son Io",
+   "u": "https://www.cinepark.it/cento/scheda-film.php?id_film=2611",
+   "g": "Dramma, Storia",
+   "regia": "Peter Farrelly",
+   "durata": "02:07",
+   "prezzo": "",
+   "img": "https://secure.webtic.it/api/HandlerLocandinaEx.ashx?idcinema=5105&idevento=5477&i=jpg-m&t=221220261416",
+   "s": [
+    [
+     "2027-01-01",
+     "17:30"
+    ],
+    [
+     "2027-01-01",
+     "20:00"
+    ],
+    [
+     "2027-01-01",
+     "22:30"
+    ],
+    [
+     "2027-01-02",
+     "17:30"
+    ],
+    [
+     "2027-01-02",
+     "20:00"
+    ],
+    [
+     "2027-01-02",
+     "22:30"
+    ],
+    [
+     "2027-01-03",
+     "18:30"
+    ],
+    [
+     "2027-01-03",
+     "21:00"
+    ],
+    [
+     "2027-01-04",
+     "18:30"
+    ],
+    [
+     "2027-01-04",
+     "21:00"
+    ],
+    [
+     "2027-01-05",
+     "17:30"
+    ],
+    [
+     "2027-01-05",
+     "20:00"
+    ],
+    [
+     "2027-01-05",
+     "22:30"
+    ],
+    [
+     "2027-01-06",
+     "18:30"
+    ],
+    [
+     "2027-01-06",
+     "21:00"
     ]
    ]
   },
@@ -625,6 +483,80 @@
    ]
   },
   {
+   "t": "Avengers : Doomsday",
+   "u": "https://www.cinepark.it/cento/scheda-film.php?id_film=2398",
+   "g": "Avventura, Azione, Fantascienza",
+   "regia": "Anthony Russo, Joe Russo",
+   "durata": "02:50",
+   "prezzo": "",
+   "img": "https://secure.webtic.it/api/HandlerLocandinaEx.ashx?idcinema=5105&idevento=5408&i=jpg-m&t=061020261837",
+   "s": [
+    [
+     "2027-01-01",
+     "18:30"
+    ],
+    [
+     "2027-01-01",
+     "21:30"
+    ],
+    [
+     "2027-01-02",
+     "18:30"
+    ],
+    [
+     "2027-01-02",
+     "21:30"
+    ],
+    [
+     "2027-01-03",
+     "15:30"
+    ],
+    [
+     "2027-01-03",
+     "21:30"
+    ],
+    [
+     "2027-01-04",
+     "21:30"
+    ],
+    [
+     "2027-01-05",
+     "21:30"
+    ],
+    [
+     "2027-01-06",
+     "21:30"
+    ]
+   ]
+  },
+  {
+   "t": "Dune- Parte Tre",
+   "u": "https://www.cinepark.it/cento/scheda-film.php?id_film=2341",
+   "g": "Avventura, Fantascienza",
+   "regia": "Denis Villeneuve",
+   "durata": "02:20",
+   "prezzo": "",
+   "img": "https://secure.webtic.it/api/HandlerLocandinaEx.ashx?idcinema=5105&idevento=5388&i=jpg-m&t=160920261934",
+   "s": [
+    [
+     "2027-01-01",
+     "22:30"
+    ],
+    [
+     "2027-01-02",
+     "22:30"
+    ],
+    [
+     "2027-01-03",
+     "21:30"
+    ],
+    [
+     "2027-01-05",
+     "22:30"
+    ]
+   ]
+  },
+  {
    "t": "Anteprima - Asterix E Il Regno Di Nubia",
    "u": "https://www.cinepark.it/cento/scheda-film.php?id_film=2623",
    "g": "Animazione, Avventura, Commedia, Famiglia, Fantasy",
@@ -686,6 +618,6 @@
    ]
   }
  ],
- "aggiornato": "2026-12-31T14:01",
- "controllato": "2026-12-31T14:01"
+ "aggiornato": "2027-01-01T14:01",
+ "controllato": "2027-01-01T14:01"
 }
